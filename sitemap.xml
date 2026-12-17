@@ -2,7 +2,45 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.fidential.shop/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/duo/unrestricted-duo-lean.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-arms-up.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_gym_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-watch.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-side.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/sb_gym_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/duo/unrestricted-duo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-arms-crossed.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_gym_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-logo-close.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/DSC01745-cut-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.fidential.shop/shop</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-stretch.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-back.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-step.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-back.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-shirtless.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-turn.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-side.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-tee.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/bp_studio_1.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/bp_studio_2.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/bp_studio_3.webp</image:loc></image:image>
@@ -12,13 +50,51 @@
     <image:image><image:loc>https://www.fidential.shop/img/bs_studio_3.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/sb_studio_1.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/sb_studio_2.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bp_gym_1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bp_gym_2.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_1.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_2.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_3.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_4.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/bs_gym_5.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.fidential.shop/img/sb_gym_1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.fidential.shop/unrestricted</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-stretch.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-back.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-step.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-back.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-shirtless.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-front.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-turn.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-waist.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-side.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-logo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-tee.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/duo/unrestricted-duo-lean.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-arms-up.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-watch.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/olive/field-olive-side.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/duo/unrestricted-duo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/slate/cipher-slate-arms-crossed.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-tank.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-logo-close.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.fidential.shop/christmas</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_studio_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_studio_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_studio_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bp_studio_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_studio_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_studio_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/bs_studio_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/sb_studio_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fidential.shop/img/sb_studio_2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.fidential.shop/reviews</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
