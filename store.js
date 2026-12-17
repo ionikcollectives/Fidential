@@ -1,6 +1,6 @@
 /* FIDENTIAL store settings, shared by every page (home, shop, UNRESTRICTED, Christmas, reviews).
    Edit these to update the shop: prices, stock, size charts, the sale dates and offer, the gallery, the WhatsApp number and the
-   reviews shown on the site. After a price or stock change, check the search-engine data in shop.html too (see README). */
+   reviews shown on the site. After a price or stock change, check the search-engine data in shop.html and unrestricted.html too (see README). */
 window.FDN_STORE = {
   whatsapp: "94779313890",          // FIDENTIAL WhatsApp, country code + number, no "+" or spaces
 
@@ -90,7 +90,7 @@ window.FDN_STORE = {
     { src: "img/bs_gym_2.webp", id: "blue-sky", alt: "Blue Sky gym shorts between sets" },
     { src: "img/unrestricted/olive/field-olive-side.webp", id: "field-olive", alt: "Field Olive Active Short from the side" },
     { src: "img/sb_gym_1.webp", id: "shadow-beige", alt: "Shadow Beige gym shorts on the gym floor" },
-    { src: "img/unrestricted/duo/unrestricted-duo.webp", id: "unmarked-stone", alt: "The UNRESTRICTED duo" },
+    { src: "img/unrestricted/duo/unrestricted-duo.webp", id: "unmarked-stone", alt: "Two athletes in the FIDENTIAL UNRESTRICTED Active Short" },
     { src: "img/bs_gym_3.webp", id: "blue-sky", alt: "Blue Sky gym shorts at the rack" },
     { src: "img/unrestricted/slate/cipher-slate-arms-crossed.webp", id: "cipher-slate", alt: "Cipher Slate Active Short, arms crossed" },
     { src: "img/bp_gym_2.webp", id: "black-panther", alt: "Black Panther gym shorts at the gym" },

@@ -25,7 +25,6 @@
   const priced = id => typeof P[id].price === "number" && P[id].price > 0;
   const stockOf = (id, s) => P[id].stock ? Math.max(0, P[id].stock[s] ?? 0) : Infinity;
   // colour dot: two-tone pairs get a split dot
-  const swatchOf = id => P[id].trim ? `linear-gradient(135deg,${P[id].swatch} 50%,${P[id].trim} 50%)` : P[id].swatch;
   const plural = n => `${n} item${n === 1 ? "" : "s"}`;
   const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -233,7 +232,7 @@
     host.innerHTML = IDS.map(id => {
       const p = P[id];
       return `<li><a class="tile" href="${url("shop", "#" + id)}" data-open="${id}" data-cursor="View">
-        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : covered(id) ? `<b class="tile-badge sale" data-when="live" hidden><i class="sale-dot"></i>Sale</b>` : ""}</span>
+        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : ""}${covered(id) ? `<b class="tile-badge sale" data-when="live" hidden><i class="sale-dot"></i>−${PCT}%</b>` : ""}</span>
         <span class="tile-body"><span class="tile-line">${p.line === "unrestricted" ? DROP.name : "Classic"}</span><span class="tile-name">${p.name}</span><span class="tile-price" data-price="${id}">${priceHTML(id)}</span></span>
       </a></li>`;
     }).join("");
@@ -334,7 +333,7 @@
     $("#drCount").textContent = n ? plural(n) : "";
     $("#orderNo").textContent = orderNo;
     $$("[data-total]").forEach(el => { el.innerHTML = sum < pr.regular ? `<s class="was">${money(pr.regular)}</s> ${money(sum)}` : money(sum); });
-    $$("[data-disc]").forEach(el => { el.hidden = !(sum < pr.regular); $("b", el).textContent = "−" + money(pr.regular - sum); });
+    $$("[data-disc]").forEach(el => { el.hidden = !(sum < pr.regular); $("span", el).textContent = `${SALE_TITLE} · ${PCT}% off`; $("b", el).textContent = "−" + money(pr.regular - sum); });
     paintNudge(n, pr);
     $("#cartEmpty").hidden = n > 0;
     $("#bagFoot").hidden = n === 0;
@@ -845,23 +844,20 @@
     setActive(0);
   })();
 
-  /* ===== fit finder: slide to your waist. One chart for every pair (store.js → sizes); a line with its own chart gets a button ===== */
+  /* ===== fit finder: slide to your waist. One chart for every pair (store.js → sizes) ===== */
   (function fit() {
     const input = $("#waist");
     if (!input) return;
-    const out = $("#waistOut"), big = $("#fitSize"), note = $("#fitNote"), chart = $("#chart"), lineBtns = $$("[data-fit-line]");
+    const out = $("#waistOut"), big = $("#fitSize"), note = $("#fitNote"), chart = $("#chart"), z = STORE.sizes, keys = Object.keys(z);
     const ticks = $("#ticks");
     for (let v = 26; v <= 40; v += 1) { const i = document.createElement("i"); if (v % 2 === 0) { i.className = "maj"; i.innerHTML = `<b>${v}</b>`; } ticks.appendChild(i); }
-    let line = (lineBtns.find(b => b.getAttribute("aria-pressed") === "true") || lineBtns[0] || { dataset: { fitLine: "all" } }).dataset.fitLine;
-    const chartOf = k => LINES[k] || { name: "FIDENTIAL", sizes: STORE.sizes };
     let lastSize = "M";
     const range = v => v.waist.split(/[–-]/).map(Number);
     function paintChart() {
-      const z = chartOf(line).sizes;
-      chart.innerHTML = `<caption class="sr">${chartOf(line).name} size chart, in inches</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist (in)</th><th scope="col">Length (in)</th></tr></thead><tbody>${Object.entries(z).map(([s, v]) => `<tr data-s="${s}"><td>${s}</td><td>${v.waist}</td><td>${v.length}</td></tr>`).join("")}</tbody>`;
+      chart.innerHTML = `<caption class="sr">FIDENTIAL size chart, in inches</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist (in)</th><th scope="col">Length (in)</th></tr></thead><tbody>${Object.entries(z).map(([s, v]) => `<tr data-s="${s}"><td>${s}</td><td>${v.waist}</td><td>${v.length}</td></tr>`).join("")}</tbody>`;
     }
     function upd() {
-      const w = parseFloat(input.value), z = chartOf(line).sizes, keys = Object.keys(z);
+      const w = parseFloat(input.value);
       out.textContent = `${w % 1 ? w.toFixed(1) : w} in`;
       let s = keys[keys.length - 1], msg = "";
       const first = keys[0], lastK = keys[keys.length - 1], [lo] = range(z[first]), [, hi] = range(z[lastK]);
@@ -874,7 +870,7 @@
         if (nx && w > b && w < range(z[nx])[0]) { s = nx; msg = `<b>You're between ${keys[i]} and ${nx}.</b> Take ${nx} for a relaxed fit.`; break; }
       }
       // say which colours have the size, so a sold-out size isn't a surprise in the shop
-      const ids = IDS.filter(id => priced(id) && (line === "all" || P[id].line === line));
+      const ids = IDS.filter(priced);
       const have = ids.filter(id => stockOf(id, s) > 0).map(id => P[id].name);
       if (have.length < ids.length) msg += ` <span class="fit-stock">${have.length ? `In stock in ${s}: ${have.join(", ")}` : `${s} is sold out in every colour`}</span>`;
       note.innerHTML = msg;
@@ -885,17 +881,12 @@
         if (hasGsap && !reduce) gsap.fromTo(big, { yPercent: 30, opacity: 0, rotate: -6 }, { yPercent: 0, opacity: 1, rotate: 0, duration: .6, ease: "expo.out" });
       }
     }
-    lineBtns.forEach(b => b.addEventListener("click", () => {
-      line = b.dataset.fitLine;
-      lineBtns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      paintChart(); lastSize = ""; upd();
-    }));
     input.addEventListener("input", upd);
     paintChart(); upd();
   })();
   // static size charts (shop and UNRESTRICTED pages): filled from store.js so they never drift from the fit finder.
   // data-chart="all" is the one chart every pair shares; a line name shows that line's chart
-  $("[data-chart]").forEach(t => {
+  $$("[data-chart]").forEach(t => {
     const k = t.dataset.chart, L = k === "all" ? { sizes: STORE.sizes } : LINES[k]; if (!L) return;
     t.innerHTML = `<caption>${k === "all" ? "Every pair · UNRESTRICTED and classic" : L.name === "Classic" ? "Classic range" : `${L.name} ${L.product}`}</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist (in)</th><th scope="col">Length (in)</th></tr></thead><tbody>${Object.entries(L.sizes).map(([s, v]) => `<tr><td>${s}</td><td>${v.waist}</td><td>${v.length}</td></tr>`).join("")}</tbody>`;
   });
@@ -962,8 +953,6 @@
     // the offer figures come from STORE, so the page stays right if the percentage or the prices change
     const fig = { pct: PCT + "%", pctOff: `${PCT}% off`, minus: "−" + PCT + "%" };
     $$("[data-sp]").forEach(el => { if (fig[el.dataset.sp]) el.textContent = fig[el.dataset.sp]; });
-    const strip = $("#saleStrip");
-    if (strip) strip.innerHTML = `<span><b>${SALE_TITLE}</b><i></i>${PCT}% off every order<i></i>Every pair, the new drop too<i></i>${SALE.dates}<i></i></span>`.repeat(10);
     // worked examples on the Christmas page: what a few bags cost with the sale (store.js → prices and percent)
     const exEl = $("#saleEx");
     if (exEl) {
@@ -1049,7 +1038,7 @@
       $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes(salePhase); });
       const set = (k, v) => $$(`[data-deal="${k}"]`).forEach(el => { el.innerHTML = v; });
       set("line", teaser ? `<i class="sale-dot"></i><span>${SALE_TITLE} from ${dayShort(SALE_START)} · <b>${PCT}% off</b> every order</span>` : `<i class="sale-dot"></i><span>${SALE_TITLE} · <b>${PCT}% off</b> your whole order</span>`);
-      set("card", teaser ? `${SALE_TITLE} · ${dayShort(SALE_START)}` : `${PCT}% off`);
+      set("card", teaser ? `${SALE_TITLE} · ${dayShort(SALE_START)}` : `Xmas · −${PCT}%`);
       set("chip", teaser ? `${SALE_TITLE} starts in` : `${SALE_TITLE} ends in`);
       set("chip-deal", `${PCT}% off every order`);
       set("cd-label", teaser ? "Starts in" : "Ends in");
@@ -1093,7 +1082,7 @@
     $$(".snow").forEach(snowfall);
     garland($("#garland"));
 
-    // the offers stick beside the dates on laptops, unless they are taller than the screen (the open pair builder on a short one)
+    // the offers stick beside the dates on laptops, unless they are taller than the screen
     const offersEl = $(".offers");
     if (offersEl) {
       const fitOffers = () => offersEl.classList.toggle("tall", offersEl.offsetHeight > innerHeight - hdr.offsetHeight - 56);
@@ -1102,28 +1091,187 @@
     }
   })();
 
-  /* ===== the home hero: UNRESTRICTED, out now. The word and the three colourways in depth; on phones one colourway at a
-     time. It plays in as the loader lifts, then leans with the pointer and drifts apart as the page scrolls ===== */
+  /* ===== the home hero: UNRESTRICTED, out now. A stretch test.
+     · The word is elastic: each letter stretches toward the pointer and springs back (the line keeps its width), and a click
+       or a tap sends a ripple through it. It opens squeezed tight, then snaps out to full width as the loader lifts.
+     · The three colourways stand in depth. On laptops a frame locks onto the one under the pointer, with its code, colour and
+       price, and a click opens that colour. A soft light follows the pointer, and a meter reads how far the word is stretched.
+     · On phones one colourway at a time: they take turns, and a tap or a swipe switches; each switch sends a wave through the word.
+     Transforms only, so nothing else on the page moves. For visitors who ask for reduced motion the word stays still ===== */
   (function homeHero() {
     const root = $("#hx");
     if (!root) return;
+    const stage = $(".ur-stage", root), word = $(".ur-word", root);
     const figs = $$(".ur-fig", root), ticksEl = $(".ur-ticks", root), ticks = ticksEl ? $$("button", ticksEl) : [], now = $(".ur-now", root);
+    const lockEl = $(".hx-lock", root), tagEl = $(".hx-tag", root), light = $(".hx-light", root), meter = $("#hxStretch");
+    const corners = lockEl ? $$(":scope > i", lockEl) : [];
+    let tagW = 0;
+    const narrow = matchMedia("(max-width: 899px)");
     // the loader waits for the front colourway's photo
     const first = $(".ur-fig.on img", root);
     const ready = () => { window.__heroReady = true; dispatchEvent(new Event("fdn:heroready")); };
     if (first.complete && first.naturalWidth) ready(); else { first.addEventListener("load", ready, { once: true }); first.addEventListener("error", ready, { once: true }); }
-    if (!reduce) { root.classList.add("pre"); addEventListener("fdn:intro", () => requestAnimationFrame(() => { root.classList.add("go"); root.classList.remove("pre"); }), { once: true }); }
 
-    // phones: the colourways take turns every few seconds while the hero is on screen; the ticks pick one
-    const cycle = ticks.map(b => b.dataset.c), narrow = matchMedia("(max-width: 899px)"), DWELL = 4200;
+    /* --- the elastic word: every letter is a spring. s is its width and sy its height (1 = at rest), t and ty where it's pulled --- */
+    const L = $$(".lt", word).map(el => ({ el, cx: 0, cy: 0, w: 1, s: 1, v: 0, sy: 1, vy: 0, t: 1, ty: 1, hold: 0 }));
+    // the letters grouped by the row they sit on: one row on laptops (UNRESTRICTED), two on phones (UNREST / RICTED)
+    let lines = [], R = 80;
+    function measure() {
+      L.forEach(l => { l.el.style.transform = ""; });
+      const sr = stage.getBoundingClientRect();
+      L.forEach(l => { const r = l.el.getBoundingClientRect(); l.cx = r.left + r.width / 2 - sr.left; l.cy = r.top + r.height / 2 - sr.top; l.w = l.el.offsetWidth || r.width; });
+      lines = [];
+      L.forEach(l => { const row = lines.find(r => Math.abs(r[0].cy - l.cy) < 6); if (row) row.push(l); else lines.push([l]); });
+      lines.forEach(r => r.sort((a, b) => a.cx - b.cx));
+      R = L.reduce((a, l) => a + l.w, 0) / Math.max(1, L.length) * 1.3;
+      paintWord();
+    }
+    // each line is laid out again from its letters' widths and stays centred, so a stretched letter pushes its neighbours aside
+    function paintWord() {
+      lines.forEach(line => {
+        const W = line.reduce((a, l) => a + l.w, 0), W2 = line.reduce((a, l) => a + l.w * l.s, 0);
+        let x = -(W2 - W) / 2, nat = 0;
+        line.forEach(l => {
+          const dx = x + l.w * l.s / 2 - nat - l.w / 2;
+          l.el.style.transform = `translate3d(${dx.toFixed(2)}px,0,0) scale(${l.s.toFixed(4)},${l.sy.toFixed(4)})`;
+          x += l.w * l.s; nat += l.w;
+        });
+      });
+    }
+    let ptX = -1e4, ptY = -1e4, inside = false, act = 0;
+    const waves = [];
+    const SPRING = .13, DAMP = .78, STEP = 1000 / 60;
+    // a ripple: starts at x (stage px), travels at speed px/ms, and gives each letter a push as it passes
+    function ripple(x, amp, speed) { if (reduce) return; waves.push({ x, t0: performance.now(), amp, speed, hit: L.map(() => 0) }); kick(); }
+    function integrate(t) {
+      for (const wv of waves) L.forEach((l, k) => { if (!wv.hit[k] && t >= wv.t0 + Math.abs(l.cx - wv.x) / wv.speed) { wv.hit[k] = 1; l.v += wv.amp; l.vy += wv.amp * .4; } });
+      for (let k = waves.length - 1; k >= 0; k--) if (!waves[k].hit.includes(0)) waves.splice(k, 1);
+      act += ((inside ? 1 : 0) - act) * .08;
+      // the pull: letters near the pointer widen, the rest of the line gives up the same width, so the line keeps its length
+      lines.forEach(line => {
+        const g = line.map(l => { const dx = (ptX - l.cx) / R, dy = (ptY - l.cy) / (R * 3); return Math.exp(-dx * dx - dy * dy); });
+        const W = line.reduce((a, l) => a + l.w, 0), G = line.reduce((a, l, k) => a + l.w * g[k], 0) / W;
+        line.forEach((l, k) => { l.t = 1 + act * .6 * (g[k] - G); l.ty = 1 + act * .14 * g[k]; });
+      });
+      let moving = waves.length > 0 || Math.abs((inside ? 1 : 0) - act) > .002;
+      L.forEach(l => {
+        if (l.hold) { if (t < l.hold) { l.s = .16; l.v = 0; moving = true; return; } l.hold = 0; }
+        l.v = (l.v + (l.t - l.s) * SPRING) * DAMP; l.s += l.v;
+        l.vy = (l.vy + (l.ty - l.sy) * SPRING) * DAMP; l.sy += l.vy;
+        if (Math.abs(l.v) + Math.abs(l.t - l.s) + Math.abs(l.vy) + Math.abs(l.ty - l.sy) > .001) moving = true;
+      });
+      return moving;
+    }
+
+    /* --- the lock: a frame finds the colourway under the pointer (laptops), with its code, colour and price --- */
+    const canLock = () => fine && !narrow.matches;
+    const front = [...figs].sort((a, b) => b.classList.contains("is-c") - a.classList.contains("is-c"));
+    const GLY = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789/";
+    let locked = null, placed = false, bx = 0, by = 0, bw = 0, bh = 0;
+    function hitFig(cx, cy) {
+      for (const f of front) { const r = $("img", f).getBoundingClientRect(); if (cx > r.left + r.width * .12 && cx < r.right - r.width * .12 && cy > r.top && cy < r.top + r.height * .86) return f; }
+      return null;
+    }
+    // the model from head to hem, in stage px
+    function boxOf(f, sr) {
+      const r = $("img", f).getBoundingClientRect(), fr = f.getBoundingClientRect(), sb = parseFloat(f.style.getPropertyValue("--sb")) || .8;
+      const bottom = Math.min(r.bottom, fr.top + fr.height * (sb + .02), sr.bottom - 64);
+      return { x: r.left - sr.left - 14, y: r.top - sr.top - 14, w: r.width + 28, h: Math.max(80, bottom - r.top + 14) };
+    }
+    // the code and colour type themselves in, the way a file decodes
+    function decode(el) {
+      if (reduce) return;
+      const fin = el.textContent; let k = 0;
+      clearInterval(el._d);
+      el._d = setInterval(() => {
+        k++;
+        el.textContent = [...fin].map((c, i) => c === " " || i < k / 2 ? c : GLY[Math.random() * GLY.length | 0]).join("");
+        if (k / 2 >= fin.length) { clearInterval(el._d); el.textContent = fin; }
+      }, 26);
+    }
+    function setLock(f) {
+      if (f === locked) return;
+      locked = f;
+      root.classList.toggle("has-lock", !!f);
+      figs.forEach(x => x.classList.toggle("is-focus", x === f));
+      if (!f) { stage.dataset.cursor = "Stretch"; return; }
+      const id = f.dataset.c;
+      stage.dataset.cursor = "View";
+      tagEl.innerHTML = `<b>${P[id].code}</b><span class="ht-n">${P[id].name}</span>${priced(id) ? `<span class="ht-pr">${priceHTML(id)}</span>` : ""}<i aria-hidden="true">→</i>`;
+      // the tag keeps the width of the final text while the letters decode, so its edge doesn't jitter
+      tagEl.style.width = ""; tagW = tagEl.offsetWidth; tagEl.style.width = tagW + "px";
+      decode($("b", tagEl)); decode($(".ht-n", tagEl));
+      lockEl.classList.remove("acq"); void lockEl.offsetWidth; lockEl.classList.add("acq");
+      root.classList.add("used");
+      kick();
+    }
+
+    /* --- one loop for all of it; it runs only while something is moving --- */
+    let px0 = 0, py0 = 0, px1 = 0, py1 = 0, sy = 0, lx = 0, ly = 0, visible = true, raf = 0, last = 0, acc = 0, lastM = 100;
+    const lit = !!light && fine && !reduce;
+    function frame(t) {
+      raf = 0;
+      const dt = Math.min(80, t - (last || t)); last = t; acc += dt;
+      let moving = false, n = 0;
+      if (!reduce) {
+        while (acc >= STEP && n < 5) { moving = integrate(t) || moving; acc -= STEP; n++; }
+        if (n) paintWord(); else moving = true;
+        // depth: the word and the three lean with the pointer; scrolling away, the word rises slower than the models
+        px1 += (px0 - px1) * .08; py1 += (py0 - py1) * .08;
+        const h = root.offsetHeight || 1, k = Math.min(1, Math.max(0, sy / h));
+        word.style.transform = `translate3d(${(-px1 * 14).toFixed(2)}px,${(-py1 * 8 + k * h * .22).toFixed(2)}px,0)`;
+        // each model moves on its own: a transform on the cast would flatten it under the word, face and all
+        const py = `${(k * h * .08).toFixed(2)}px`;
+        figs.forEach(f => { const d = f.classList.contains("is-c") ? 1.6 : .7; f.style.setProperty("--px", `${(px1 * (10 + 12 * d)).toFixed(2)}px`); f.style.setProperty("--py", py); });
+        stage.style.opacity = String(1 - k * .55);
+        if (Math.abs(px0 - px1) + Math.abs(py0 - py1) > .002) moving = true;
+      }
+      if (lit && inside) {
+        lx += (ptX - lx) * .1; ly += (ptY - ly) * .1;
+        light.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0)`;
+        if (Math.abs(ptX - lx) + Math.abs(ptY - ly) > .5) moving = true;
+      }
+      if (locked) {
+        const b = boxOf(locked, stage.getBoundingClientRect()), e = reduce || !placed ? 1 : .2;
+        placed = true;
+        bx += (b.x - bx) * e; by += (b.y - by) * e; bw += (b.w - bw) * e; bh += (b.h - bh) * e;
+        // the four corners and the tag move by transforms alone, so the frame never shifts the layout
+        const K = 20, rt = bx + bw / 2 > stage.clientWidth * .6, at2 = (el, x, y) => { el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; };
+        at2(corners[0], bx, by); at2(corners[1], bx + bw - K, by); at2(corners[2], bx, by + bh - K); at2(corners[3], bx + bw - K, by + bh - K);
+        at2(tagEl, rt ? bx - 12 - tagW : bx + bw + 12, by + bh * .3);
+        lockEl.classList.toggle("rt", rt);
+        if (Math.abs(b.x - bx) + Math.abs(b.y - by) + Math.abs(b.w - bw) + Math.abs(b.h - bh) > .5) moving = true;
+      }
+      if (meter) { const m = Math.round(Math.max(...L.map(l => l.s)) * 100); if (m !== lastM) { lastM = m; meter.textContent = Math.max(100, m) + "%"; } }
+      if (moving && visible) raf = requestAnimationFrame(frame); else { last = 0; acc = 0; }
+    }
+    function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+
+    /* --- the intro: squeezed tight in the middle, then released from the centre out, overshooting like a band let go --- */
+    if (!reduce) root.classList.add("pre");
+    addEventListener("fdn:intro", () => requestAnimationFrame(() => {
+      measure();
+      // the loader wipes up from the bottom, so the word (at the top) is uncovered last: the release waits for it
+      const ldr = $("#loader"), wait = ldr && getComputedStyle(ldr).display !== "none" ? 400 : 120;
+      if (!reduce) { const t0 = performance.now() + wait; lines.forEach(row => { const mid = (row.length - 1) / 2; row.forEach((l, k) => { l.s = .16; l.hold = t0 + Math.abs(k - mid) * 46; }); }); }
+      root.classList.add("go"); root.classList.remove("pre");
+      kick();
+    }), { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!root.classList.contains("pre")) measure(); });
+    let rt = 0;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { measure(); placed = false; kick(); }, 160); });
+
+    /* --- phones: the colourways take turns every few seconds while the hero is on screen; the ticks, a tap or a swipe pick one --- */
+    const cycle = ticks.map(b => b.dataset.c), DWELL = 4200;
     let cur = 0, timer = 0, onScreen = true;
-    function show(i) {
+    function show(i, from) {
       cur = (i + cycle.length) % cycle.length;
       const c = cycle[cur];
       figs.forEach(f => f.classList.toggle("on", f.dataset.c === c));
       ticks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c)));
-      if (now) now.innerHTML = `<span>${P[c].code}</span>${P[c].name}`;
+      if (now) now.innerHTML = `<a href="${url("unrestricted", "#" + c)}"><span>${P[c].code}</span>${P[c].name}<i aria-hidden="true">→</i></a>`;
       if (ticksEl.classList.contains("run")) { ticksEl.classList.remove("run"); void ticksEl.offsetWidth; ticksEl.classList.add("run"); }
+      ripple(from === "right" ? stage.clientWidth + 40 : -40, .1, 1.1);
     }
     function run() {
       clearInterval(timer);
@@ -1133,31 +1281,54 @@
       if (go) timer = setInterval(() => show(cur + 1), DWELL);
     }
     if (ticksEl) {
-      ticks.forEach((b, i) => b.addEventListener("click", () => { show(i); run(); }));
+      ticks.forEach((b, i) => b.addEventListener("click", e => { e.stopPropagation(); show(i); run(); }));
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(root);
       document.addEventListener("visibilitychange", run);
       narrow.addEventListener("change", run);
     }
 
-    // depth: on laptops the word and the three lean with the pointer; scrolling away, the word rises slower than the models
-    if (reduce) return;
-    const word = $(".ur-word", root), cast = $(".ur-cast", root), stage = $(".ur-stage", root);
-    let px0 = 0, py0 = 0, px1 = 0, py1 = 0, sy = 0, raf = 0, visible = true;
-    const step = () => {
-      raf = 0;
-      px1 += (px0 - px1) * .08; py1 += (py0 - py1) * .08;
-      const h = root.offsetHeight || 1, k = Math.min(1, Math.max(0, sy / h));
-      word.style.transform = `translate3d(${(-px1 * 14).toFixed(2)}px,${(-py1 * 8 + k * h * .22).toFixed(2)}px,0)`;
-      cast.style.transform = `translate3d(${(px1 * 10).toFixed(2)}px,${(k * h * .08).toFixed(2)}px,0)`;
-      figs.forEach(f => { const d = f.classList.contains("is-c") ? 1.6 : .7; f.style.setProperty("--px", `${(px1 * 12 * d).toFixed(2)}px`); });
-      stage.style.opacity = String(1 - k * .55);
-      if (Math.abs(px0 - px1) + Math.abs(py0 - py1) > .002) raf = requestAnimationFrame(step);
+    /* --- pointer, touch and clicks --- */
+    const ring = (x, y) => {
+      if (reduce) return;
+      const r = document.createElement("i");
+      r.className = "hx-ring"; r.setAttribute("aria-hidden", "true");
+      r.style.setProperty("--x", x + "px"); r.style.setProperty("--y", y + "px");
+      stage.appendChild(r);
+      r.addEventListener("animationend", () => r.remove());
     };
-    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(step); };
-    if (fine) root.addEventListener("pointermove", e => { px0 = e.clientX / innerWidth * 2 - 1; py0 = e.clientY / innerHeight * 2 - 1; kick(); }, { passive: true });
-    if (fine) root.addEventListener("pointerleave", () => { px0 = py0 = 0; kick(); });
+    const at = e => { const sr = stage.getBoundingClientRect(); return [e.clientX - sr.left, e.clientY - sr.top]; };
+    let idleT = performance.now(), downX = 0, downY = 0, swiped = 0;
+    stage.addEventListener("pointermove", e => {
+      [ptX, ptY] = at(e);
+      if (e.pointerType !== "touch") { inside = true; px0 = e.clientX / innerWidth * 2 - 1; py0 = e.clientY / innerHeight * 2 - 1; }
+      if (lit && e.pointerType !== "touch" && !root.classList.contains("lit")) { lx = ptX; ly = ptY; root.classList.add("lit"); }
+      idleT = performance.now();
+      if (canLock()) setLock(hitFig(e.clientX, e.clientY));
+      kick();
+    }, { passive: true });
+    stage.addEventListener("pointerleave", e => { if (e.pointerType === "touch") return; inside = false; px0 = py0 = 0; root.classList.remove("lit"); setLock(null); kick(); });
+    // touch: a finger on the stage pulls the word too; a sideways swipe switches the colourway (vertical scrolling is left alone)
+    stage.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; [ptX, ptY] = at(e); downX = e.clientX; downY = e.clientY; inside = true; kick(); }, { passive: true });
+    stage.addEventListener("pointerup", e => {
+      if (e.pointerType !== "touch") return;
+      inside = false; kick();
+      const dx = e.clientX - downX, dy = e.clientY - downY;
+      if (narrow.matches && cycle.length && Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = performance.now(); show(cur + (dx < 0 ? 1 : -1), dx < 0 ? "right" : "left"); run(); }
+    }, { passive: true });
+    stage.addEventListener("pointercancel", () => { inside = false; kick(); }, { passive: true });
+    stage.addEventListener("click", e => {
+      if (e.target.closest(".ur-pick") || performance.now() - swiped < 400) return;
+      const [x, y] = at(e);
+      root.classList.add("used");
+      if (narrow.matches && cycle.length) { show(cur + 1); run(); ring(x, y); return; }   // phones: the next colourway
+      const f = locked || hitFig(e.clientX, e.clientY);
+      if (f) { location.href = url("unrestricted", "#" + f.dataset.c); return; }
+      ripple(x, .16, 1.5); ring(x, y);
+    });
+    // laptops, left alone for a while: a slow wave runs through the word now and then
+    setInterval(() => { if (!reduce && visible && !document.hidden && !narrow.matches && !inside && performance.now() - idleT > 4000) ripple(-60, .08, 1.2); }, 5600);
     addEventListener("fdn:scroll", e => { sy = e.detail; if (sy < root.offsetHeight * 1.1) kick(); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(root);
   })();
 
   /* ===== the UNRESTRICTED page: pick a colourway and a size, see its photos, order ===== */
@@ -1189,7 +1360,6 @@
       go.hidden = pr; add.hidden = !pr;
       go.href = size ? directHref(id, size, 1) : `https://wa.me/${STORE.whatsapp}`;
       go.setAttribute("aria-disabled", String(!size));
-      $$("[data-urp-order]").forEach(a => { a.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Hi FIDENTIAL, I'd like to order the ${fullName(id)}. Which sizes do you have?\n\n${signOff()}`)}`; });
     }
     cols.forEach(b => b.addEventListener("click", () => {
       if (b.dataset.urp === id) return;
@@ -1211,7 +1381,6 @@
       go.href = directOrder(id, size, 1);
     });
     add.addEventListener("click", () => { if (!size) { note.textContent = "Pick a size first"; shake(add); return; } addToCart(id, size, 1, track); });
-    $$("[data-urp-order]").forEach(a => a.addEventListener("click", () => pxLead("Contact", `${DROP.name} order: ${P[id].name}`)));
     addEventListener("fdn:cart", () => paint());
     photos(true); paint(true);
 
@@ -1245,7 +1414,7 @@
   })();
 
   /* ===== fairy lights across the top of the Christmas hero: one swag on phones, three on laptops, five on very wide screens.
-     Bulbs light up left to right as the page comes in, then twinkle (CSS, paused off screen) ===== */
+     Bulbs light up left to right as the page comes in, then twinkle; baubles hang from the swags and sway (CSS, paused off screen) ===== */
   function garland(el) {
     if (!el) return;
     const path = $("path", el), COLORS = ["#ffd36b", "#ff4d5a", "#fff1cc", "#35d07f"];
@@ -1268,8 +1437,19 @@
           k++;
         }
       }
+      // baubles: [colour, shade]; the middle swag gets a gold star
+      const BALLS = [["#e3404c", "#6e0c16"], ["#ecc766", "#7a5412"], ["#2fa36d", "#08331f"]];
+      for (let s = 0; s < n; s++) {
+        const x0 = -12 + s * span, cx = x0 + span / 2, big = W >= 1024;
+        // [where on the swag, thread length, ball size]: a big one at the low point, two smaller ones either side
+        [[.5, W < 640 ? 18 : 34, W < 640 ? 22 : 30], big ? [.24, 12, 18] : [.22, 6, 14], big ? [.76, 20, 20] : [.78, 10, 15]].forEach(([t, l, size], j) => {
+          const u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * (x0 + span), y = u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0;
+          const star = j === 0 && s === (n - 1) / 2 && n > 1, [c, c2] = BALLS[(s * 3 + j) % 3];
+          html += `<b class="orn${star ? " star" : ""}" style="left:${x.toFixed(1)}px;top:${(y - 1).toFixed(1)}px;--l:${l}px;--s:${star ? size + 8 : size}px;--c:${c};--c2:${c2};--t:${(3.2 + (s + j) % 3 * .7).toFixed(1)}s;--d:-${(j * 1.3 + s * .6).toFixed(1)}s;--on:${(x / W * 1.6).toFixed(2)}s"></b>`;
+        });
+      }
       path.setAttribute("d", d);
-      $$("i", el).forEach(i => i.remove());
+      $$("i, b", el).forEach(i => i.remove());
       el.insertAdjacentHTML("beforeend", html);
     }
     new ResizeObserver(lay).observe(el);
