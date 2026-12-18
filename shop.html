@@ -96,6 +96,7 @@
         "url": "https://www.fidential.shop/shop#black-panther",
         "priceCurrency": "LKR",
         "price": "2320",
+        "validFrom": "2026-12-20T00:00:00+05:30",
         "priceValidUntil": "2026-12-25",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -134,6 +135,7 @@
         "url": "https://www.fidential.shop/shop#blue-sky",
         "priceCurrency": "LKR",
         "price": "2320",
+        "validFrom": "2026-12-20T00:00:00+05:30",
         "priceValidUntil": "2026-12-25",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -171,6 +173,7 @@
         "url": "https://www.fidential.shop/shop#shadow-beige",
         "priceCurrency": "LKR",
         "price": "2320",
+        "validFrom": "2026-12-20T00:00:00+05:30",
         "priceValidUntil": "2026-12-25",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
@@ -189,6 +192,9 @@
 }
 </script>
 <link rel="stylesheet" href="site.css">
+<!-- the sale state (teaser, live or off) is marked before the page is drawn, so each state's parts show from the first frame -->
+<script src="store.js"></script>
+<script>(function(){var s=window.FDN_STORE&&FDN_STORE.sale,h=document.documentElement,q=!/(^|\.)fidential\.shop$/.test(location.hostname)&&new URLSearchParams(location.search).get("sale"),n=Date.now(),p=!s?"off":/^(teaser|live|off)$/.test(q)?q:n<Date.parse(s.starts)?"teaser":n<Date.parse(s.ends)?"live":"off";h.setAttribute("data-sale",p);if(p!=="off")h.classList.add("sale-on");})();</script>
 <!-- Meta Pixel (dataset "FIDENTIAL Website", ID 1806991788101680). PageView fires here; ViewContent, AddToCart, InitiateCheckout,
      Lead and Contact fire from site.js (search "Meta Pixel"). There is no Purchase event on purpose: payment happens later in WhatsApp. -->
 <script>
@@ -457,7 +463,7 @@ fbq('track', 'PageView');
       <h2 class="pm-name" id="pmName">FIDENTIAL</h2>
       <p class="pm-price" id="pmPrice"></p>
       <p class="pm-direct" id="pmDirect" hidden>Just dropped. Choose your size and send the order on WhatsApp: we reply to confirm the price and delivery.</p>
-      <p class="deal-line" data-deal="line" data-when="teaser live" hidden></p>
+      <p class="deal-line" data-deal="line" data-when="teaser live"></p>
       <p class="pm-rate" id="pmRate" hidden></p>
       <p class="pm-desc" id="pmDesc"></p>
       <div class="pm-lbl"><span class="mono">Choose your size</span><button class="link-btn" type="button" id="pmGuideBtn" aria-expanded="false" aria-controls="pmGuide">Size guide</button></div>
@@ -477,7 +483,6 @@ fbq('track', 'PageView');
   </div>
 </div>
 
-<script src="store.js"></script>
 <script src="vendor/gsap-3.12.5.min.js"></script>
 <script src="vendor/lenis-1.1.13.min.js"></script>
 <script src="site.js"></script>

@@ -152,11 +152,11 @@ The sale is set in `store.js`:
 
 ```js
 sale: {
-  name: "Christmas", starts: "2026-12-11T00:00:00+05:30", ends: "2026-12-26T00:00:00+05:30", dates: "11–25 December", percent: 20
+  name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-26T00:00:00+05:30", dates: "20–25 December", percent: 20
 },
 ```
 
-It runs from Friday 11 December, 00:00, until the end of Friday 25 December (Christmas Day), Sri Lanka time. `ends` is midnight at the start of 26 December. `percent` comes off the whole order: every pair, every size, the classic range and UNRESTRICTED alike. For example:
+It runs for six days, from Sunday 20 December at 12:00 AM until the end of Friday 25 December (Christmas Day), Sri Lanka time. (It was first set for 11 December; on 18 December the start moved to the 20th.) `ends` is midnight at the start of 26 December. `percent` comes off the whole order: every pair, every size, the classic range and UNRESTRICTED alike. For example:
 
 | In the bag | Regular | With 20% off |
 | --- | --- | --- |
@@ -168,24 +168,26 @@ It runs from Friday 11 December, 00:00, until the end of Friday 25 December (Chr
 The bag shows the discount as its own line ("Christmas Sale · 20% off"), and the WhatsApp message lists it with the total. To keep some pairs out of a future sale, add `only` with the pairs it covers, for example `only: ["black-panther", "blue-sky", "shadow-beige"]`.
 
 ### Where it shows
-- **Its own page**, `/christmas`: the offer ("20% off everything", with a receipt of what a few bags cost, worked out from the prices in `store.js`), a calendar of the 15 sale days (Christmas Day in gold, the days gone crossed off), the countdown, all six pairs, and how the offer works.
+- **Its own page**, `/christmas`: the offer ("20% off everything", with a receipt of what a few bags cost, worked out from the prices in `store.js`), a calendar of the six sale days (Christmas Day in gold, the days gone crossed off), the countdown, all six pairs, and how the offer works.
 - **Everywhere else, in gold:** a "Christmas Sale" link in the menu, the card beside the home hero ("20% off" and the time left), a door on the home page, the chip on the shop page, a berry-red tag on every pair ("Xmas · −20%" on the cards, "−20%" on the home range, beside "New" on the UNRESTRICTED pairs), a "Christmas Sale · 20% off your whole order" line under the price on `/unrestricted` and in the product window, the struck-through regular price beside the sale price on every card, the bag (which works out the discount and lists it in the WhatsApp message), and a "Merry Christmas from the FIDENTIAL team" line in the footer.
 - **The Christmas look:** evergreen, gold and berry red. On the Christmas page: fairy lights with baubles and a gold star hanging from them and swaying, soft out-of-focus tree lights, snow, "Sale" in gold foil that catches the light, and the offer wrapped like a present (gold edge, gold-dot paper, a red ribbon and bow). The baubles are drawn by `garland()` in `site.js` (one at the low point of each swag, two smaller ones beside it). Everything pauses when it scrolls off screen; snow, lights, swaying and shimmer stay off for visitors who ask their device for reduced motion. The colours are `--gold`, `--pine` and `--berry` in `site.css`.
 
 ### It switches on its own, by Sri Lanka time
-- **Before `starts`:** a teaser, with the dates, a countdown to the start and "Get it first on WhatsApp". Prices stay at the regular price.
+- **Before `starts`:** a teaser, with the dates, a countdown to the start, "Get it first on WhatsApp" and "Add to calendar". Prices stay at the regular price; the cards carry a "Christmas Sale · 20 Dec" tag, the home door says "See the offer", and the Christmas page says everything *goes* 20% off from 20 Dec.
 - **From `starts` until `ends`:** the sale is live, as above.
 - **After `ends`:** the menu link, the home card and door, the shop's sale chip and the footer line disappear, and prices go back to the regular price. The Christmas page says the sale has ended and points to the shop and to UNRESTRICTED. The search-engine prices switch back too.
 
 To check each state before it happens, open a local or Vercel preview address with `?sale=teaser`, `?sale=live` or `?sale=off` on the end (for example `http://127.0.0.1:5500/christmas.html?sale=off`). This doesn't work on fidential.shop itself, so customers can't switch the sale on early.
 
-The figures in the pages ("20%", the receipt, the bag) follow `percent` by themselves. If you change the percentage, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `christmas.html` and `index.html`, the `og:description` of `unrestricted.html`, `11–25 December` and `15 days` in the pages, the sale prices and the `priceValidUntil` date (the last sale day) in the search-engine data in `shop.html` and `unrestricted.html`, and the preview pictures `img/og-christmas.jpg` and `img/og-home.jpg` (its gold strip names the offer).
+How each page shows the right state: `store.js` loads in the `<head>`, and a short script beside it marks the page with the current state (`<html data-sale="teaser">`) before anything is drawn. `site.css` then shows only that state's parts. Each part names its states in `data-when` (for example `data-when="teaser live"`), so nothing appears late or jumps. A page left open moves on by itself at midnight. If you add something that belongs to one state, give it `data-when` and leave out `hidden`.
+
+The figures in the pages ("20%", the receipt, the bag) follow `percent` by themselves. If you change the percentage, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `christmas.html` and `index.html`, the `og:description` of `unrestricted.html`, `20–25 December` in the pages (the script rewrites the calendar and the dates as each page opens, but keep the files in step for search engines and link previews), the sale prices and the `validFrom` (the start) and `priceValidUntil` (the last sale day) dates in the search-engine data in `shop.html` and `unrestricted.html`, and the preview pictures `img/og-christmas.jpg` and `img/og-home.jpg` (both name the dates).
 
 ### After the sale (from 26 December)
 The site handles the switch by itself. Tidy up when convenient:
 1. **Descriptions:** in the `<head>` of `index.html`, take the Christmas Sale wording out of the description, the keywords ("Christmas sale Sri Lanka") and the `og:description` line; in `unrestricted.html`, out of the `og:description` line.
 2. **Link preview:** `img/og-home.jpg` (used by the home page and the shop) has a gold Christmas strip along the bottom. Point `og:image` in `index.html` and `shop.html` at `img/og-unrestricted-live.jpg`, the same picture without the strip.
-3. **Search-engine data:** in `shop.html`, change each classic pair's `"price": "2320"` to `"price": "2900"`; in `unrestricted.html`, change each `"price": "3120"` to `"price": "3900"`. In both, delete the `"priceValidUntil"` and `"priceSpecification"` lines. (The script already shows search engines the regular prices after the sale; this makes the files match.)
+3. **Search-engine data:** in `shop.html`, change each classic pair's `"price": "2320"` to `"price": "2900"`; in `unrestricted.html`, change each `"price": "3120"` to `"price": "3900"`. In both, delete the `"validFrom"`, `"priceValidUntil"` and `"priceSpecification"` lines. (The script already shows search engines the regular prices after the sale; this makes the files match.)
 4. **The Christmas page:** keep it for a while (old ads and posts still land there and are sent on to the shop). When it's no longer needed, delete its `<url>` block from `sitemap.xml`. Later you can delete `christmas.html` and its links in the five pages.
 5. Publish, then refresh the previews in Facebook's Sharing Debugger.
 
@@ -239,10 +241,10 @@ After publishing:
 - Product photos come in two sizes, so phones download the smaller one when it's sharp enough. Photos further down the page load as they come near.
 - The 3D fabric (and Three.js) loads only when a visitor scrolls near it.
 - The full intro plays once a day. Visitors back within 24 hours get the quick version.
-- Nothing on the pages jumps while they load: images have their sizes set, and the sale's offer and calendar are written into the Christmas page.
+- Nothing on the pages jumps while they load (layout shift 0 on every page, in each sale state, on a phone and a laptop): images have their sizes set, the sale's offer and calendar are written into the Christmas page, the sale state is set before the first frame, and the room for the cards and sizes is kept while the script draws them.
 - Scrolling holds 60 frames a second on every page, even on a phone slowed down four times. Snow and the hero's idle wave run only while they're on screen.
 
-Lighthouse on a local copy, 17 December 2026, mobile: Performance 87–90 (home), 93 (shop), 91 (UNRESTRICTED), 96 (Christmas Sale) and 95 (reviews); on a laptop the home page scores 100. Accessibility, Best Practices and SEO were 100 on all five. On the home page, the hero's intro animation is what holds Performance below 90 on phones. Google's PageSpeed Insights varies a few points between runs.
+Lighthouse on a local copy, 18 December 2026, mobile: Performance 88–89 (home), 92–96 (shop), 91 (UNRESTRICTED), 93–96 (Christmas Sale) and 94–95 (reviews); on a laptop the home page scores 100. Accessibility, Best Practices and SEO were 100 on all five. On the home page, the hero's intro animation is what holds Performance below 90 on phones. Google's PageSpeed Insights varies a few points between runs.
 
 ## Hosting (GitHub → Vercel, domain at GoDaddy)
 The code is in the GitHub repository `ionikcollectives/Fidential`. Vercel publishes it at **https://www.fidential.shop**, and the domain is registered at GoDaddy.

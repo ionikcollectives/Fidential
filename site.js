@@ -232,7 +232,7 @@
     host.innerHTML = IDS.map(id => {
       const p = P[id];
       return `<li><a class="tile" href="${url("shop", "#" + id)}" data-open="${id}" data-cursor="View">
-        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : ""}${covered(id) ? `<b class="tile-badge sale" data-when="live" hidden><i class="sale-dot"></i>−${PCT}%</b>` : ""}</span>
+        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : ""}${covered(id) ? `<b class="tile-badge sale" data-when="live"><i class="sale-dot"></i>−${PCT}%</b>` : ""}</span>
         <span class="tile-body"><span class="tile-line">${p.line === "unrestricted" ? DROP.name : "Classic"}</span><span class="tile-name">${p.name}</span><span class="tile-price" data-price="${id}">${priceHTML(id)}</span></span>
       </a></li>`;
     }).join("");
@@ -945,7 +945,7 @@
 
   /* ===== the sale: every price and chip on the page; on the Christmas page also the days, the countdown and the worked examples ===== */
   (function sale() {
-    if (!SALE) { $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes("off"); }); return; }
+    if (!SALE) { document.documentElement.dataset.sale = "off"; $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes("off"); }); return; }
     const sec = $("#sale"), pad = n => String(n).padStart(2, "0");
     const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Colombo" });
     const dayShort = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
@@ -981,7 +981,8 @@
     let dayKey = "";
     function paintDays() {
       if (!calEl) return;
-      const i = salePhase === "live" ? Math.floor((Date.now() - SALE_START) / 864e5) : -1, key = salePhase + i;
+      // today, counted from the start (a preview of the live sale before it opens marks the first day)
+      const i = salePhase === "live" ? Math.min(days - 1, Math.max(0, Math.floor((Date.now() - SALE_START) / 864e5))) : -1, key = salePhase + i;
       if (key === dayKey) return;
       dayKey = key;
       calEl.classList.toggle("soon", salePhase === "teaser");
@@ -1025,7 +1026,7 @@
         (data["@graph"] || []).forEach(n => {
           const o = n.offers, ps = o && o.priceSpecification; if (!ps) return;
           o.price = (Array.isArray(ps) ? ps.find(x => x.priceType) || ps[0] : ps).price;
-          delete o.priceSpecification; delete o.priceValidUntil;
+          delete o.priceSpecification; delete o.priceValidUntil; delete o.validFrom;
         });
         ldEl.textContent = JSON.stringify(data);
       } catch (e) {}
@@ -1034,6 +1035,8 @@
     // show the right state everywhere: sections, chips, prices, bag, the example message
     function paint() {
       const isOn = salePhase !== "off", teaser = salePhase === "teaser";
+      // the page head marks the state before the first frame (site.css shows that state's parts); keep it in step when the clock moves it on
+      document.documentElement.dataset.sale = salePhase;
       document.documentElement.classList.toggle("sale-on", isOn);
       $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes(salePhase); });
       const set = (k, v) => $$(`[data-deal="${k}"]`).forEach(el => { el.innerHTML = v; });
@@ -1041,6 +1044,9 @@
       set("card", teaser ? `${SALE_TITLE} · ${dayShort(SALE_START)}` : `Xmas · −${PCT}%`);
       set("chip", teaser ? `${SALE_TITLE} starts in` : `${SALE_TITLE} ends in`);
       set("chip-deal", `${PCT}% off every order`);
+      set("shop-eb", teaser ? `From ${dayShort(SALE_START)} · Every pair` : "On sale · Every pair");
+      set("door-go", teaser ? "See the offer" : "Shop the sale");
+      set("shop-verb", teaser ? "goes" : "is");
       set("cd-label", teaser ? "Starts in" : "Ends in");
       set("when", teaser ? `${SALE.dates} · ${days === 1 ? "One day" : days + " days"} only` : isOn ? `Live now · Ends ${day(SALE_END - 1)}` : `Ended · ${SALE.dates}`);
       set("ends", teaser ? `Starts ${dayShort(SALE_START)}` : `Ends ${dayShort(SALE_END - 1)}`);

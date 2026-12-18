@@ -30,9 +30,15 @@ a:hover{background:transparent;color:var(--chalk)}
 .go a + a{background:transparent;color:var(--chalk);border-color:var(--line-2)}
 .go a + a:hover{border-color:var(--chalk)}
 a:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+/* the brand, top left, back to the home page */
+.brand{position:absolute;top:max(26px,env(safe-area-inset-top,0px));left:max(20px,env(safe-area-inset-left,0px));min-height:0;padding:0;border:0;background:none}
+.brand:hover{background:none}
+.brand img{display:block;width:auto;height:22px}
+@media (min-width:768px){.brand{left:max(48px,env(safe-area-inset-left,0px));top:max(34px,env(safe-area-inset-top,0px))}}
 </style>
 </head>
 <body>
+  <a class="brand" href="/" aria-label="FIDENTIAL home"><img src="/img/logo_white-480.png" alt="FIDENTIAL" width="480" height="56"></a>
   <p class="eyebrow">Error 404</p>
   <h1>Off the<br><span>floor.</span></h1>
   <p class="lede">This page doesn't exist. The shorts do.</p>

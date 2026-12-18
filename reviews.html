@@ -58,6 +58,9 @@
 }
 </script>
 <link rel="stylesheet" href="site.css">
+<!-- the sale state (teaser, live or off) is marked before the page is drawn, so each state's parts show from the first frame -->
+<script src="store.js"></script>
+<script>(function(){var s=window.FDN_STORE&&FDN_STORE.sale,h=document.documentElement,q=!/(^|\.)fidential\.shop$/.test(location.hostname)&&new URLSearchParams(location.search).get("sale"),n=Date.now(),p=!s?"off":/^(teaser|live|off)$/.test(q)?q:n<Date.parse(s.starts)?"teaser":n<Date.parse(s.ends)?"live":"off";h.setAttribute("data-sale",p);if(p!=="off")h.classList.add("sale-on");})();</script>
 <!-- Meta Pixel (dataset "FIDENTIAL Website", ID 1806991788101680): PageView only on this page -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -116,12 +119,12 @@ fbq('track', 'PageView');
 <main id="top" tabindex="-1">
 
   <section class="rvp-hero" aria-labelledby="rvTitle">
-    <canvas class="snow" aria-hidden="true" data-when="teaser live" hidden></canvas>
-    <div class="garland" id="garland" aria-hidden="true" data-when="teaser live" hidden><svg><path/></svg></div>
+    <canvas class="snow" aria-hidden="true" data-when="teaser live"></canvas>
+    <div class="garland" id="garland" aria-hidden="true" data-when="teaser live"><svg><path/></svg></div>
     <div class="wrap rvp-hero-in">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Reviews</span></nav>
       <div class="rvp-head">
-        <p class="eyebrow rvp-eb"><i class="sale-dot" data-when="teaser live" hidden></i><span id="rvEb">Reviews · Be the first</span></p>
+        <p class="eyebrow rvp-eb"><i class="sale-dot" data-when="teaser live"></i><span id="rvEb">Reviews · Be the first</span></p>
         <h1 class="rvp-title" id="rvTitle"><span class="ln"><span>Worn them?</span></span> <span class="ln"><span class="o">Rate them.</span></span></h1>
       </div>
       <div class="rvp-side">
@@ -261,7 +264,7 @@ fbq('track', 'PageView');
         </div>
         <div class="rv-side" aria-hidden="true">
           <div class="rv-tag" id="rvTag">
-            <span class="rv-bow" data-when="teaser live" hidden><svg viewBox="0 0 72 42"><defs><linearGradient id="bowR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4737c"/><stop offset=".55" stop-color="#d8323f"/><stop offset="1" stop-color="#9c1825"/></linearGradient></defs><path fill="#97172a" d="M33 10 24 40l5.5-2.6L33 42l3.5-31Zm6 0 9 30-5.5-2.6L39 42l-3.5-31Z"/><path fill="url(#bowR)" d="M36 8C28-2 7-4 5 8c-2 11 17 12 31 2Zm0 0c8-10 29-12 31 0 2 11-17 12-31 2Z"/><path fill="none" stroke="rgba(80,0,12,.45)" stroke-width="1.2" d="M33 8c-6-5-15-7-21-3m27 3c6-5 15-7 21-3"/><rect x="31.5" y="2.5" width="9" height="11" rx="3" fill="#c22a37"/></svg></span>
+            <span class="rv-bow" data-when="teaser live"><svg viewBox="0 0 72 42"><defs><linearGradient id="bowR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4737c"/><stop offset=".55" stop-color="#d8323f"/><stop offset="1" stop-color="#9c1825"/></linearGradient></defs><path fill="#97172a" d="M33 10 24 40l5.5-2.6L33 42l3.5-31Zm6 0 9 30-5.5-2.6L39 42l-3.5-31Z"/><path fill="url(#bowR)" d="M36 8C28-2 7-4 5 8c-2 11 17 12 31 2Zm0 0c8-10 29-12 31 0 2 11-17 12-31 2Z"/><path fill="none" stroke="rgba(80,0,12,.45)" stroke-width="1.2" d="M33 8c-6-5-15-7-21-3m27 3c6-5 15-7 21-3"/><rect x="31.5" y="2.5" width="9" height="11" rx="3" fill="#c22a37"/></svg></span>
             <span class="rv-hole"></span>
             <p class="rv-tag-row"><span>FDN—Review</span><span id="pvDate"></span></p>
             <span class="stars" id="pvStars"></span>
@@ -288,12 +291,12 @@ fbq('track', 'PageView');
       <a class="gift" href="christmas.html" data-when="teaser live" data-reveal>
         <canvas class="snow" aria-hidden="true"></canvas>
         <span class="gift-bow" aria-hidden="true"><svg viewBox="0 0 72 42"><defs><linearGradient id="bowGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e3a3"/><stop offset=".55" stop-color="#e2b85a"/><stop offset="1" stop-color="#a8792a"/></linearGradient></defs><path fill="#b98a33" d="M33 10 24 40l5.5-2.6L33 42l3.5-31Zm6 0 9 30-5.5-2.6L39 42l-3.5-31Z"/><path fill="url(#bowGold)" d="M36 8C28-2 7-4 5 8c-2 11 17 12 31 2Zm0 0c8-10 29-12 31 0 2 11-17 12-31 2Z"/><path fill="none" stroke="rgba(90,60,10,.45)" stroke-width="1.2" d="M33 8c-6-5-15-7-21-3m27 3c6-5 15-7 21-3"/><path fill="none" stroke="rgba(255,250,225,.6)" d="M9 7c1-4 6-6 12-4m42 4c-1-4-6-6-12-4"/><rect x="31.5" y="2.5" width="9" height="11" rx="3" fill="#d6a948"/></svg></span>
-        <span class="gift-eb"><i class="sale-dot"></i><span data-deal="band-when">11–25 December</span></span>
+        <span class="gift-eb"><i class="sale-dot"></i><span data-deal="band-when">20–25 December</span></span>
         <span class="gift-title">One to keep,<br><span class="o">one to gift.</span></span>
         <span class="gift-copy"><b data-sp="pctOff">20% off</b> your whole order: every FIDENTIAL short, the new UNRESTRICTED drop included. Any colour, any size.</span>
         <span class="btn btn-solid gift-go"><span data-deal="band-cta">Shop the <span class="xl">Christmas </span>sale</span><i aria-hidden="true">→</i></span>
       </a>
-      <a class="gift plain" href="shop.html" data-when="off" hidden data-reveal>
+      <a class="gift plain" href="shop.html" data-when="off" data-reveal>
         <span class="gift-eb">Six pairs · Two lines</span>
         <span class="gift-title">Which pair<br><span class="o">is yours?</span></span>
         <span class="gift-copy">The new UNRESTRICTED Active Short and the classic range, in premium Scuba fabric.</span>
@@ -306,7 +309,7 @@ fbq('track', 'PageView');
 <footer class="ftr">
   <div class="wrap">
     <img class="ftr-logo" src="img/logo_white.png" alt="FIDENTIAL" width="1271" height="148" loading="lazy">
-    <p class="ftr-xmas" data-when="teaser live" hidden><i class="sale-dot"></i>Merry Christmas from the FIDENTIAL team</p>
+    <p class="ftr-xmas" data-when="teaser live"><i class="sale-dot"></i>Merry Christmas from the FIDENTIAL team</p>
     <div class="ftr-grid">
       <div>
         <p class="mono">Orders and questions</p>
@@ -343,7 +346,6 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
-<script src="store.js"></script>
 <script src="vendor/lenis-1.1.13.min.js"></script>
 <script>
 (() => {
@@ -380,6 +382,7 @@ fbq('track', 'PageView');
   const phaseNow = () => !SALE ? "off" : ["teaser", "live", "off"].includes(forcedSale) ? forcedSale : Date.now() < SALE_START ? "teaser" : Date.now() < SALE_END ? "live" : "off";
   let salePhase = phaseNow();
   function paintSale() {
+    document.documentElement.dataset.sale = salePhase;
     document.documentElement.classList.toggle("sale-on", salePhase !== "off");
     $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes(salePhase); });
     if (!SALE) return;

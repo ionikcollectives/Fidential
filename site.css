@@ -1027,6 +1027,10 @@ a.cart-btn{text-decoration:none}
 .menu > a:nth-child(8){animation-delay:.28s}
 .nav a.nav-sale{gap:9px}
 
+/* the sale's parts: <html data-sale="teaser|live|off"> is set in the head before the first frame, so only that state's parts are drawn.
+   [data-when] lists the states a part belongs to. Without the script the page shows the live sale */
+[data-sale="teaser"] [data-when]:not([data-when~="teaser"]),[data-sale="live"] [data-when]:not([data-when~="live"]),[data-sale="off"] [data-when]:not([data-when~="off"]),html:not([data-sale]) [data-when]:not([data-when~="live"]){display:none !important}
+
 /* a pair with no price on the site yet (the new drop): "New drop", ordered on WhatsApp */
 .tbc{display:inline-block;padding:4px 7px;border:1px solid var(--line-2);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;line-height:1.2;text-transform:uppercase;color:var(--chalk);white-space:nowrap}
 .card-line{margin:0 0 -6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
@@ -1205,7 +1209,6 @@ a.cart-btn{text-decoration:none}
 .door-xmas .snow{z-index:-1;opacity:.9}
 .door-xmas .door-eb{color:var(--gold-soft)}
 .door-xmas .door-title{font-family:var(--f-display);font-weight:400;letter-spacing:0;font-size:min(118px,calc(100cqi / 6.4));line-height:.88}
-.door-xmas .door-title .o{color:transparent;-webkit-text-stroke:1.4px var(--chalk)}
 .door-deal .shine,.hx-xm-deal .shine{white-space:nowrap}
 .door-deal{font-family:var(--f-display);font-size:min(52px,calc(100cqi / 9.2));line-height:1;text-transform:uppercase}
 .door-cd{display:grid;gap:10px}
@@ -1421,12 +1424,12 @@ a.cart-btn{text-decoration:none}
 @keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
 @media (prefers-reduced-motion:reduce){.garland .orn{transition:none;animation:none}.sale-page::before{animation:none}}
 /* gold foil: the "Sale" of the title catches the light; the sale headings below are foil too */
-.foil,.sale-page .sale-title .o{color:transparent;-webkit-text-stroke:0;background:linear-gradient(100deg,#a8741f,#e9c46a 22%,#fff1c2 32%,#e2b24f 44%,#9c6a1c 58%,#e9c46a 74%,#fff1c2 84%,#c99633) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text}
+.foil,.sale-page .sale-title .o,.door-xmas .door-title .o{color:transparent;-webkit-text-stroke:0;background:linear-gradient(100deg,#a8741f,#e9c46a 22%,#fff1c2 32%,#e2b24f 44%,#9c6a1c 58%,#e9c46a 74%,#fff1c2 84%,#c99633) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text}
 .sale-page .sale-title .o{animation:foil 9s ease-in-out infinite alternate}
 @keyframes foil{to{background-position:100% 0}}
 .sale:not(.in) .sale-title .o{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.sale-page .sale-title .o{animation:none}}
-@media (forced-colors:active){.foil,.sale-page .sale-title .o{color:CanvasText;background:none}}
+@media (forced-colors:active){.foil,.sale-page .sale-title .o,.door-xmas .door-title .o{color:CanvasText;background:none}}
 /* the offer is a present: gold edge, gold-dot paper, a satin ribbon across the top under the bow */
 .sale-page .offer.best{border-color:rgba(var(--gold-rgb),.5);background:radial-gradient(rgba(var(--gold-rgb),.075) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#14291d,var(--sale-card) 62%)}
 .sale-page .offer.best::after{height:7px;background:linear-gradient(180deg,#f06a72,var(--berry) 45%,#9e1b28);box-shadow:0 1px 0 rgba(var(--gold-rgb),.55)}
@@ -1476,3 +1479,10 @@ a.cart-btn{text-decoration:none}
   #gallery .ring-ticks{display:none}
   #gallery .ring-meta{grid-template-columns:auto}
 }
+
+/* ===== nothing jumps while the script draws the cards and sizes: the room is kept for them ===== */
+/* the cards are drawn by site.js; until then the grid holds a screen of room, so what follows starts below the fold */
+.cards:empty{min-height:100vh;min-height:100svh}
+/* the size buttons on /unrestricted are drawn by site.js: keep their row */
+.urp-info .sizes{min-height:52px}
+.stock-note{min-height:17px}
