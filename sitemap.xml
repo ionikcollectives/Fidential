@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.fidential.shop/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/duo/unrestricted-duo-lean.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/bs_gym_1.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-arms-up.webp</image:loc></image:image>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.fidential.shop/shop</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-front.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-stretch.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-waist.webp</image:loc></image:image>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://www.fidential.shop/unrestricted</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-front.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-stretch.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-waist.webp</image:loc></image:image>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://www.fidential.shop/christmas</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-front.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-stretch.webp</image:loc></image:image>
     <image:image><image:loc>https://www.fidential.shop/img/unrestricted/stone/unmarked-stone-waist.webp</image:loc></image:image>
@@ -112,6 +112,6 @@
   </url>
   <url>
     <loc>https://www.fidential.shop/reviews</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

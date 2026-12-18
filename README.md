@@ -152,11 +152,11 @@ The sale is set in `store.js`:
 
 ```js
 sale: {
-  name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-26T00:00:00+05:30", dates: "20–25 December", percent: 20
+  name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-29T00:00:00+05:30", dates: "20–28 December", percent: 20
 },
 ```
 
-It runs for six days, from Sunday 20 December at 12:00 AM until the end of Friday 25 December (Christmas Day), Sri Lanka time. (It was first set for 11 December; on 18 December the start moved to the 20th.) `ends` is midnight at the start of 26 December. `percent` comes off the whole order: every pair, every size, the classic range and UNRESTRICTED alike. For example:
+It runs for nine days, from Sunday 20 December at 12:00 AM until the end of Monday 28 December, Sri Lanka time, with Christmas Day in the middle. (It was first set for 11–25 December; on 18 December it moved to 20–28 December.) `ends` is midnight at the start of 29 December. `percent` comes off the whole order: every pair, every size, the classic range and UNRESTRICTED alike. For example:
 
 | In the bag | Regular | With 20% off |
 | --- | --- | --- |
@@ -168,7 +168,7 @@ It runs for six days, from Sunday 20 December at 12:00 AM until the end of Frida
 The bag shows the discount as its own line ("Christmas Sale · 20% off"), and the WhatsApp message lists it with the total. To keep some pairs out of a future sale, add `only` with the pairs it covers, for example `only: ["black-panther", "blue-sky", "shadow-beige"]`.
 
 ### Where it shows
-- **Its own page**, `/christmas`: the offer ("20% off everything", with a receipt of what a few bags cost, worked out from the prices in `store.js`), a calendar of the six sale days (Christmas Day in gold, the days gone crossed off), the countdown, all six pairs, and how the offer works.
+- **Its own page**, `/christmas`: the offer ("20% off everything", with a receipt of what a few bags cost, worked out from the prices in `store.js`), a calendar of the nine sale days in one row (Christmas Day in gold, the days gone crossed off), the countdown, all six pairs, and how the offer works.
 - **Everywhere else, in gold:** a "Christmas Sale" link in the menu, the card beside the home hero ("20% off" and the time left), a door on the home page, the chip on the shop page, a berry-red tag on every pair ("Xmas · −20%" on the cards, "−20%" on the home range, beside "New" on the UNRESTRICTED pairs), a "Christmas Sale · 20% off your whole order" line under the price on `/unrestricted` and in the product window, the struck-through regular price beside the sale price on every card, the bag (which works out the discount and lists it in the WhatsApp message), and a "Merry Christmas from the FIDENTIAL team" line in the footer.
 - **The Christmas look:** evergreen, gold and berry red. On the Christmas page: fairy lights with baubles and a gold star hanging from them and swaying, soft out-of-focus tree lights, snow, "Sale" in gold foil that catches the light, and the offer wrapped like a present (gold edge, gold-dot paper, a red ribbon and bow). The baubles are drawn by `garland()` in `site.js` (one at the low point of each swag, two smaller ones beside it). Everything pauses when it scrolls off screen; snow, lights, swaying and shimmer stay off for visitors who ask their device for reduced motion. The colours are `--gold`, `--pine` and `--berry` in `site.css`.
 
@@ -181,9 +181,9 @@ To check each state before it happens, open a local or Vercel preview address wi
 
 How each page shows the right state: `store.js` loads in the `<head>`, and a short script beside it marks the page with the current state (`<html data-sale="teaser">`) before anything is drawn. `site.css` then shows only that state's parts. Each part names its states in `data-when` (for example `data-when="teaser live"`), so nothing appears late or jumps. A page left open moves on by itself at midnight. If you add something that belongs to one state, give it `data-when` and leave out `hidden`.
 
-The figures in the pages ("20%", the receipt, the bag) follow `percent` by themselves. If you change the percentage, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `christmas.html` and `index.html`, the `og:description` of `unrestricted.html`, `20–25 December` in the pages (the script rewrites the calendar and the dates as each page opens, but keep the files in step for search engines and link previews), the sale prices and the `validFrom` (the start) and `priceValidUntil` (the last sale day) dates in the search-engine data in `shop.html` and `unrestricted.html`, and the preview pictures `img/og-christmas.jpg` and `img/og-home.jpg` (both name the dates).
+The figures in the pages ("20%", the receipt, the bag) follow `percent` by themselves. If you change the percentage, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `christmas.html` and `index.html`, the `og:description` of `unrestricted.html`, `20–28 December` in the pages (the script rewrites the calendar and the dates as each page opens, but keep the files in step for search engines and link previews), the sale prices and the `validFrom` (the start) and `priceValidUntil` (the last sale day) dates in the search-engine data in `shop.html` and `unrestricted.html`, and the preview pictures `img/og-christmas.jpg` and `img/og-home.jpg` (both name the dates).
 
-### After the sale (from 26 December)
+### After the sale (from 29 December)
 The site handles the switch by itself. Tidy up when convenient:
 1. **Descriptions:** in the `<head>` of `index.html`, take the Christmas Sale wording out of the description, the keywords ("Christmas sale Sri Lanka") and the `og:description` line; in `unrestricted.html`, out of the `og:description` line.
 2. **Link preview:** `img/og-home.jpg` (used by the home page and the shop) has a gold Christmas strip along the bottom. Point `og:image` in `index.html` and `shop.html` at `img/og-unrestricted-live.jpg`, the same picture without the strip.

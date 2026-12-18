@@ -73,7 +73,7 @@ window.FDN_STORE = {
   // "percent" off the whole order (every pair, UNRESTRICTED included); after "ends" everything goes back to normal prices and
   // the Christmas page points to the shop. To keep some pairs out of a sale, list the ones it covers: only: ["black-panther", …]
   sale: {
-    name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-26T00:00:00+05:30", dates: "20–25 December", percent: 20
+    name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-29T00:00:00+05:30", dates: "20–28 December", percent: 20
   },
 
   // The UNRESTRICTED drop: its name and the moment it went live. The products are above (line: "unrestricted").

@@ -632,7 +632,7 @@ main:focus{outline:none}
 .cd b i{display:block;font-style:normal}
 .cd small{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 /* the sale days, like an advent calendar: they step in one by one, past days are crossed off, today is filled in while the sale
-   is live, and Christmas Day is marked in gold. The script sets --cols so the days fill even rows */
+   is live, and Christmas Day is marked in gold. The script sets --cols: up to ten days sit in one row */
 .sale-cal{width:100%}
 .sale-days{display:grid;grid-template-columns:repeat(var(--cols,8),minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
 .sale-days li{position:relative;display:grid;justify-items:center;gap:5px;padding:10px 0 9px;border:1px solid var(--line-2);background:var(--sale-card);opacity:0;translate:0 10px;transition:opacity .5s,translate .6s cubic-bezier(.2,.75,.1,1),background-color .3s;transition-delay:calc(var(--i) * 55ms)}
@@ -1479,6 +1479,9 @@ a.cart-btn{text-decoration:none}
   #gallery .ring-ticks{display:none}
   #gallery .ring-meta{grid-template-columns:auto}
 }
+
+/* the sale days on the smallest phones: nine days still fit one row */
+@media (max-width:359px){.sale-days{gap:3px}.sale-days small{font-size:9px;letter-spacing:.04em}.sale-days b{font-size:15px}}
 
 /* ===== nothing jumps while the script draws the cards and sizes: the room is kept for them ===== */
 /* the cards are drawn by site.js; until then the grid holds a screen of room, so what follows starts below the fold */

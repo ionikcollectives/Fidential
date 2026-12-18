@@ -967,7 +967,7 @@
     const lastDay = SALE_END - 1, oneMonth = fmt(SALE_START, { month: "long" }) === fmt(lastDay, { month: "long" });
     const calEl = $("#saleDays");
     if (calEl) {
-      calEl.style.setProperty("--cols", days <= 8 ? days : [8, 7, 6, 5].find(c => days % c === 0) || 8);
+      calEl.style.setProperty("--cols", days <= 10 ? days : [7, 6, 5].find(c => days % c === 0) || 7);
       calEl.innerHTML = Array.from({ length: days }, (_, i) => {
         const t = SALE_START + i * 864e5, xmas = fmt(t, { day: "numeric", month: "numeric" }) === "25/12";
         return `<li style="--i:${i}"${xmas ? ' class="xmas"' : ""}><small>${xmas ? "Xmas" : fmt(t, { weekday: "short" })}</small> <b>${fmt(t, { day: "numeric" })}</b></li>`;
