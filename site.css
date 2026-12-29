@@ -1,4 +1,4 @@
-/* FIDENTIAL: the styles for every page (home, shop, UNRESTRICTED, Christmas and reviews). Fonts and images are relative to this file, at the site root. */
+/* FIDENTIAL: the styles for every page (home, shop, UNRESTRICTED, New Year Sale and reviews). Fonts and images are relative to this file, at the site root. */
 /* fonts: Latin and Latin Extended subsets from Google Fonts (SIL Open Font License), self-hosted */
 @font-face{font-family:"Black Ops One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/black-ops-one-v21-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Black Ops One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/black-ops-one-v21-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -9,7 +9,7 @@
 [hidden]{display:none !important}
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  /* Layout: a dark gym stage. The UNRESTRICTED drop in charcoal, the Christmas Sale in evergreen and gold, stencil display type, mono garment-label specs. */
+  /* Layout: a dark gym stage. The UNRESTRICTED drop in charcoal, the New Year Sale at midnight in champagne gold, stencil display type, mono garment-label specs. */
   color-scheme: dark;
   --ink:#070707;
   --ink-2:#0e0e0f;
@@ -569,36 +569,21 @@ main:focus{outline:none}
 .tagspecs span{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .tagspecs b{font-weight:600;font-size:14px}
 
-/* Christmas sale: the black and chalk of the brand, dressed in evergreen and gold, with berry red kept for small touches
-   (fairy lights, the wax seal, the bow, struck-out prices). Everything here is hidden again once the sale ends */
-:root{--gold:#e9c46a;--gold-rgb:233,196,106;--gold-soft:#f4e0a8;--pine:#0f3a2b;--pine-rgb:26,110,76;--berry:#d8323f;--berry-rgb:216,50,63;
-  --sale:var(--gold);--sale-rgb:var(--gold-rgb);--sale-soft:var(--gold-soft);--sale-bg:rgba(var(--sale-rgb),.1);--sale-ink:#231805;--sale-card:#08120e}
-/* the sale marker is a small gold star that twinkles (transform and opacity only, so it never repaints the page) */
-.sale-dot{position:relative;width:9px;height:9px;flex:none;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 2.8s ease-in-out infinite}
+/* New Year Sale: the black and chalk of the brand at midnight, with champagne gold for the offer. Everything marked
+   [data-when] here is hidden again once the sale ends */
+:root{--sale:#e8c97a;--sale-rgb:232,201,122;--sale-soft:#f6e6b8;--sale-bg:rgba(var(--sale-rgb),.1);--sale-ink:#1d1505;--sale-card:#0a0f1a;--night:#070a12;--blue-rgb:56,78,160;
+  --sale-tag:linear-gradient(180deg,#f4dfa2,#d8b25c)}
+/* the sale marker is a small champagne sparkle that twinkles (transform and opacity only, so it never repaints the page) */
+.sale-dot{position:relative;width:9px;height:9px;flex:none;background:var(--sale);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 2.8s ease-in-out infinite}
 .sale-dot.ok{width:7px;height:7px;background:var(--wa);clip-path:circle(50%);animation:none}
 @keyframes twinkle{0%,100%{transform:none;opacity:1}50%{transform:scale(.7) rotate(45deg);opacity:.7}}
 .was{color:var(--dim);font-size:.8em;text-decoration-thickness:1px}
-.card-top:has(.was){align-items:flex-end}
-.card-price .was{display:block;font-size:11px;line-height:1.5;text-align:right}
-.pm-price .was{margin-right:6px}
 .tot .was{font-size:13px;margin-right:6px}
 .nav a.nav-sale{display:inline-flex;align-items:center;gap:8px;color:var(--chalk)}
 .menu > a.menu-sale{display:flex;align-items:center;gap:16px}
 .menu-sale .sale-dot{width:13px;height:13px}
-/* fairy lights strung across the top of the Christmas page. The script lays the swags out to the width and lights
-   the bulbs left to right after the loader; each bulb then twinkles on its own (opacity only, so it never repaints the page) */
-.garland{position:absolute;left:0;right:0;top:calc(var(--hdr) + env(safe-area-inset-top,0px) - 6px);height:120px;pointer-events:none}
-.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.garland path{fill:none;stroke:rgba(240,240,234,.2);stroke-width:1.2}
-.garland i{position:absolute;width:8px;height:12px;margin-left:-4px;transform-origin:50% 0;rotate:var(--r,0deg)}
-.garland i::before{content:"";position:absolute;left:2px;top:0;width:4px;height:4px;border-radius:1px;background:#2c3530}
-.garland i::after{content:"";position:absolute;left:0;top:3px;width:8px;height:9px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:radial-gradient(circle at 50% 62%,#fff 0 16%,var(--c) 58%);box-shadow:0 0 7px 1px var(--c);box-shadow:0 0 6px 1px var(--c),0 0 18px 5px color-mix(in srgb,var(--c) 38%,transparent);opacity:.14;transition:opacity .6s ease var(--on,0s)}
-.garland.lit i::after{opacity:1;animation:bulb var(--t,3s) ease-in-out calc(var(--on,0s) + .6s + var(--d,0s)) infinite}
-@keyframes bulb{0%,100%{opacity:1}50%{opacity:.4}}
-.garland:not(.in-view) i::after{animation-play-state:paused}
-/* snow: a light fall of small flakes in the Christmas hero, the sale cards and the home page offer, drawn on a canvas (see "snowfall" in the script) */
-.snow{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
-.sale > .wrap{position:relative;z-index:1}
+/* champagne glitter behind a sale section, and fireworks over the New Year hero (canvases: see "canvasFx" in the script) */
+.glitter,.fireworks{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 .sale-chip{display:inline-flex;align-items:center;gap:10px;min-height:34px;padding:4px 4px 4px 12px;border:1px solid rgba(var(--sale-rgb),.38);background:linear-gradient(90deg,var(--sale-bg),rgba(var(--sale-rgb),0) 85%);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--chalk);transition:border-color .3s}
 .sale-chip .chip-txt{display:grid;gap:3px;padding:3px 0}
 .sale-chip .chip-txt > span{text-wrap:balance}
@@ -606,94 +591,141 @@ main:focus{outline:none}
 .sale-chip b{font-weight:500;padding:5px 8px;background:var(--chalk);color:var(--ink);letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (hover:hover){.sale-chip:hover{border-color:var(--sale)}}
 .deal-line{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;color:var(--sale-soft);text-decoration:none}
-.deal-line b{color:var(--chalk);font-weight:500;white-space:nowrap}
-.card-sale{position:absolute;right:14px;top:14px;pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:6px 9px;background:linear-gradient(180deg,#d23642,#a81b28);color:#fff6ec;box-shadow:0 4px 12px rgba(0,0,0,.28);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-/* the sale section is a deep evergreen room; clip (not hidden) keeps the offers able to stick while the page scrolls */
-.sale{position:relative;overflow:hidden;overflow:clip;padding-bottom:clamp(56px,6vw,96px);background:radial-gradient(60% 55% at 84% 58%,rgba(var(--pine-rgb),.26),transparent 72%),radial-gradient(48% 42% at 8% 26%,rgba(var(--pine-rgb),.14),transparent 70%),linear-gradient(180deg,var(--ink),#050f0b 22%,#06120d 74%,var(--ink))}
-.sale-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,100px);align-items:start}
-/* on laptops the offers start level with the heading and stay in view while the dates and countdown scroll past;
-   the script turns this off if they are taller than the screen */
-@media (min-width:1024px){.offers{position:sticky;top:calc(var(--hdr) + 28px)}.offers.tall{position:relative;top:auto}}
-.sale-head{display:grid;gap:22px;justify-items:start;container-type:inline-size}
-.sale-eb{display:flex;align-items:center;gap:12px}
-/* CHRISTMAS is 6.22em wide, so 15.8cqi fills the column; the wax seal hangs from the second line, in the space SALE leaves on its right */
-.sale-title{position:relative;justify-self:stretch;margin:0;display:grid;justify-items:start;font-family:var(--f-display);font-weight:400;font-size:clamp(36px,15.8cqi,140px);line-height:.9;text-transform:uppercase}
-.sale-title .o{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
-/* a berry-red wax seal, pressed on as the heading comes into view */
-.sale-stamp{position:absolute;right:3%;top:calc(50% - .35em);display:grid;place-content:center;justify-items:center;gap:.15em;width:6.2em;height:6.2em;border-radius:49% 51% 47% 53%/52% 47% 53% 48%;background:radial-gradient(circle at 36% 30%,#f06a72,var(--berry) 42%,#8f1622 100%);color:#fff4ea;font-size:clamp(9px,2.6cqi,16px);line-height:1;letter-spacing:.06em;rotate:-10deg;box-shadow:inset 0 -.25em .5em rgba(70,0,10,.45),inset 0 .2em .35em rgba(255,190,190,.3),0 .6em 1.6em rgba(var(--berry-rgb),.28),0 .15em .3em rgba(0,0,0,.45);opacity:0;scale:1.7;transition:opacity .15s,scale .5s cubic-bezier(.2,1.6,.4,1)}
-.sale-stamp::before{content:"";position:absolute;inset:.5em;border-radius:50%;border:1px dashed rgba(255,232,220,.5)}
-.sale-stamp b{font-weight:400;font-size:1.95em;line-height:.95;letter-spacing:0}
-.sale-title.in .sale-stamp{opacity:1;scale:1;transition-delay:.4s}
-.sale-head .lede b{color:var(--chalk);font-weight:600;white-space:nowrap}
+.deal-line b{color:var(--chalk);font-weight:500}
+a.deal-line:hover b{text-decoration:underline;text-underline-offset:3px}
+/* the offer tag on a card sits at the foot of the photo: "Buy 2 · Get 1 free" on UNRESTRICTED, "Free with 2 UNRESTRICTED" on the classics.
+   The photo is 4:5, so its foot is 125% of the card's width down (cqi: the card is a size container) */
+.card-sale{position:absolute;left:14px;top:calc(125cqi - 41px);max-width:calc(100% - 28px);pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:6px 9px;background:var(--sale-tag);color:var(--sale-ink);box-shadow:0 4px 14px rgba(0,0,0,.3);font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.12em;line-height:1.2;text-transform:uppercase}
+.card-sale .sale-dot,.tile-badge.sale .sale-dot,.ks-free .sale-dot{background:var(--sale-ink)}
+.card-sale .s{display:none}
 .cd-wrap{display:grid;gap:10px}
 .cd{display:flex;gap:6px}
 .cd > span{display:grid;justify-items:center;gap:6px;min-width:64px;padding:12px 6px 10px;border:1px solid var(--line-2);background:var(--sale-card)}
 .cd b{display:block;height:1.15em;overflow:hidden;font-family:var(--f-mono);font-weight:500;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
 .cd b i{display:block;font-style:normal}
 .cd small{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-/* the sale days, like an advent calendar: they step in one by one, past days are crossed off, today is filled in while the sale
-   is live, and Christmas Day is marked in gold. The script sets --cols: up to ten days sit in one row */
-.sale-cal{width:100%}
-.sale-days{display:grid;grid-template-columns:repeat(var(--cols,8),minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
-.sale-days li{position:relative;display:grid;justify-items:center;gap:5px;padding:10px 0 9px;border:1px solid var(--line-2);background:var(--sale-card);opacity:0;translate:0 10px;transition:opacity .5s,translate .6s cubic-bezier(.2,.75,.1,1),background-color .3s;transition-delay:calc(var(--i) * 55ms)}
-.sale-cal.in .sale-days li{opacity:1;translate:none}
-.sale-cal.in .sale-days li.past{opacity:.38}
-.sale-days small{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.sale-days b{font-family:var(--f-display);font-weight:400;font-size:clamp(17px,2vw,24px);line-height:1}
-.sale-days .past b{text-decoration-line:line-through;text-decoration-color:var(--berry);text-decoration-thickness:2px}
-.sale-days.soon li:first-child{border-color:var(--sale)}
-.sale-days li.xmas{border-color:rgba(var(--gold-rgb),.75);background:linear-gradient(180deg,rgba(var(--gold-rgb),.18),var(--sale-card) 78%)}
-.sale-days li.xmas small{color:var(--gold)}
-/* a small gold star tops Christmas Day */
-.sale-days li.xmas::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 6px rgba(var(--gold-rgb),.6))}
-.sale-days [aria-current]{background:var(--sale);border-color:var(--sale);color:var(--sale-ink)}
-.sale-days [aria-current] small{color:var(--sale-ink)}
-.sale-span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:10px 0 0;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sale-eb{display:flex;align-items:center;gap:12px}
 .sale-ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.offer{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2vw,28px);border:1px solid var(--line-2);background:var(--sale-card);overflow:hidden;isolation:isolate;transition:border-color .4s;container-type:inline-size}
-.offer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(var(--sale-rgb),.12),transparent 65%);opacity:0;transition:opacity .5s}
-@media (hover:hover){.offer:hover::before{opacity:1}.offer:hover{border-color:rgba(240,240,234,.5)}}
-.offer.best{border-color:rgba(var(--sale-rgb),.55);background:linear-gradient(160deg,#13241b,var(--sale-card) 62%)}
-.offer.best::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(180deg,#ec5560,var(--berry) 60%,#a51d2a)}
-.offer-bow{position:absolute;left:50%;top:-1px;width:72px;height:42px;margin-left:-36px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transform-origin:50% 30%;scale:.4;opacity:0;transition:scale .6s cubic-bezier(.2,1.6,.4,1) .5s,opacity .2s .5s}
-.offer.in .offer-bow{scale:1;opacity:1}
-.offer-bow svg{display:block;width:100%;height:100%}
-/* the bow needs room between the discount and the badge */
-@container (max-width:250px){.offer-bow{display:none}}
-.offer-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:26px}
-.offer-badge{padding:5px 9px;background:var(--sale);color:var(--sale-ink);font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.offer h2,.offer h3{margin:0 0 18px;font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2.3vw,34px);line-height:.95;text-transform:uppercase}
-.offer-was{margin:0;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.offer-was s{position:relative;font-size:15px;letter-spacing:.04em;color:var(--mute);text-decoration:none}
-/* a berry-red line strikes the regular price out as the card comes into view. It tilts around its own middle, which sits on the middle
-   of the digits (1px below the middle of the text box), so both ends stay on the number; it draws left to right by unclipping */
-.offer-was s::after{content:"";position:absolute;left:-3px;right:-3px;top:calc(50% + 1px);height:2px;margin-top:-1px;background:var(--berry);transform:rotate(-4deg);transform-origin:50% 50%;clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1) .35s}
-.offer.in .offer-was s::after{clip-path:inset(0)}
-.offer > .btn{margin-top:auto}
-.shine{background:linear-gradient(105deg,var(--chalk) 42%,#fff 47%,#f6dfa4 50%,#fff 53%,var(--chalk) 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5.5s ease-in-out infinite}
+.sale-over{display:grid;gap:18px;justify-items:start}
+.shine{background:linear-gradient(105deg,var(--chalk) 42%,#fff 47%,#f6e3aa 50%,#fff 53%,var(--chalk) 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5.5s ease-in-out infinite}
 @keyframes shine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
-/* the price shine repaints every frame, so it only runs while the sale section is on screen */
-.sale:not(.in) .shine{animation-play-state:paused}
+/* champagne foil for the sale headings */
+.foil{color:transparent;-webkit-text-stroke:0;background:linear-gradient(100deg,#b38a3c,#e8c97a 22%,#fff4d2 32%,#e2bd68 44%,#a67c30 58%,#e8c97a 74%,#fff4d2 84%,#cfa552) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text}
+@media (forced-colors:active){.foil,.shine{color:CanvasText;background:none}}
 .pm-track:focus-visible{outline-offset:-2px}
 .nudge{display:flex;flex-wrap:wrap;align-items:center;gap:8px 11px;padding:12px 14px;border:1px dashed rgba(var(--sale-rgb),.4);background:rgba(var(--sale-rgb),.06);font-size:13px;line-height:1.4}
 .sale-row b{color:var(--sale-soft)}
-@media (max-width:1023px){.sale-grid{grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* the offer in the bag: a free pair says so, and a slot under the lines offers the free pair to pick (or the pairs still to add) */
+.lp b.free{font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--sale-soft)}
+.lp .was{margin-right:4px}
+.line-deal{display:flex;align-items:center;gap:8px;margin:-6px 0 12px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sale-soft)}
+.bag-slot{margin:16px 0 6px;padding:14px;border:1px solid rgba(var(--sale-rgb),.45);background:linear-gradient(160deg,rgba(var(--sale-rgb),.12),rgba(var(--sale-rgb),.02) 70%);animation:slotIn .5s var(--ease)}
+.bag-slot[data-mode="buy"]{border-style:dashed;border-color:rgba(var(--sale-rgb),.32);background:rgba(var(--sale-rgb),.04)}
+@keyframes slotIn{from{opacity:0;translate:0 8px}}
+.slot-head{display:flex;align-items:flex-start;gap:11px;margin:0 0 12px}
+.slot-head .sale-dot{margin-top:5px}
+.slot-head > span{display:grid;gap:4px}
+.slot-head b{font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.1;text-transform:uppercase;text-wrap:balance}
+.slot-head > span > span{font-size:13px;line-height:1.4;color:var(--mute)}
+.slot-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.slot-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px}
+.slot-row img{width:44px;height:55px;object-fit:cover;background:#151515}
+.slot-name{display:grid;gap:2px;min-width:0}
+.slot-name b{font-weight:600;font-size:14px;line-height:1.2}
+.slot-name small{font-family:var(--f-mono);font-size:11px;color:var(--sale-soft)}
+.slot-name s{margin-right:4px;color:var(--dim)}
+.slot-sizes{display:flex;gap:6px}
+.slot-sz{min-width:42px;height:42px;padding:0 8px;border:1px solid var(--line-2);font-family:var(--f-mono);font-size:13px;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+@media (hover:hover){.slot-sz:hover{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}}
+.slot-none{margin:0;font-size:13px;color:var(--mute)}
+@media (max-width:359px){.slot-row{grid-template-columns:36px minmax(0,1fr)}.slot-row img{width:36px;height:45px}.slot-sizes{grid-column:1/-1}}
+
+/* the kit builder (New Year page and UNRESTRICTED page): "your size", then a slot per pair, then the total and the button */
+.kit{background:radial-gradient(55% 45% at 92% 0%,rgba(var(--sale-rgb),.07),transparent 70%),linear-gradient(180deg,var(--ink),var(--night) 26%,var(--night) 74%,var(--ink))}
+.kit .sec-head .lede b{color:var(--chalk);font-weight:600;white-space:nowrap}
+.lede s,.door-sub s,.gift-copy s{white-space:nowrap}
+.kit-build{position:relative;display:grid;gap:clamp(18px,2vw,26px)}
+.kit-all{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding-bottom:clamp(16px,2vw,22px);border-bottom:1px solid var(--line)}
+.kit-all .mono{margin:0;color:var(--mute)}
+.kit-all-sizes{display:flex;gap:8px;min-height:52px}
+.kit-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.kit-slots:empty{min-height:calc((100vw - 140px) / 3 * 1.25 + 190px)}
+.kit-slot{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line-2);background:var(--sale-card);container-type:inline-size;transition:border-color .3s}
+.kit-slot.is-free{border-color:rgba(var(--sale-rgb),.6);background:linear-gradient(170deg,rgba(var(--sale-rgb),.13),var(--sale-card) 42%)}
+.ks-media{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#c9c9cc}
+.ks-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+@media (hover:hover){.ks-media:hover img{transform:scale(1.04)}}
+.ks-n{position:absolute;left:10px;top:10px;padding:5px 7px;background:rgba(7,7,7,.72);color:var(--chalk);font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.14em;line-height:1}
+.ks-free{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:7px;padding:5px 8px;background:var(--sale-tag);color:var(--sale-ink);font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.14em;line-height:1;text-transform:uppercase}
+.ks-body{display:grid;align-content:start;gap:12px;padding:14px}
+.ks-line{margin:0;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;color:var(--dim)}
+.is-free .ks-line{color:var(--sale-soft)}
+.ks-name{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
+.ks-name b{font-family:var(--f-display);font-weight:400;font-size:clamp(18px,8cqi,26px);line-height:1;text-transform:uppercase}
+.ks-name span{font-family:var(--f-mono);font-size:13px;color:var(--mute);white-space:nowrap}
+.ks-name s{margin-right:5px;color:var(--dim)}
+.is-free .ks-name span{color:var(--sale-soft)}
+.ks-cols{display:flex;flex-wrap:wrap;gap:8px}
+.ks-col{width:34px;height:34px;border-radius:50%;background:var(--sw);border:1px solid rgba(240,240,234,.28);box-shadow:inset 0 0 0 3px var(--sale-card);transition:border-color .25s,box-shadow .25s}
+.ks-col[aria-checked="true"]{border-color:var(--chalk);box-shadow:inset 0 0 0 3px var(--sale-card),0 0 0 1px var(--chalk)}
+.ks-col:disabled{opacity:.3;cursor:not-allowed}
+.ks-sizes{display:flex;gap:6px}
+.ks-sizes .size{flex:1;min-width:0;height:44px;padding:0 6px;font-size:14px}
+.ks-sizes.shake{animation:shake .4s}
+.kit-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 28px;padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--line)}
+.kit-math{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0}
+.kit-math .mono{color:var(--mute)}
+.kit-was{font-family:var(--f-mono);font-size:15px;color:var(--dim)}
+.kit-now{font-family:var(--f-display);font-weight:400;font-size:clamp(32px,3vw,46px);line-height:1}
+.kit-save{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sale-soft)}
+.kit-foot .btn{min-width:min(100%,300px)}
+.kit-msg{grid-column:1/-1;margin:0;min-height:1.45em;font-size:13px;line-height:1.45;color:var(--mute)}
+.kit-msg.bad{color:#ffc2b5}
+@media (max-width:900px){
+  .kit-slots{grid-template-columns:minmax(0,1fr)}
+  .kit-slots:empty{min-height:560px}
+  .kit-slot{grid-template-columns:clamp(104px,32%,170px) minmax(0,1fr);grid-template-rows:auto}
+  .ks-media{height:100%;aspect-ratio:auto;min-height:150px}
+  .ks-n{left:6px;top:6px}
+  .ks-free{left:6px;right:auto;top:auto;bottom:6px;padding:4px 6px;font-size:10px}
+  .ks-body{padding:12px;gap:10px}
+  .ks-name b{font-size:19px}
+  .ks-col{width:32px;height:32px}
+  .ks-sizes .size{height:42px}
+  .kit-foot{grid-template-columns:minmax(0,1fr)}
+  .kit-foot .btn{width:100%;min-width:0}
+}
+
 @media (max-width:640px){
-  .offers{grid-template-columns:minmax(0,1fr)}
   .cd > span{min-width:0;flex:1}
   .cd b{font-size:24px}
-  .card-sale{right:10px;top:10px}
 }
 
 /* three pairs: layouts that follow the room a card, offer or picker gets, not the screen */
-@container (max-width:400px){.card-sale{left:14px;right:auto;top:49px}}
-@container (max-width:330px){
-  .card-top,.card-top:has(.was){flex-direction:column;align-items:flex-start;gap:8px}
-  .card-price .was{display:inline;margin-right:6px}
-}
+@container (max-width:330px){.card-top{flex-direction:column;align-items:flex-start;gap:8px}}
 /* "Quick add", three sizes with notes and "Details" need about 355px; below that the label goes, so Details stays on the row */
 @container (max-width:370px){.card-quick .ql{display:none}}
+@container (max-width:300px){.card-sale .l{display:none}.card-sale .s{display:inline}}
+/* two cards across on phones: a compact card. The photo opens the details, so the link goes; the sizes share the row */
+@container (max-width:260px){
+  .card-tag{left:8px;top:8px;gap:6px;padding:4px 6px;font-size:9px;letter-spacing:.1em}
+  .card-tag b{margin:-1px -3px -1px 0;padding:1px 4px}
+  .card-sale{left:8px;top:calc(125cqi - 30px);max-width:calc(100% - 16px);gap:6px;padding:4px 6px;font-size:9px;letter-spacing:.06em}
+  .card-sale .sale-dot{width:7px;height:7px}
+  .card-body{padding-top:12px;gap:8px}
+  .card-line{margin:0;font-size:9px;letter-spacing:.12em}
+  .card-line .cl-x{display:none}
+  .card-name{font-size:clamp(16px,10cqi,21px)}
+  .card-price{font-size:13px}
+  .card-desc{display:none}
+  .card-rate{gap:6px;font-size:10px}
+  .card-quick{gap:8px;padding-top:10px}
+  .card-quick .link-btn{display:none}
+  .card-quick .sizes-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .sizes-quick .size{min-width:0;height:42px;padding:0 4px;font-size:13px}
+  .sizes-quick .size small{font-size:8px;letter-spacing:.04em}
+}
 .rv-pane{container-type:inline-size}
 .rv-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* each option needs about 210px, so three across only from 660px */
@@ -745,7 +777,9 @@ main:focus{outline:none}
   .tagspecs{margin-bottom:8px}
 }
 @media (max-width:640px){
-  .cards{grid-template-columns:minmax(0,1fr)}
+  /* two cards across on phones (each card goes compact: see the @container rules); with an odd number the first spans the row */
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .cards > .card:first-child:nth-last-child(odd){grid-column:1/-1}
   .steps{grid-template-columns:minmax(0,1fr)}
   .steps li,.steps li + li{padding:22px 0;border-right:0;border-top:1px solid var(--line)}
   .steps li:first-child{border-top:0}
@@ -794,10 +828,9 @@ main:focus{outline:none}
 .ftr-grid a[aria-current="page"]{color:var(--chalk)}
 a.cart-btn{text-decoration:none}
 
-/* ===== reviews page: a hero under the fairy lights, the four-step review, and the Christmas offer wrapped as a present ===== */
+/* ===== reviews page: the hero, the four-step review, and the sale band ===== */
 .rvp-hero{position:relative;overflow:hidden;padding:calc(var(--hdr) + env(safe-area-inset-top,0px) + clamp(84px,10vw,150px)) 0 clamp(40px,5vw,72px);background:radial-gradient(70% 80% at 50% 0%,#151517,var(--ink) 72%)}
-.sale-on .rvp-hero{background:radial-gradient(52% 70% at 84% 100%,rgba(var(--pine-rgb),.2),transparent 72%),radial-gradient(38% 50% at 6% 30%,rgba(var(--pine-rgb),.12),transparent 70%),radial-gradient(34% 40% at 50% 6%,rgba(var(--gold-rgb),.05),transparent 70%),radial-gradient(70% 80% at 50% 0%,#141614,var(--ink) 72%)}
-.rvp-hero .garland{top:calc(var(--hdr) + env(safe-area-inset-top,0px) - 6px);height:120px}
+.sale-on .rvp-hero{background:radial-gradient(52% 70% at 84% 100%,rgba(var(--blue-rgb),.18),transparent 72%),radial-gradient(34% 40% at 50% 6%,rgba(var(--sale-rgb),.06),transparent 70%),radial-gradient(70% 80% at 50% 0%,#12141c,var(--ink) 72%)}
 .rvp-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px clamp(40px,6vw,110px);align-items:end}
 .crumbs{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-bottom:-6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .crumbs a{color:var(--mute);text-decoration:none;padding-block:12px;transition:color .3s}
@@ -821,68 +854,52 @@ a.cart-btn{text-decoration:none}
 [data-reveal].pre{opacity:0;translate:0 36px}
 [data-reveal].pre.in{opacity:1;translate:none;transition:opacity .9s var(--ease),translate 1s var(--ease)}
 @media (max-width:900px){.rvp-hero-in{grid-template-columns:minmax(0,1fr);align-items:start}.rvp-side{padding-bottom:0}}
-@media (max-width:1023px){.rvp-hero .garland{top:calc(var(--hdr) + env(safe-area-inset-top,0px) - 4px);height:90px}}
 
-/* at Christmas the review tag hangs from a string tied with a red bow */
-.rv-bow{position:absolute;left:50%;top:-38px;width:58px;height:34px;margin-left:-29px;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
-.rv-bow svg{display:block;width:100%;height:100%}
-
-/* gold rating stars at Christmas */
-.sale-on .stars{color:var(--gold)}
+/* champagne rating stars while the sale is on */
+.sale-on .stars{color:var(--sale)}
 .sale-on .rv-tag .stars{color:#a3741a}
-.sale-on .rv-star.on svg{fill:var(--gold);stroke:var(--gold)}
+.sale-on .rv-star.on svg{fill:var(--sale);stroke:var(--sale)}
 
-/* the Christmas offer as a present: evergreen paper, a gold ribbon down the right and a bow at the top */
+/* the sale band at the foot of the reviews page: midnight, a champagne edge and glitter; after the sale, a plain way to the shop */
 .rvp-band{padding-bottom:clamp(84px,10vw,150px)}
-.gift{--rib:clamp(16px,1.6vw,24px);--rib-x:clamp(18px,8%,110px);position:relative;display:grid;justify-items:start;gap:18px;padding:clamp(28px,4.6vw,68px);padding-right:calc(var(--rib-x) + var(--rib) + clamp(22px,3vw,60px));color:var(--chalk);text-decoration:none;border:1px solid rgba(var(--gold-rgb),.32);background:radial-gradient(70% 110% at 0% 0%,rgba(var(--pine-rgb),.42),transparent 70%),linear-gradient(135deg,#0d2b1f,#06140e);overflow:hidden;isolation:isolate;container-type:inline-size;transition:border-color .4s,box-shadow .5s var(--ease)}
-.gift::before{content:"";position:absolute;top:0;bottom:0;right:var(--rib-x);width:var(--rib);background:linear-gradient(90deg,#b98a33,#f3d991 38%,#e2b85a 62%,#b08330);box-shadow:-6px 0 18px rgba(0,0,0,.35);z-index:-1}
-.gift-bow{position:absolute;top:-2px;right:calc(var(--rib-x) + var(--rib) / 2);width:clamp(70px,8vw,124px);aspect-ratio:72/42;translate:50% 0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-origin:50% 20%;transition:rotate .6s cubic-bezier(.2,1.6,.4,1)}
-.gift-bow svg{display:block;width:100%;height:100%}
-.gift-eb{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--gold-soft)}
-/* "ONE TO KEEP," is the longest line, 6.93em wide: the size follows the room the words get, so it stays on one line */
+.gift{position:relative;display:grid;justify-items:start;gap:18px;padding:clamp(28px,4.6vw,68px);color:var(--chalk);text-decoration:none;border:1px solid rgba(var(--sale-rgb),.34);background:radial-gradient(60% 90% at 100% 0%,rgba(var(--sale-rgb),.12),transparent 65%),radial-gradient(70% 110% at 0% 100%,rgba(var(--blue-rgb),.2),transparent 70%),linear-gradient(135deg,#0e1529,var(--night));overflow:hidden;isolation:isolate;container-type:inline-size;transition:border-color .4s,box-shadow .5s var(--ease)}
+.gift::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#b38a3c,#f4dfa2 38%,#e2bd68 62%,#b38a3c)}
+.gift .glitter{z-index:-1}
+.gift-eb{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--sale-soft)}
+/* "TWO FOR YOU," is the longest line, 7.3em wide: the size follows the room the words get, so it stays on one line */
 .gift-title{font-family:var(--f-display);font-size:clamp(30px,6.4vw,104px);line-height:.9;text-transform:uppercase}
-@supports (font-size:1cqi){.gift-title{font-size:min(104px,calc(100cqi / 7.1))}}
+@supports (font-size:1cqi){.gift-title{font-size:min(104px,calc(100cqi / 7.7))}}
 .gift-title .o{color:transparent;-webkit-text-stroke:1.4px var(--chalk)}
-.gift-copy{max-width:44ch;color:var(--mute);font-size:clamp(16px,1.25vw,18px)}
+.gift-copy{max-width:46ch;color:var(--mute);font-size:clamp(16px,1.25vw,18px)}
 .gift-copy b{color:var(--chalk);font-weight:600;white-space:nowrap}
 .gift-go{margin-top:8px}
-.gift .snow{z-index:-1;opacity:.8}
-/* wide screens: the words on the left, the button beside the ribbon */
+/* wide screens: the words on the left, the button on the right */
 @media (min-width:1100px){
   .gift{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(30px,4vw,64px)}
   .gift > :not(.gift-go){grid-column:1}
   .gift-go{grid-column:2;grid-row:1 / span 3;align-self:end;margin-top:0}
-  @supports (font-size:1cqi){.gift-title{font-size:min(104px,calc((100cqi - 400px) / 7.1))}}
+  @supports (font-size:1cqi){.gift-title{font-size:min(104px,calc((100cqi - 400px) / 7.7))}}
 }
-/* phones: the ribbon runs across the top like a gift box lid, so the words get the full width */
-@media (max-width:640px){
-  .gift{--rib:16px;padding:calc(var(--rib) + 36px) 24px 28px}
-  .gift::before{top:0;bottom:auto;left:0;right:0;width:auto;height:var(--rib);background:linear-gradient(180deg,#b98a33,#f3d991 38%,#e2b85a 62%,#b08330);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  .gift-bow{top:-1px;right:26px;translate:0 0;width:74px}
-  .gift-go{width:100%;padding:0 18px}
-}
+@media (max-width:640px){.gift{padding:36px 24px 28px}.gift-go{width:100%;padding:0 18px}}
 .gift-go i{font-style:normal;transition:transform .4s var(--ease)}
 @media (hover:hover){
-  .gift:hover{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .gift:hover{border-color:rgba(var(--sale-rgb),.7);box-shadow:0 30px 80px rgba(0,0,0,.5)}
   .gift:hover .gift-go::before{transform:translateY(0)}
   .gift:hover .gift-go{color:var(--chalk)}
   .gift:hover .gift-go i{transform:translateX(4px)}
-  .gift:hover .gift-bow{rotate:-5deg}
 }
 .gift:focus-visible{outline:2px solid var(--chalk);outline-offset:4px}
-.gift.plain{border-color:var(--line-2);background:var(--ink-2);padding-right:clamp(28px,4.6vw,68px)}
+.gift.plain{border-color:var(--line-2);background:var(--ink-2)}
 .gift.plain::before{display:none}
 .gift.plain .gift-eb{color:var(--mute)}
 
-/* ===== Christmas touches on every page ===== */
+/* ===== the sale on every page ===== */
 /* the footer signs off for the season */
-.ftr-xmas{display:flex;align-items:center;gap:12px;margin:clamp(18px,2vw,26px) 0 0;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-@media (max-width:420px){.ftr-xmas{font-size:11px;letter-spacing:.08em}}
-/* the narrowest phones say "Shop the sale" so the button stays on one line */
-@media (max-width:400px){.gift-go .xl{display:none}}
-/* gold sparkles: a short burst when a pair lands in the cart or a review is sent */
-.spark{position:fixed;z-index:400;pointer-events:none;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);will-change:transform,opacity}
-.spark.snowy{background:var(--chalk);clip-path:circle(40%)}
+.ftr-sale{display:flex;align-items:center;gap:12px;margin:clamp(18px,2vw,26px) 0 0;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sale-soft)}
+@media (max-width:420px){.ftr-sale{font-size:11px;letter-spacing:.08em}}
+/* champagne sparkles: a short burst when a pair lands in the bag or a review is sent */
+.spark{position:fixed;z-index:400;pointer-events:none;background:var(--sale);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);will-change:transform,opacity}
+.spark.dim{background:var(--chalk);clip-path:circle(40%)}
 
 /* ===== UNRESTRICTED: the coming-soon takeover, then the files, the spec sheet and a closing word. Monochrome on purpose:
    charcoal, black and white, with the campaign's heavy grotesk (Archivo 900). The only colour on these screens is the shorts ===== */
@@ -1018,7 +1035,7 @@ a.cart-btn{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.ur-sheet.armed .rd{background:none;color:inherit}}
 
 /* =====================================================================================================================
-   THE PAGES (December 2026): home · shop · unrestricted · christmas. Shared bits first, then each page.
+   THE PAGES (December 2026): home · shop · unrestricted · new-year. Shared bits first, then each page.
    ===================================================================================================================== */
 
 /* header: eight links fit beside the logo from 1200px; below that they live in the menu */
@@ -1055,16 +1072,16 @@ a.cart-btn{text-decoration:none}
 .mq-set{display:flex;align-items:center;flex:none}
 .mq-set > span{padding:0 22px;font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
 .mq-set > i{width:7px;height:7px;flex:none;background:var(--chalk);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.mq [data-when]{color:var(--gold-soft)}
+.mq [data-when]{color:var(--sale-soft)}
 .mq-ur{background:#0c0c0c;border-color:rgba(255,255,255,.1)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* buttons drawn inside a link card (the whole card is the link) */
 .door-go,.hx-ctas .btn{white-space:nowrap}
-.door-go i,.hx-xm-deal i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.door-go i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
 
 /* ===== HOME: the first screen. The UNRESTRICTED stage (the word, three colourways in depth), and under it a bar with the drop,
-   two buttons and the Christmas Sale card. On laptops the stage takes the room the bar leaves, so nothing covers the shorts ===== */
+   two buttons and the New Year Sale card. On laptops the stage takes the room the bar leaves, so nothing covers the shorts ===== */
 .hx-meta-r{display:inline-flex;align-items:center;gap:9px}
 .hx-meta-r .ur-dot{width:6px;height:6px}
 /* the word, one span per letter (.lt). Each letter is drawn as an outline first, then fills in white from the top, one after
@@ -1140,21 +1157,22 @@ a.cart-btn{text-decoration:none}
 .hx-ctas{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
 .hx-ctas .btn{min-height:50px;padding:0 12px}
 @media (min-width:600px) and (max-width:899px){.hx-ctas{display:flex}.hx-ctas .btn{padding:0 22px}}
-/* the Christmas card: evergreen, a gold edge, a little snow, the offer and its countdown */
-.hx-xmas{position:relative;display:grid;gap:9px;padding:15px 16px 14px;color:var(--chalk);text-decoration:none;border:1px solid rgba(var(--gold-rgb),.45);background:radial-gradient(110% 140% at 0% 0%,rgba(var(--pine-rgb),.6),transparent 70%),linear-gradient(135deg,#0e2e21,#06140e);overflow:hidden;isolation:isolate;box-shadow:0 22px 60px rgba(0,0,0,.45);transition:border-color .4s,translate .5s var(--ease)}
-.hx-xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#b98a33,#f3d991 38%,#e2b85a 62%,#b08330)}
-.hx-xmas .snow{z-index:-1}
-.hx-xm-top{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--gold-soft)}
-.hx-xm-top b{margin-left:auto;padding:4px 7px;background:var(--chalk);color:var(--ink);font-weight:500;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hx-xm-deal{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px;font-family:var(--f-display);font-size:clamp(30px,9vw,38px);line-height:1;text-transform:uppercase}
-.hx-xm-any{grid-column:1;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;line-height:1.6;color:var(--chalk)}
-.hx-xm-deal .shine{grid-column:1}
-.hx-xm-deal > i{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--f-body);font-size:28px}
-.hx-xm-sub{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,240,234,.7)}
-@media (hover:hover){.hx-xmas:hover{border-color:var(--gold);translate:0 -3px}.hx-xmas:hover .hx-xm-deal i{transform:translateX(5px)}}
-.hx-xmas:focus-visible{outline-offset:4px}
-.ur-hero.pre .hx-bar .hx-xmas{translate:0 18px}
-.ur-hero.go .hx-bar .hx-xmas{transition:translate 1s var(--ease) .65s,border-color .4s}
+/* the sale card beside the drop: midnight, a champagne edge, glitter, the offer and its countdown */
+.hx-sale{position:relative;display:grid;gap:9px;container-type:inline-size;padding:15px 16px 14px;color:var(--chalk);text-decoration:none;border:1px solid rgba(var(--sale-rgb),.42);background:radial-gradient(120% 140% at 100% 0%,rgba(var(--sale-rgb),.15),transparent 60%),linear-gradient(135deg,#0e1529,var(--night) 72%);overflow:hidden;isolation:isolate;box-shadow:0 22px 60px rgba(0,0,0,.45);transition:border-color .4s,translate .5s var(--ease)}
+.hx-sale::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#b38a3c,#f4dfa2 38%,#e2bd68 62%,#b38a3c)}
+.hx-sale .glitter{z-index:-1}
+.hx-sl-top{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--sale-soft)}
+.hx-sl-top b{margin-left:auto;padding:4px 7px;background:var(--chalk);color:var(--ink);font-weight:500;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* "BUY 2 · GET 1 FREE" is 9.85em wide: it fills the card beside the arrow, on one line */
+.hx-sl-deal{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-display);font-size:min(32px,calc((100cqi - 44px) / 10.1));line-height:1;text-transform:uppercase}
+.hx-sl-deal .shine{white-space:nowrap}
+.hx-sl-deal > i{flex:none;font-family:var(--f-body);font-style:normal;font-size:28px;transition:transform .4s var(--ease)}
+.hx-sl-sub{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,240,234,.72)}
+.hx-sl-sub b{color:var(--sale-soft);font-weight:500;white-space:nowrap}
+@media (hover:hover){.hx-sale:hover{border-color:var(--sale);translate:0 -3px}.hx-sale:hover .hx-sl-deal > i{transform:translateX(5px)}}
+.hx-sale:focus-visible{outline-offset:4px}
+.ur-hero.pre .hx-bar .hx-sale{translate:0 18px}
+.ur-hero.go .hx-bar .hx-sale{transition:translate 1s var(--ease) .65s,border-color .4s}
 @media (min-width:900px){
   .hx{display:grid;grid-template-rows:minmax(0,1fr) auto;height:max(620px,100vh);height:max(620px,100svh);min-height:0}
   .hx .ur-stage{position:relative;inset:auto;container-type:size}
@@ -1169,8 +1187,7 @@ a.cart-btn{text-decoration:none}
   .hx-big{font-size:clamp(46px,4.4vw,72px)}
   .hx-ctas{display:flex;padding-bottom:1px}
   .hx-ctas .btn{padding:0 24px;min-height:52px}
-  .hx-xmas{flex:none;width:min(360px,36vw)}
-  .hx-xm-deal{font-size:clamp(30px,2.5vw,38px)}
+  .hx-sale{flex:none;width:min(360px,36vw)}
   .hx > .wrap{width:100%}
   .hx{background:#151515}
   .hx .ur-stage{background:radial-gradient(72% 78% at 50% 44%,#5e5e5e 0%,#3c3c3c 38%,#1f1f1f 72%,#151515 100%)}
@@ -1178,7 +1195,7 @@ a.cart-btn{text-decoration:none}
 @supports not (height:1cqh){@media (min-width:900px){.hx .ur-cast{--C:calc(min(100svh,1300px) - 200px)}.hx .ur-word{font-size:min(calc(94vw / 8.2),21svh)}}}
 @media (max-width:899px){
   .hx .ur-word .lt{-webkit-text-stroke-width:1.2px}
-  .hx-xmas{width:100%}
+  .hx-sale{width:100%}
   /* the head starts just under the file line (not 6px into the stage, where it met "Status: Cleared" on small phones) */
   .hx .ur-fig,.hx .ur-fig.is-l,.hx .ur-fig.is-r{--Cf:calc((var(--S) - 76px) / (var(--sb) - var(--ht)));bottom:calc(var(--S) - 20px - var(--Cf) * (1 - var(--ht)))}
 }
@@ -1201,20 +1218,27 @@ a.cart-btn{text-decoration:none}
 .door-ur img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform 1.6s var(--ease)}
 .door-ur::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.05) 25%,rgba(10,10,10,.6) 58%,rgba(10,10,10,.94))}
 @media (hover:hover){.door-ur:hover img{transform:scale(1.04)}}
-/* the sale: a present in evergreen paper, a gold ribbon across the top with a red bow, snow, the offer and the countdown */
-.door-xmas{--rib:clamp(14px,1.3vw,20px);padding-top:calc(var(--rib) + clamp(56px,6vw,88px));border:1px solid rgba(var(--gold-rgb),.34);background:radial-gradient(80% 60% at 100% 0%,rgba(var(--gold-rgb),.09),transparent 62%),radial-gradient(90% 110% at 0% 100%,rgba(var(--pine-rgb),.5),transparent 70%),linear-gradient(160deg,#0f3324,#06140e 72%)}
-.door-xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--rib);background:linear-gradient(180deg,#b98a33,#f3d991 38%,#e2b85a 62%,#b08330);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.door-bow{position:absolute;top:-1px;right:clamp(24px,8%,64px);width:clamp(74px,7vw,110px);aspect-ratio:72/42;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-origin:50% 20%;transition:rotate .6s cubic-bezier(.2,1.6,.4,1)}
-.door-bow svg{display:block;width:100%;height:100%}
-.door-xmas .snow{z-index:-1;opacity:.9}
-.door-xmas .door-eb{color:var(--gold-soft)}
-.door-xmas .door-title{font-family:var(--f-display);font-weight:400;letter-spacing:0;font-size:min(118px,calc(100cqi / 6.4));line-height:.88}
-.door-deal .shine,.hx-xm-deal .shine{white-space:nowrap}
-.door-deal{font-family:var(--f-display);font-size:min(52px,calc(100cqi / 9.2));line-height:1;text-transform:uppercase}
+/* the sale: midnight with a champagne edge and glitter; the offer, the three pairs (two and one free) and the countdown */
+.door-sale{padding-top:clamp(44px,5vw,76px);border:1px solid rgba(var(--sale-rgb),.32);background:radial-gradient(70% 55% at 100% 0%,rgba(var(--sale-rgb),.12),transparent 62%),radial-gradient(90% 100% at 0% 100%,rgba(var(--blue-rgb),.2),transparent 70%),linear-gradient(160deg,#0e1529,var(--night) 72%)}
+.door-sale::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#b38a3c,#f4dfa2 38%,#e2bd68 62%,#b38a3c)}
+.door-sale .glitter{z-index:-1}
+.door-sale .door-eb{color:var(--sale-soft)}
+/* "NEW YEAR" is about 5.6em wide, so the size follows the door */
+.door-sale .door-title{font-family:var(--f-display);font-weight:400;letter-spacing:0;font-size:min(118px,calc(100cqi / 5.9));line-height:.88}
+.door-sale .door-title .o{color:transparent;-webkit-text-stroke:1.4px var(--chalk)}
+/* "BUY 2, GET 1 FREE" is 9.6em wide */
+.door-deal{font-family:var(--f-display);font-size:min(50px,calc(100cqi / 10.3));line-height:1;text-transform:uppercase}
+.door-deal .shine{white-space:nowrap}
+.door-trio{display:flex;align-items:center;gap:clamp(8px,2.4cqi,14px);padding-bottom:10px}
+.door-trio img{width:clamp(58px,17cqi,96px);height:auto;aspect-ratio:4/5;object-fit:cover;background:#c9c9cc;border:1px solid rgba(240,240,234,.18)}
+.door-trio > b{font-family:var(--f-mono);font-weight:400;font-size:18px;color:var(--sale-soft)}
+.door-trio .free{position:relative}
+.door-trio .free img{border-color:var(--sale);box-shadow:0 12px 30px rgba(var(--sale-rgb),.16)}
+.door-trio .free i{position:absolute;left:50%;bottom:-9px;translate:-50% 0;padding:4px 7px;background:var(--sale-tag);color:var(--sale-ink);font-family:var(--f-mono);font-size:9px;font-style:normal;font-weight:500;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap}
 .door-cd{display:grid;gap:10px}
-.door-cd .cd > span{background:rgba(6,18,13,.7)}
-@media (hover:hover){.door-xmas:hover{border-color:rgba(var(--gold-rgb),.7)}.door-xmas:hover .door-bow{rotate:-6deg}}
-@media (max-width:640px){.door{min-height:0;padding-top:clamp(200px,58vw,320px)}.door-xmas{padding-top:calc(var(--rib) + 64px)}}
+.door-cd .cd > span{background:rgba(7,10,18,.72)}
+@media (hover:hover){.door-sale:hover{border-color:rgba(var(--sale-rgb),.7)}}
+@media (max-width:640px){.door{min-height:0;padding-top:clamp(200px,58vw,320px)}.door-sale{padding-top:52px}}
 @media (max-width:420px){.door-cd .cd > span{min-width:0;flex:1}.door-cd .cd b{font-size:24px}}
 
 /* ===== HOME: the range, one tile per pair (store.js → products) ===== */
@@ -1226,12 +1250,11 @@ a.cart-btn{text-decoration:none}
 @media (hover:hover){.tile:hover .tile-media img{transform:scale(1.045)}}
 .tile:focus-visible{outline-offset:4px}
 .tile-badge{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;gap:7px;padding:4px 7px;background:var(--chalk);color:var(--ink);font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.tile-badge.sale{left:auto;right:9px;background:linear-gradient(180deg,#d23642,#a81b28);color:#fff6ec}
+.tile-badge.sale{left:9px;top:auto;bottom:9px;background:var(--sale-tag);color:var(--sale-ink)}
 .tile-body{display:grid;gap:5px}
 .tile-line{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .tile-name{font-family:var(--f-display);font-size:clamp(18px,1.45vw,24px);line-height:1;text-transform:uppercase}
 .tile-price{font-family:var(--f-mono);font-size:13px;color:var(--mute)}
-.tile-price .was{margin-right:5px}
 .tile-price .tbc{font-size:10px;padding:3px 6px}
 @media (max-width:1100px){.rail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}}
 @media (max-width:640px){
@@ -1249,7 +1272,7 @@ a.cart-btn{text-decoration:none}
 .chart caption{caption-side:top;text-align:left;padding:0 0 12px;font-family:var(--f-display);font-size:clamp(20px,1.8vw,26px);line-height:1;text-transform:uppercase}
 .chart caption.sr{padding:0}
 
-/* three steps instead of four (the Christmas page) */
+/* three steps instead of four (the New Year page) */
 .steps-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1100px){
   .steps-3 li:nth-child(2){border-right:1px solid var(--line)}
@@ -1399,70 +1422,104 @@ a.cart-btn{text-decoration:none}
 @media (max-width:860px){.ff-grid{grid-template-columns:minmax(0,1fr)}.dlg + .dlg{margin-left:0}}
 /* the last word: a way to the rest of the range and to the sale */
 .ur-end-copy{gap:22px}
-.ur-xm{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:11px 14px;border:1px solid rgba(var(--gold-rgb),.42);background:rgba(var(--pine-rgb),.22);color:var(--gold-soft);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;line-height:1.45;text-transform:uppercase;text-decoration:none;transition:border-color .3s}
-.ur-xm b{color:var(--chalk);font-weight:500;white-space:nowrap}
-.ur-xm > i{font-style:normal;transition:transform .4s var(--ease)}
-@media (hover:hover){.ur-xm:hover{border-color:var(--gold)}.ur-xm:hover > i{transform:translateX(4px)}}
+.ur-sale{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:11px 14px;border:1px solid rgba(var(--sale-rgb),.42);background:rgba(var(--blue-rgb),.16);color:var(--sale-soft);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;line-height:1.45;text-transform:uppercase;text-decoration:none;transition:border-color .3s}
+.ur-sale b{color:var(--chalk);font-weight:500}
+.ur-sale > i{font-style:normal;transition:transform .4s var(--ease)}
+@media (hover:hover){.ur-sale:hover{border-color:var(--sale)}.ur-sale:hover > i{transform:translateX(4px)}}
+/* the kit on the UNRESTRICTED page, in the drop's grotesk */
+.ur-kit{overflow:hidden;padding-block:clamp(72px,9vw,130px)}
+.ur-kit > .wrap{position:relative;z-index:1}
+.ur-kit .glitter{opacity:.7}
+.ur-kit .sec-head .lede{color:rgba(255,255,255,.72)}
+.ur-kit .ur-h2 .o{color:var(--sale)}
 
-/* ===== CHRISTMAS: the sale section is the page's first screen. A deep evergreen room with warm lights, baubles hanging from
-   the fairy lights, a gold-foil title and the offer wrapped like a present ===== */
-.sale-page{padding-top:calc(var(--hdr) + env(safe-area-inset-top,0px));background:radial-gradient(34% 30% at 80% 30%,rgba(var(--gold-rgb),.08),transparent 70%),radial-gradient(40% 36% at 6% 72%,rgba(var(--berry-rgb),.09),transparent 72%),radial-gradient(62% 58% at 84% 58%,rgba(var(--pine-rgb),.36),transparent 72%),radial-gradient(52% 46% at 10% 24%,rgba(var(--pine-rgb),.22),transparent 70%),linear-gradient(180deg,var(--ink),#051710 18%,#06150e 78%,var(--ink))}
-/* out-of-focus tree lights behind everything; they drift a little while the section is on screen */
-.sale-page::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 3% 36%,rgba(var(--gold-rgb),0.13) 0 26px,transparent 40px),radial-gradient(circle at 47% 7%,rgba(var(--berry-rgb),0.12) 0 16px,transparent 26px),radial-gradient(circle at 97% 16%,rgba(var(--gold-rgb),0.12) 0 34px,transparent 52px),radial-gradient(circle at 64% 84%,rgba(var(--gold-rgb),0.1) 0 44px,transparent 66px),radial-gradient(circle at 30% 80%,rgba(var(--pine-rgb),0.3) 0 50px,transparent 76px),radial-gradient(circle at 98% 62%,rgba(var(--berry-rgb),0.12) 0 22px,transparent 36px),radial-gradient(circle at 1% 70%,rgba(var(--gold-rgb),0.09) 0 30px,transparent 46px);animation:bokeh 16s ease-in-out infinite alternate}
-@keyframes bokeh{to{transform:translate3d(0,-24px,0)}}
-.sale:not(.in)::before{animation-play-state:paused}
-/* the room under the lights is for the baubles: the deeper the swag, the more room */
-.sale-page .sale-grid{padding-top:clamp(112px,calc(9vw + 50px),182px)}
-.sale-page .crumbs{margin-bottom:-4px}
-/* baubles (site.js → garland): a thread, a gold cap and a glass ball with a glint and a glitter band; the middle swag holds a star */
-.garland .orn{position:absolute;width:var(--s);height:calc(var(--l) + var(--s) + 4px);margin-left:calc(var(--s) / -2);transform-origin:50% 0;opacity:0;translate:0 -16px;transition:opacity .5s calc(var(--on,0s) + .2s),translate 1s cubic-bezier(.2,1.6,.4,1) calc(var(--on,0s) + .2s)}
-.garland.lit .orn{opacity:1;translate:none;animation:sway var(--t,3.6s) ease-in-out var(--d,0s) infinite alternate}
-.garland:not(.in-view) .orn{animation-play-state:paused}
-.garland .orn::before{content:"";position:absolute;left:50%;top:0;width:8px;height:calc(var(--l) + 5px);margin-left:-4px;background:linear-gradient(#e6c56c,#8a6418) 50% 100%/7px 5px no-repeat,linear-gradient(rgba(240,240,234,.4),rgba(240,240,234,.4)) 50% 0/1px calc(100% - 5px) no-repeat}
-.garland .orn::after{content:"";position:absolute;left:0;bottom:0;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 33% 28%,rgba(255,255,255,.92) 0 5%,rgba(255,255,255,0) 22%),linear-gradient(165deg,transparent 45%,rgba(255,236,190,.5) 46% 53%,transparent 54%),radial-gradient(circle at 40% 36%,var(--c) 0 40%,var(--c2) 100%);box-shadow:0 8px 16px rgba(0,0,0,.45),0 0 22px rgba(255,214,120,.14)}
-.garland .orn.star::after{border-radius:0;background:radial-gradient(circle at 42% 38%,#fff7d6 0 8%,#f1cf74 34%,#a8741f 100%);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);box-shadow:none}
-@keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
-@media (prefers-reduced-motion:reduce){.garland .orn{transition:none;animation:none}.sale-page::before{animation:none}}
-/* gold foil: the "Sale" of the title catches the light; the sale headings below are foil too */
-.foil,.sale-page .sale-title .o,.door-xmas .door-title .o{color:transparent;-webkit-text-stroke:0;background:linear-gradient(100deg,#a8741f,#e9c46a 22%,#fff1c2 32%,#e2b24f 44%,#9c6a1c 58%,#e9c46a 74%,#fff1c2 84%,#c99633) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text}
-.sale-page .sale-title .o{animation:foil 9s ease-in-out infinite alternate}
+/* ===== NEW YEAR: the sale section is the page's first screen. Midnight, glitter and fireworks; the year turns over from
+   2026 to 2027 on a split-flap digit; the offer as a ticket; the days; then the kit builder, how it works and the pairs ===== */
+.ny{position:relative;overflow:hidden;overflow:clip;padding:calc(var(--hdr) + env(safe-area-inset-top,0px) + clamp(28px,4vw,64px)) 0 clamp(48px,6vw,88px);background:radial-gradient(46% 40% at 80% 18%,rgba(var(--sale-rgb),.1),transparent 70%),radial-gradient(60% 50% at 8% 92%,rgba(var(--blue-rgb),.2),transparent 70%),linear-gradient(180deg,var(--ink),var(--night) 20%,#0a1020 72%,var(--ink))}
+.ny > .wrap{position:relative;z-index:1}
+.ny-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,5vw,90px);align-items:center}
+.ny-head{display:grid;gap:20px;justify-items:start;container-type:inline-size}
+.ny-head .crumbs{margin-bottom:-4px}
+.ny-head .lede b{color:var(--chalk);font-weight:600;white-space:nowrap}
+/* the year: "202" in outline, the last digit a split flap in champagne. Four layers: the new top half, the old bottom half, the old
+   top half that folds down, and the new bottom half that folds down after it (rotateX only) */
+.ny-year{display:flex;align-items:flex-end;gap:.05em;font-family:var(--f-display);font-size:clamp(64px,24cqi,168px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(240,240,234,.5)}
+.ny-year > span{display:block}
+.flap{position:relative;width:.74em;height:1em;perspective:3em;color:var(--sale);-webkit-text-stroke:0}
+.flap b{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-weight:400;background:linear-gradient(180deg,#162038,#0c1325);backface-visibility:hidden}
+.flap b i{display:block;height:1em;font-style:normal;line-height:1;text-align:center}
+.fl-top,.fl-a{top:0;border-radius:.06em .06em 0 0}
+.fl-bot,.fl-b{bottom:0;border-radius:0 0 .06em .06em}
+.fl-bot i,.fl-b i{translate:0 -50%}
+.fl-a{z-index:2;transform-origin:50% 100%;animation:flA .42s cubic-bezier(.55,0,.8,.3) .9s forwards}
+.fl-b{z-index:2;transform-origin:50% 0;transform:rotateX(90deg);animation:flB .5s cubic-bezier(.2,1.4,.4,1) 1.32s forwards}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--night);z-index:3}
+@keyframes flA{to{transform:rotateX(-90deg)}}
+@keyframes flB{to{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.fl-a{animation:none;transform:rotateX(-90deg)}.fl-b{animation:none;transform:none}}
+.ny-title{margin:0;display:grid;gap:12px;font-weight:400}
+.ny-k{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;line-height:1.3;text-transform:uppercase;color:var(--sale-soft)}
+/* "GET 1 FREE." is the longest line, 6.2em wide, so the size follows the column */
+.ny-big{font-family:var(--f-display);font-size:min(124px,15cqi);line-height:.92;text-transform:uppercase}
+.ny-big em{font-style:normal;color:var(--sale)}
+.ny-big .foil{animation:foil 9s ease-in-out infinite alternate}
 @keyframes foil{to{background-position:100% 0}}
-.sale:not(.in) .sale-title .o{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.sale-page .sale-title .o{animation:none}}
-@media (forced-colors:active){.foil,.sale-page .sale-title .o,.door-xmas .door-title .o{color:CanvasText;background:none}}
-/* the offer is a present: gold edge, gold-dot paper, a satin ribbon across the top under the bow */
-.sale-page .offer.best{border-color:rgba(var(--gold-rgb),.5);background:radial-gradient(rgba(var(--gold-rgb),.075) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#14291d,var(--sale-card) 62%)}
-.sale-page .offer.best::after{height:7px;background:linear-gradient(180deg,#f06a72,var(--berry) 45%,#9e1b28);box-shadow:0 1px 0 rgba(var(--gold-rgb),.55)}
-/* every pair on sale carries a berry-red tag with a gold star (cards, the home range, the shop) */
-.card-sale .sale-dot,.tile-badge.sale .sale-dot{background:var(--gold-soft)}
-.sale-over{display:grid;gap:18px;justify-items:start}
-.xm-shop{background:linear-gradient(180deg,var(--ink),#050e0a 40%,var(--ink))}
-.xm-shop .sale-eb{color:var(--gold-soft)}
-.xm-how{border-top:1px solid var(--line)}
+.ny:not(.in) .foil,.ny:not(.in) .shine{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ny-big .foil{animation:none}}
+/* the offer as a ticket: two pairs and the free one, the total, a notch either side of the tear line */
+.ny-ticket{--notch:rgb(9,13,26);position:relative;display:grid;gap:16px;padding:clamp(18px,2vw,26px);border:1px solid rgba(var(--sale-rgb),.45);background:radial-gradient(rgba(var(--sale-rgb),.06) 1px,transparent 1.6px) 0 0/14px 14px,linear-gradient(160deg,#121a30,var(--sale-card) 62%);box-shadow:0 40px 100px rgba(0,0,0,.5);animation:fadeUp .9s var(--ease) .25s both}
+.ny-t-head{display:flex;justify-content:space-between;gap:12px;margin:0;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.18em;line-height:1;text-transform:uppercase;color:var(--sale-soft)}
+.ny-t-pairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ny-t-pairs li{position:relative;display:grid;align-content:start;gap:6px;min-width:0}
+.ny-t-pairs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#c9c9cc}
+.ny-t-pairs .free img{outline:1px solid var(--sale);outline-offset:-1px}
+.ny-t-pairs span{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;line-height:1.2;text-transform:uppercase;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ny-t-pairs b{font-family:var(--f-mono);font-size:13px;font-weight:500;line-height:1.25;color:var(--chalk)}
+.ny-t-pairs .free b{color:var(--sale-soft)}
+.ny-t-pairs s{margin-right:4px;font-weight:400;color:var(--dim)}
+.ny-t-stamp{position:absolute;right:-6px;top:-8px;padding:5px 8px 4px;border:2px solid var(--sale);background:rgba(10,15,26,.88);color:var(--sale);font-family:var(--f-mono);font-size:11px;font-style:normal;font-weight:500;letter-spacing:.22em;line-height:1;text-transform:uppercase;rotate:8deg;animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) 1.5s both}
+@keyframes stampIn{from{opacity:0;scale:1.8}}
+.ny-t-sum{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:0;padding-top:16px;border-top:1px dashed rgba(var(--sale-rgb),.4);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ny-t-sum::before,.ny-t-sum::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--notch);border:1px solid rgba(var(--sale-rgb),.45)}
+.ny-t-sum::before{left:calc(clamp(18px,2vw,26px) * -1 - 10px);clip-path:inset(0 0 0 50%)}
+.ny-t-sum::after{right:calc(clamp(18px,2vw,26px) * -1 - 10px);clip-path:inset(0 50% 0 0)}
+.ny-t-sum s{margin-left:auto;color:var(--dim);font-size:13px;text-transform:none}
+.ny-t-sum b{text-transform:none;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3vw,42px);letter-spacing:0;line-height:1;color:var(--chalk)}
+.ny-t-foot{margin:0;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--sale-soft)}
+@media (prefers-reduced-motion:reduce){.ny-ticket,.ny-t-stamp{animation:none}}
+/* the sale days: they step in one by one, past days are crossed off, today is filled in while the sale is live; New Year's Eve
+   and New Year's Day are marked. The script sets --cols: up to ten days sit in one row */
+.ny-cal{margin-top:clamp(30px,4vw,56px)}
+.sale-days{display:grid;grid-template-columns:repeat(var(--cols,8),minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.sale-days li{position:relative;display:grid;justify-items:center;gap:5px;padding:10px 0 9px;border:1px solid var(--line-2);background:var(--sale-card);transition:opacity .5s,translate .6s cubic-bezier(.2,.75,.1,1),background-color .3s;transition-delay:calc(var(--i) * 55ms)}
+[data-sale] .ny-cal:not(.in) .sale-days li{opacity:0;translate:0 10px}
+.ny-cal.in .sale-days li.past{opacity:.38}
+.sale-days small{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sale-days b{font-family:var(--f-display);font-weight:400;font-size:clamp(17px,2vw,24px);line-height:1}
+.sale-days .past b{text-decoration-line:line-through;text-decoration-color:var(--sale);text-decoration-thickness:2px}
+.sale-days.soon li:first-child{border-color:var(--sale)}
+.sale-days li.nye{border-color:rgba(var(--sale-rgb),.5)}
+.sale-days li.nye small{color:var(--sale-soft)}
+.sale-days li.ny{border-color:rgba(var(--sale-rgb),.8);background:linear-gradient(180deg,rgba(var(--sale-rgb),.22),var(--sale-card) 80%)}
+.sale-days li.ny small{color:var(--sale)}
+.sale-days li.ny::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;background:var(--sale);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px rgba(var(--sale-rgb),.6))}
+/* today, filled in (after the marked days, so it wins over their colours) */
+.sale-days li[aria-current]{background:var(--sale);border-color:var(--sale);color:var(--sale-ink)}
+.sale-days li[aria-current] small{color:var(--sale-ink)}
+.sale-span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:10px 0 0;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:1023px){.ny-grid{grid-template-columns:minmax(0,1fr)}.ny-ticket{max-width:560px}}
+@media (max-width:640px){.ny-t-pairs{gap:8px}.ny-t-pairs b{font-size:12px}.ny-t-stamp{right:-4px;font-size:10px;letter-spacing:.16em}}
+@media (max-width:359px){.sale-days{gap:3px}.sale-days small{font-size:9px;letter-spacing:.02em}.sale-days b{font-size:15px}}
+/* how it works, the fine print and the pairs */
+.ny-how{border-top:1px solid var(--line)}
+.ny-fine{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;border-top:1px dashed rgba(var(--sale-rgb),.3);font-size:14px;line-height:1.5;color:var(--mute)}
+.ny-fine li{position:relative;padding-left:20px}
+.ny-fine li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--sale);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@media (max-width:760px){.ny-fine{grid-template-columns:minmax(0,1fr)}}
+.ny-shop{background:linear-gradient(180deg,var(--ink),#080b14 40%,var(--ink))}
 .xsell{padding-bottom:clamp(84px,10vw,150px)}
 .door-wide{min-height:clamp(400px,54vh,580px)}
 @media (min-width:900px){.door-wide{padding-right:50%;background:#141414}.door-wide img{left:auto;width:58%;object-position:50% 20%}.door-wide::after{background:linear-gradient(90deg,#141414 42%,rgba(20,20,20,.55) 52%,rgba(20,20,20,0) 72%)}}
-@media (max-width:1023px){.sale-page .garland{top:calc(var(--hdr) + env(safe-area-inset-top,0px) - 4px);height:90px}}
-/* the offer: one card, "20% off everything", with a receipt of what a few bags cost (site.js → #saleEx, from store.js prices) */
-.offers.one{grid-template-columns:minmax(0,1fr)}
-.offers.one .offer{gap:16px}
-.offer-when{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-.offers.one .offer h2{margin:0;font-size:clamp(38px,4.4vw,64px);line-height:.92}
-@supports (font-size:1cqi){.offers.one .offer h2{font-size:clamp(38px,11cqi,68px)}}
-.sale-rcpt{display:grid;padding:14px 16px 12px;background:rgba(0,0,0,.24);border:1px dashed rgba(var(--gold-rgb),.38);font-family:var(--f-mono);font-size:12px;letter-spacing:.04em}
-.sale-rcpt-h,.sale-ex li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:baseline}
-.sale-rcpt-h{margin:0 0 6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.sale-rcpt-h span + span,.sale-ex s,.sale-ex b{min-width:9.5ch;text-align:right;white-space:nowrap}
-.sale-ex{margin:0;padding:0;list-style:none}
-.sale-ex li{padding:10px 0;border-top:1px solid var(--line-2)}
-.sale-ex li > span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk)}
-.sale-ex s{position:relative;justify-self:end;color:var(--mute);text-decoration:none}
-.sale-ex s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;background:var(--berry);transform:rotate(-4deg);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.65,0,.35,1) var(--d,.35s)}
-.sale-ex li:nth-child(2){--d:.5s}.sale-ex li:nth-child(3){--d:.65s}.sale-ex li:nth-child(4){--d:.8s}
-.offer.in .sale-ex s::after{clip-path:inset(0)}
-.sale-ex b{font-weight:500;color:var(--gold-soft)}
-.sale-rcpt-f{margin:0;padding-top:10px;border-top:1px dashed rgba(var(--gold-rgb),.38);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft)}
-@media (max-width:420px){.sale-rcpt{padding:12px 12px 10px}.sale-rcpt-h,.sale-ex li{column-gap:10px}.sale-rcpt-h span + span,.sale-ex s,.sale-ex b{min-width:0}}
 
 /* the footer logo rises inside its own frame, so it never runs over the line under it */
 .ftr-mark{overflow:hidden}
@@ -1471,6 +1528,8 @@ a.cart-btn{text-decoration:none}
 /* very small phones (320–360): the end block heading and buttons */
 .ur-end-copy{grid-template-columns:minmax(0,1fr)}
 @media (max-width:360px){.ur-h2{font-size:9.6vw}.ur-btns{grid-template-columns:minmax(0,1fr)}}
+/* the spec sheet's file lines on phones: two words a side, so neither wraps */
+@media (max-width:480px){.ur-sheet-top span:nth-child(2){display:none}.ur-sheet-top,.ur-sheet-foot{font-size:10px;letter-spacing:.1em}}
 
 /* gallery on phones: 16 dots would be under 24px each, so the arrows sit beside the heading and the counter stays */
 @media (max-width:640px){
@@ -1480,8 +1539,6 @@ a.cart-btn{text-decoration:none}
   #gallery .ring-meta{grid-template-columns:auto}
 }
 
-/* the sale days on the smallest phones: nine days still fit one row */
-@media (max-width:359px){.sale-days{gap:3px}.sale-days small{font-size:9px;letter-spacing:.04em}.sale-days b{font-size:15px}}
 
 /* ===== nothing jumps while the script draws the cards and sizes: the room is kept for them ===== */
 /* the cards are drawn by site.js; until then the grid holds a screen of room, so what follows starts below the fold */

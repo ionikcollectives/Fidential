@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/christmas", "destination": "/new-year", "permanent": true },
+    { "source": "/christmas.html", "destination": "/new-year", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

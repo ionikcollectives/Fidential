@@ -1,4 +1,4 @@
-/* FIDENTIAL store settings, shared by every page (home, shop, UNRESTRICTED, Christmas, reviews).
+/* FIDENTIAL store settings, shared by every page (home, shop, UNRESTRICTED, New Year Sale, reviews).
    Edit these to update the shop: prices, stock, size charts, the sale dates and offer, the gallery, the WhatsApp number and the
    reviews shown on the site. After a price or stock change, check the search-engine data in shop.html and unrestricted.html too (see README). */
 window.FDN_STORE = {
@@ -69,11 +69,13 @@ window.FDN_STORE = {
     }
   },
 
-  // The sale (now Christmas). Before "starts" the site shows a teaser with a countdown; from "starts" to "ends" the bag takes
-  // "percent" off the whole order (every pair, UNRESTRICTED included); after "ends" everything goes back to normal prices and
-  // the Christmas page points to the shop. To keep some pairs out of a sale, list the ones it covers: only: ["black-panther", …]
+  // The sale (now the New Year Sale), Sri Lanka time. Before "starts" the site shows a teaser with a countdown; from "starts" to
+  // "ends" the offer is live; after "ends" the offer comes off by itself and the New Year page points to the shop.
+  // The offer: for every "buy" pairs of the "of" line in the bag, "get" pairs of the "free" line come free (the lowest-priced first).
+  // Buy 2 UNRESTRICTED, get 1 classic free; 4 UNRESTRICTED bring 2 free classics, and so on.
   sale: {
-    name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-29T00:00:00+05:30", dates: "20–28 December", percent: 20
+    name: "New Year", starts: "2026-12-31T00:00:00+05:30", ends: "2027-01-08T00:00:00+05:30", dates: "31 Dec – 7 Jan",
+    offer: { buy: 2, of: "unrestricted", get: 1, free: "classic" }
   },
 
   // The UNRESTRICTED drop: its name and the moment it went live. The products are above (line: "unrestricted").

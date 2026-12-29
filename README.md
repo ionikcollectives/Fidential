@@ -5,10 +5,10 @@ Static site for https://www.fidential.shop, hosted on Vercel. There is no build 
 ## Pages
 | Page | File | Address | What's on it |
 |---|---|---|---|
-| Home | `index.html` | `/` | The UNRESTRICTED hero (an interactive "stretch test" with the three colourways, see The home hero), with the Christmas Sale card beside it. Then two doors (UNRESTRICTED and the Christmas Sale), the range (all six pairs), the fabric, the gallery, the fit finder, the story and how ordering works. |
+| Home | `index.html` | `/` | The UNRESTRICTED hero (an interactive "stretch test" with the three colourways, see The home hero), with the New Year Sale card beside it. Then two doors (UNRESTRICTED and the New Year Sale), the range (all six pairs), the fabric, the gallery, the fit finder, the story and how ordering works. |
 | Shop | `shop.html` | `/shop` | All six pairs in one place, in two groups (UNRESTRICTED and the classic range), with filter chips, the size chart (`/shop#sizes`) and how ordering works. |
-| UNRESTRICTED | `unrestricted.html` | `/unrestricted` | The drop's own page: the product (colour, photos, size and order), the spec sheet, the lookbook, the size chart and fit notes, and a closing section. |
-| Christmas Sale | `christmas.html` | `/christmas` | The offer (20% off everything, with what a few bags cost), the sale days and countdown, every pair on sale and how the offer works. |
+| UNRESTRICTED | `unrestricted.html` | `/unrestricted` | The drop's own page: the product (colour, photos, size and order), the New Year kit builder (during the sale), the spec sheet, the lookbook, the size chart and fit notes, and a closing section. |
+| New Year Sale | `new-year.html` | `/new-year` | The offer (buy 2 UNRESTRICTED, get 1 classic pair free), the countdown and the eight sale days, the kit builder (`#kit`), how the offer works and every pair (`#sale-shop`). |
 | Reviews | `reviews.html` | `/reviews` | Published reviews and the review form. |
 
 `404.html` is the "page not found" page, with links to the shop, UNRESTRICTED and home.
@@ -36,7 +36,8 @@ Links are written as file names (`shop.html`, `index.html#fabric`), so they work
 
 ### Old links still work
 Ads, posts and bookmarks made before the pages were split still land in the right place. The address keeps its `utm_…` tracking.
-- `/#sale`, `/#christmas` and `/#pairs` open `/christmas`.
+- `/#sale`, `/#christmas` and `/#new-year` open `/new-year`, and `/#pairs` and `/#kit` open its kit builder (`/new-year#kit`).
+- `/christmas` (the old sale page, now deleted) is sent on to `/new-year` by a redirect in `vercel.json`.
 - `/#unrestricted` opens `/unrestricted`, and `/#field-olive` (or another UNRESTRICTED colour) opens that colour there.
 - `/#shop` opens `/shop`, and `/#blue-sky` (or another classic pair) opens that pair in the shop.
 - `/#reviews` opens `/reviews`, and `/#floor` opens the gallery.
@@ -98,7 +99,7 @@ window.FDN_STORE = {
     "blue-sky":       { line: "classic", ..., price: 2900, stock: { S: 7,  M: 0, L: 0 } },
     "shadow-beige":   { line: "classic", ..., trim: "#d2b8a2", badge: "New", price: 2900, stock: { S: 0, M: 19, L: 12 } }
   },
-  sale: { ... },     // see The Christmas Sale
+  sale: { ... },     // see The New Year Sale
   drop: { ... },     // see The UNRESTRICTED drop
   gallery: [ ... ],  // see Gallery and lookbook
   reviews: { formspree: "meaalldw", published: [ ... ] }
@@ -106,7 +107,7 @@ window.FDN_STORE = {
 ```
 
 - **WhatsApp number**: change `whatsapp`. Also update the number written in the pages (search all five for `+94 77 931 3890` and `wa.me/94779313890`) and the `telephone` in the search-engine data at the top of `index.html`.
-- **Prices**: change `price` (in LKR: 3900 for UNRESTRICTED, 2900 for the classic range). The cards, the range, the product window, the UNRESTRICTED page, the bag and the WhatsApp message all read from it. The search-engine data is plain text, so update it too: `shop.html` for the classic range, `unrestricted.html` for UNRESTRICTED. Search for the old price (`2900` or `3900`). During a sale each pair has the sale price in `"price"` and the regular price inside `priceSpecification`, so change both.
+- **Prices**: change `price` (in LKR: 3900 for UNRESTRICTED, 2900 for the classic range). The cards, the range, the product window, the UNRESTRICTED page, the bag and the WhatsApp message all read from it. The search-engine data is plain text, so update it too: `shop.html` for the classic range, `unrestricted.html` for UNRESTRICTED. Search for the old price (`2900` or `3900`).
 - **Stock**: change `stock`. Sizes at 0 show as sold out, 1 shows "Last one", and 5 or fewer show "Low stock". Customers can't add more than the stock number. `stock: null` means every size is available. If a whole pair sells out, also change its `"availability"` in the search-engine data (`shop.html` or `unrestricted.html`) to `"https://schema.org/OutOfStock"`. The fit finder lists which colours have the size it recommends, and a visitor whose saved bag holds a size that has since sold out gets a short "Bag updated" notice.
 - **Photos**: each pair's `images` list holds its product photos. The first is the card picture, the second shows on hover, and the product window shows them all. Every photo shows as a 4:5 portrait, and each comes in two sizes: `name.webp` at 1000 × 1250 px and `name-sm.webp` at 600 × 750 px. Phones load the small one when it's sharp enough. Save both as WebP under 100 KB, and when a photo changes, give it a new file name, since browsers keep images for a day. Also update the photo lists in `sitemap.xml` and in the search-engine data in `shop.html`.
 - **"New" label**: `badge: "New"` puts a small label on a card. Delete it when the pair is no longer new.
@@ -119,10 +120,10 @@ window.FDN_STORE = {
 - **The UNRESTRICTED lookbook** (on `/unrestricted`) is written into `unrestricted.html`: eight `<figure class="lk">` blocks inside `id="lookbook"`. To add a photo, copy one block and change the file name, the description and the caption.
 
 ## The UNRESTRICTED drop
-UNRESTRICTED is the FIDENTIAL Active Short in Unmarked Stone, Field Olive and Cipher Slate. It went live on Tuesday 15 December 2026 at 6:00 PM. Every page points to it: the first menu link, the home hero ("Out now"), a door on the home page, the shop's first group and a link from the Christmas page.
+UNRESTRICTED is the FIDENTIAL Active Short in Unmarked Stone, Field Olive and Cipher Slate. It went live on Tuesday 15 December 2026 at 6:00 PM. Every page points to it: the first menu link, the home hero ("Out now"), a door on the home page, the shop's first group and a door on the New Year Sale page.
 
 ### Price and ordering
-Each colourway costs Rs. 3,900 (`price: 3900` in `store.js`). It goes in the bag like the classic range: pick a colour and size on `/unrestricted` (or tap a size on a card) and **Add to bag**, then check out with one WhatsApp message. During the Christmas Sale it's 20% off like every pair (LKR 3,120).
+Each colourway costs Rs. 3,900 (`price: 3900` in `store.js`). It goes in the bag like the classic range: pick a colour and size on `/unrestricted` (or tap a size on a card) and **Add to bag**, then check out with one WhatsApp message. During the New Year Sale, every two UNRESTRICTED pairs in the bag bring one classic pair free (see The New Year Sale).
 
 The search-engine data in `unrestricted.html` lists the three colourways as products (SKUs `FDN-UR-STN`, `FDN-UR-OLV` and `FDN-UR-SLT`) with price and stock, so Google can show the price. Keep it in step with `store.js` (see Prices above).
 
@@ -147,56 +148,82 @@ The code is `homeHero` in `site.js`, the styles are under "HOME: the first scree
 
 **Meta Pixel:** UNRESTRICTED pairs go through the bag, so they send **AddToCart** and **InitiateCheckout** like the classic range.
 
-## The Christmas Sale
+## The New Year Sale
 The sale is set in `store.js`:
 
 ```js
 sale: {
-  name: "Christmas", starts: "2026-12-20T00:00:00+05:30", ends: "2026-12-29T00:00:00+05:30", dates: "20–28 December", percent: 20
+  name: "New Year", starts: "2026-12-31T00:00:00+05:30", ends: "2027-01-08T00:00:00+05:30", dates: "31 Dec – 7 Jan",
+  offer: { buy: 2, of: "unrestricted", get: 1, free: "classic" }
 },
 ```
 
-It runs for nine days, from Sunday 20 December at 12:00 AM until the end of Monday 28 December, Sri Lanka time, with Christmas Day in the middle. (It was first set for 11–25 December; on 18 December it moved to 20–28 December.) `ends` is midnight at the start of 29 December. `percent` comes off the whole order: every pair, every size, the classic range and UNRESTRICTED alike. For example:
+It runs for eight days, from Thursday 31 December at 12:00 AM until the end of Thursday 7 January, Sri Lanka time, with New Year's Eve on the first day. `ends` is midnight at the start of 8 January.
 
-| In the bag | Regular | With 20% off |
+**The offer:** for every 2 UNRESTRICTED pairs in the bag, 1 classic pair (Black Panther, Blue Sky or Shadow Beige) is free. It repeats: 4 UNRESTRICTED bring 2 free classic pairs, 6 bring 3, and so on. The bag works it out by itself, so there's no code to type. Every price stays as it is, and the free pair comes off the total. For example:
+
+| In the bag | Regular | With the offer |
 | --- | --- | --- |
-| 1 classic short | Rs. 2,900 | Rs. 2,320 |
-| 1 UNRESTRICTED | Rs. 3,900 | Rs. 3,120 |
-| 2 classic shorts | Rs. 5,800 | Rs. 4,640 |
-| 1 UNRESTRICTED + 1 classic | Rs. 6,800 | Rs. 5,440 |
+| 2 UNRESTRICTED + 1 classic | Rs. 10,700 | Rs. 7,800 (the classic is free) |
+| 4 UNRESTRICTED + 2 classic | Rs. 21,400 | Rs. 15,600 (both classics free) |
+| 2 UNRESTRICTED + 2 classic | Rs. 13,600 | Rs. 10,700 (one classic free) |
+| 3 UNRESTRICTED + 1 classic | Rs. 14,600 | Rs. 11,700 (the third UNRESTRICTED waits for a fourth) |
+| 1 UNRESTRICTED + 1 classic | Rs. 6,800 | Rs. 6,800 (one more UNRESTRICTED makes the classic free) |
 
-The bag shows the discount as its own line ("Christmas Sale · 20% off"), and the WhatsApp message lists it with the total. To keep some pairs out of a future sale, add `only` with the pairs it covers, for example `only: ["black-panther", "blue-sky", "shadow-beige"]`.
+In `offer`, `buy` and `get` set the numbers, `of` is the line customers buy and `free` is the line that comes free (the line names are the keys of `lines` in `store.js`). If the classic pairs ever have different prices, the cheapest one goes free first. The code is `priceOf` in `site.js`, which the bag, the WhatsApp message, the kit builder and the sample order on the home page all use.
+
+### How customers get it
+- **The kit builder** (on `/new-year#kit`, and on `/unrestricted#kit`): two UNRESTRICTED slots and a free classic slot, each with its colours and sizes. "Your size" sets all three at once, and if a classic colour doesn't have that size, it switches to one that does and says so (Black Panther and Blue Sky have only S, Shadow Beige M and L). It shows the kit's worth (Rs. 10,700), what it costs (Rs. 7,800) and the saving. **Add the kit to bag** puts all three pairs in the bag and opens it. Before the sale it offers **Send this kit on WhatsApp** instead, which sends the kit to the shop so the customer can order it once the sale opens.
+- **The bag:** a pair made free says "Free" with its price struck through, and a "New Year Sale · 1 classic free" line shows the saving above the total. When the bag has earned a free pair but doesn't hold one, it shows "Pick your free classic pair" with the classic pairs and their sizes in stock: one tap adds it. With one UNRESTRICTED (or classic pairs and no UNRESTRICTED) it says how many more UNRESTRICTED make a classic free, with buttons to add them.
+- **Anywhere else:** a pair can be added from a card, the product window or `/unrestricted` as usual; the bag still counts the offer.
+
+### The WhatsApp message
+Each line says what that pair costs, so the order is clear in the chat:
+
+```
+1. UNRESTRICTED Unmarked Stone (UR/STN) — Size M × 1 — LKR 3,900
+2. UNRESTRICTED Field Olive (UR/OLV) — Size M × 1 — LKR 3,900
+3. Shadow Beige (Black/Beige) — Size M × 1 — FREE
+
+Items: 3
+Subtotal: LKR 10,700
+New Year Sale (Buy 2 UNRESTRICTED, get 1 classic free): −LKR 2,900
+*Total: LKR 7,800*
+```
+
+A line that is partly free reads `LKR 2,900 + 1 FREE`. If the customer earned a free pair but didn't pick one, the message adds "Free classic pair still to choose: 1 (please help me pick)", so you can settle it in the chat.
 
 ### Where it shows
-- **Its own page**, `/christmas`: the offer ("20% off everything", with a receipt of what a few bags cost, worked out from the prices in `store.js`), a calendar of the nine sale days in one row (Christmas Day in gold, the days gone crossed off), the countdown, all six pairs, and how the offer works.
-- **Everywhere else, in gold:** a "Christmas Sale" link in the menu, the card beside the home hero ("20% off" and the time left), a door on the home page, the chip on the shop page, a berry-red tag on every pair ("Xmas · −20%" on the cards, "−20%" on the home range, beside "New" on the UNRESTRICTED pairs), a "Christmas Sale · 20% off your whole order" line under the price on `/unrestricted` and in the product window, the struck-through regular price beside the sale price on every card, the bag (which works out the discount and lists it in the WhatsApp message), and a "Merry Christmas from the FIDENTIAL team" line in the footer.
-- **The Christmas look:** evergreen, gold and berry red. On the Christmas page: fairy lights with baubles and a gold star hanging from them and swaying, soft out-of-focus tree lights, snow, "Sale" in gold foil that catches the light, and the offer wrapped like a present (gold edge, gold-dot paper, a red ribbon and bow). The baubles are drawn by `garland()` in `site.js` (one at the low point of each swag, two smaller ones beside it). Everything pauses when it scrolls off screen; snow, lights, swaying and shimmer stay off for visitors who ask their device for reduced motion. The colours are `--gold`, `--pine` and `--berry` in `site.css`.
+- **Its own page**, `/new-year`: a split-flap board that flips 2026 to 2027, "Buy 2. Get 1 free.", the countdown, a ticket with the two UNRESTRICTED pairs and the free classic, the eight sale days in one row (New Year's Eve and New Year's Day marked, the days gone crossed off), the kit builder, how it works in three steps, and every pair with its offer tag.
+- **Everywhere else, in champagne gold:** a "New Year Sale" link in the menu, the card beside the home hero ("Buy 2 · Get 1 free" and the time left), a door on the home page, the chip on the shop page, a tag on every pair ("Buy 2 · Get 1 free" on UNRESTRICTED, "Free with 2 UNRESTRICTED" on the classic pairs; shorter on the home range), a line under the price on `/unrestricted` and in the product window, a kit section on `/unrestricted`, a band on the reviews page, the bag, and a "Happy New Year from the FIDENTIAL team" line in the footer.
+- **The New Year look:** midnight blue, champagne gold and a little firework light. Fireworks burst behind the top of the New Year page, and gold glitter drifts up there, on the home card and on the reviews band. They're drawn by `fireworks()` and `glitter()` in `site.js`, only while on screen and while the tab is open, and stay off (like the flipping year) for visitors who ask their device for reduced motion. The colours are `--sale`, `--sale-soft` and `--night` in `site.css`.
 
 ### It switches on its own, by Sri Lanka time
-- **Before `starts`:** a teaser, with the dates, a countdown to the start, "Get it first on WhatsApp" and "Add to calendar". Prices stay at the regular price; the cards carry a "Christmas Sale · 20 Dec" tag, the home door says "See the offer", and the Christmas page says everything *goes* 20% off from 20 Dec.
+- **Before `starts`:** a teaser, with the dates, a countdown to the start, "Get it first on WhatsApp", "Add to calendar" and the kit builder (to save a kit on WhatsApp). Prices stay as they are and nothing is free yet; the cards carry a "New Year Sale · 31 Dec" tag, and the bag notes that the offer starts on the 31st and comes off by itself.
 - **From `starts` until `ends`:** the sale is live, as above.
-- **After `ends`:** the menu link, the home card and door, the shop's sale chip and the footer line disappear, and prices go back to the regular price. The Christmas page says the sale has ended and points to the shop and to UNRESTRICTED. The search-engine prices switch back too.
+- **After `ends`:** the menu link, the home card and door, the shop's sale chip, the tags, the kit sections, the reviews band and the footer line disappear, and the bag stops giving free pairs. The New Year page says the sale has ended and points to the shop.
 
-To check each state before it happens, open a local or Vercel preview address with `?sale=teaser`, `?sale=live` or `?sale=off` on the end (for example `http://127.0.0.1:5500/christmas.html?sale=off`). This doesn't work on fidential.shop itself, so customers can't switch the sale on early.
+To check each state before it happens, open a local or Vercel preview address with `?sale=teaser`, `?sale=live` or `?sale=off` on the end (for example `http://127.0.0.1:5500/new-year.html?sale=live`). This doesn't work on fidential.shop itself, so customers can't switch the sale on early.
 
 How each page shows the right state: `store.js` loads in the `<head>`, and a short script beside it marks the page with the current state (`<html data-sale="teaser">`) before anything is drawn. `site.css` then shows only that state's parts. Each part names its states in `data-when` (for example `data-when="teaser live"`), so nothing appears late or jumps. A page left open moves on by itself at midnight. If you add something that belongs to one state, give it `data-when` and leave out `hidden`.
 
-The figures in the pages ("20%", the receipt, the bag) follow `percent` by themselves. If you change the percentage, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `christmas.html` and `index.html`, the `og:description` of `unrestricted.html`, `20–28 December` in the pages (the script rewrites the calendar and the dates as each page opens, but keep the files in step for search engines and link previews), the sale prices and the `validFrom` (the start) and `priceValidUntil` (the last sale day) dates in the search-engine data in `shop.html` and `unrestricted.html`, and the preview pictures `img/og-christmas.jpg` and `img/og-home.jpg` (both name the dates).
+The figures in the pages (the kit's worth and price, the saving, the bag, the message) follow `store.js` by themselves. If you change the offer, the dates or the name, also change the places written by hand: the titles, descriptions and keywords at the top of `new-year.html` and `index.html`, the `og:description` of `unrestricted.html`, the headings and dates in `new-year.html` (the script rewrites the calendar and the dates as each page opens, but keep the files in step for search engines and link previews), and the preview pictures `img/og-newyear.jpg` and `img/og-home.jpg` (both show the offer).
 
-### After the sale (from 29 December)
+The search-engine data in `shop.html` and `unrestricted.html` keeps the regular prices: the offer gives a pair free rather than lowering a price, so there is nothing to change there before or after the sale.
+
+### After the sale (from 8 January)
 The site handles the switch by itself. Tidy up when convenient:
-1. **Descriptions:** in the `<head>` of `index.html`, take the Christmas Sale wording out of the description, the keywords ("Christmas sale Sri Lanka") and the `og:description` line; in `unrestricted.html`, out of the `og:description` line.
-2. **Link preview:** `img/og-home.jpg` (used by the home page and the shop) has a gold Christmas strip along the bottom. Point `og:image` in `index.html` and `shop.html` at `img/og-unrestricted-live.jpg`, the same picture without the strip.
-3. **Search-engine data:** in `shop.html`, change each classic pair's `"price": "2320"` to `"price": "2900"`; in `unrestricted.html`, change each `"price": "3120"` to `"price": "3900"`. In both, delete the `"validFrom"`, `"priceValidUntil"` and `"priceSpecification"` lines. (The script already shows search engines the regular prices after the sale; this makes the files match.)
-4. **The Christmas page:** keep it for a while (old ads and posts still land there and are sent on to the shop). When it's no longer needed, delete its `<url>` block from `sitemap.xml`. Later you can delete `christmas.html` and its links in the five pages.
-5. Publish, then refresh the previews in Facebook's Sharing Debugger.
+1. **Descriptions:** in the `<head>` of `index.html`, take the New Year Sale wording out of the description, the keywords ("New Year sale Sri Lanka", "buy 2 get 1 free gym shorts", in the `<meta name="keywords">` line and in the search-engine data), the `og:description` and the `og:image:alt` lines; in `unrestricted.html`, out of the `og:description` line; in `shop.html`, out of the `og:image:alt` line.
+2. **Link preview:** `img/og-home.jpg` (used by the home page and the shop) has a New Year card on the right. Point `og:image` in `index.html` and `shop.html` at `img/og-unrestricted-live.jpg`, the same picture without it.
+3. **The New Year page:** keep it for a while (old ads and posts still land there, and it points them to the shop). When it's no longer needed, delete its `<url>` block from `sitemap.xml`. Later you can delete `new-year.html`, `img/og-newyear.jpg` and its links in the five pages.
+4. Publish, then refresh the previews in Facebook's Sharing Debugger.
 
-The sale code itself can stay. It does nothing after `ends`, and the next sale only needs new values in `sale` in `store.js` and the hand-written places above.
+The sale code itself can stay. It does nothing after `ends`. The next "buy some, get some free" sale only needs new values in `sale` in `store.js` and the hand-written places above. The bag no longer does percentage discounts (the Christmas Sale's 20% off); that code is in the GitHub history, in the commits before the New Year Sale, if a percentage sale comes back.
 
 ## Running Meta ads (Facebook and Instagram)
 - **Where to send people:**
   - The drop: `https://www.fidential.shop/unrestricted`, or one colour with `#unmarked-stone`, `#field-olive` or `#cipher-slate` on the end.
-  - The sale: `https://www.fidential.shop/christmas` (`#pairs` jumps to the offer, `#sale-shop` to the pairs).
+  - The sale: `https://www.fidential.shop/new-year` (`#kit` jumps to the kit builder, `#sale-shop` to the pairs). `https://www.fidential.shop/unrestricted#kit` opens the kit on the drop's page.
   - Everything: `https://www.fidential.shop/shop`, or one classic pair with `#black-panther`, `#blue-sky` or `#shadow-beige` on the end (opens that pair).
   - The home page leads with the drop and shows the sale beside it.
   - Ads made earlier with `/#sale` or `/#black-panther` still work (see Old links still work).
@@ -216,17 +243,17 @@ The bag runs in three steps:
 ## Search engines (SEO)
 Already in place:
 - **Each page has its own** title, description, canonical address and link preview:
-  - Home and shop: `img/og-home.jpg` (the drop, with "Christmas Sale · 20% off every order" along the bottom).
+  - Home and shop: `img/og-home.jpg` (the drop, with a New Year Sale card on the right: "Buy 2 · Get 1 free").
   - UNRESTRICTED: `img/og-unrestricted-live.jpg`.
-  - Christmas Sale: `img/og-christmas.jpg` (20% off, with both prices: UNRESTRICTED Rs. 3,120 and classic Rs. 2,320).
+  - New Year Sale: `img/og-newyear.jpg` ("Buy 2. Get 1 free.", the dates, and a ticket with two UNRESTRICTED pairs and the free classic: Rs. 7,800 instead of Rs. 10,700).
   - Reviews: `img/og.jpg`.
-- **Words people search for:** the titles, descriptions, headings and photo descriptions use the words customers type: gym shorts, active shorts, workout and training shorts, Sri Lanka, buy online, and on the sale page Christmas sale and 20% off. Each page also has a `<meta name="keywords">` line listing them (Google doesn't rank on that line by itself, so keep the words in the visible text too). If the shorts are made for men, adding "men's" ("men's gym shorts") to the home and shop titles would match many more searches; it's left out because the site doesn't say so yet.
-- **Search-engine data (schema.org):** the brand as an online store serving Sri Lanka, its Instagram, Facebook and WhatsApp, and the website on the home page. Each other page has its breadcrumbs. The shop page lists the classic pairs and the UNRESTRICTED page its three colourways, with price and stock. During the sale both list the sale price with the regular price struck through, as Google asks. Review stars are added once reviews are published.
+- **Words people search for:** the titles, descriptions, headings and photo descriptions use the words customers type: gym shorts, active shorts, workout and training shorts, Sri Lanka, buy online, and on the sale page New Year sale and buy 2 get 1 free. Each page also has a `<meta name="keywords">` line listing them (Google doesn't rank on that line by itself, so keep the words in the visible text too). If the shorts are made for men, adding "men's" ("men's gym shorts") to the home and shop titles would match many more searches; it's left out because the site doesn't say so yet.
+- **Search-engine data (schema.org):** the brand as an online store serving Sri Lanka, its Instagram, Facebook and WhatsApp, and the website on the home page. Each other page has its breadcrumbs. The shop page lists the classic pairs and the UNRESTRICTED page its three colourways, with price and stock. They keep the regular prices during the New Year Sale, since the offer gives a pair free rather than lowering a price. Review stars are added once reviews are published.
 - **`sitemap.xml`** lists the five pages with their photos. **`robots.txt`**, favicons and app icons are in place too.
 
 After publishing:
 1. **Google Search Console** (https://search.google.com/search-console): resubmit `https://www.fidential.shop/sitemap.xml` under **Sitemaps**. (First time: add `fidential.shop` as a **Domain** property, and add the TXT record Google gives you in GoDaddy under **DNS → DNS Records → Add New Record**, type TXT, name `@`.)
-2. **Link previews:** paste each page into Facebook's Sharing Debugger (https://developers.facebook.com/tools/debug/) and click **Scrape Again**: `https://www.fidential.shop/`, `/shop`, `/unrestricted` and `/christmas`. Facebook, Instagram and WhatsApp then show the new previews.
+2. **Link previews:** paste each page into Facebook's Sharing Debugger (https://developers.facebook.com/tools/debug/) and click **Scrape Again**: `https://www.fidential.shop/`, `/shop`, `/unrestricted` and `/new-year`. Facebook, Instagram and WhatsApp then show the new previews.
 3. **Socials:** put `fidential.shop` (or `fidential.shop/unrestricted` while the drop is new) in the Instagram and Facebook bios.
 4. **Optional, Google Merchant Center:** free product listings in Google Shopping. It asks for delivery and return details.
 5. When a page changes a lot, update its `<lastmod>` in `sitemap.xml`.
@@ -241,10 +268,10 @@ After publishing:
 - Product photos come in two sizes, so phones download the smaller one when it's sharp enough. Photos further down the page load as they come near.
 - The 3D fabric (and Three.js) loads only when a visitor scrolls near it.
 - The full intro plays once a day. Visitors back within 24 hours get the quick version.
-- Nothing on the pages jumps while they load (layout shift 0 on every page, in each sale state, on a phone and a laptop): images have their sizes set, the sale's offer and calendar are written into the Christmas page, the sale state is set before the first frame, and the room for the cards and sizes is kept while the script draws them.
-- Scrolling holds 60 frames a second on every page, even on a phone slowed down four times. Snow and the hero's idle wave run only while they're on screen.
+- Nothing on the pages jumps while they load (layout shift 0 on every page, in each sale state, on a phone and a laptop): images have their sizes set, the sale's offer and calendar are written into the New Year page, the sale state is set before the first frame, and the room for the cards and sizes is kept while the script draws them.
+- Scrolling holds 60 frames a second on every page, even on a phone slowed down four times. The fireworks, the glitter and the hero's idle wave run only while they're on screen.
 
-Lighthouse on a local copy, 18 December 2026, mobile: Performance 88–89 (home), 92–96 (shop), 91 (UNRESTRICTED), 93–96 (Christmas Sale) and 94–95 (reviews); on a laptop the home page scores 100. Accessibility, Best Practices and SEO were 100 on all five. On the home page, the hero's intro animation is what holds Performance below 90 on phones. Google's PageSpeed Insights varies a few points between runs.
+Lighthouse on a local copy without compression (Vercel compresses, so the live site does a little better), 29 December 2026, mobile: Performance 88 (home), 90 (shop), 87 (UNRESTRICTED) and 90 (New Year Sale); reviews scored 94–95 on 18 December. Accessibility, Best Practices and SEO were 100 on every page tested. On the home page, the hero's intro animation is what holds Performance below 90 on phones. Google's PageSpeed Insights varies a few points between runs.
 
 ## Hosting (GitHub → Vercel, domain at GoDaddy)
 The code is in the GitHub repository `ionikcollectives/Fidential`. Vercel publishes it at **https://www.fidential.shop**, and the domain is registered at GoDaddy.

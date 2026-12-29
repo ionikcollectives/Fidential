@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://www.fidential.shop/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FIDENTIAL gym shorts: UNRESTRICTED out now and the Christmas Sale">
+<meta property="og:image:alt" content="FIDENTIAL gym shorts: UNRESTRICTED out now and the New Year Sale">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,13 +28,12 @@
 <!-- fonts (fonts/) and libraries (vendor/) are served from this site, so the first screen needs no other servers -->
 <link rel="preload" href="fonts/archivo-v25-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/black-ops-one-v21-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/unrestricted/stone/unmarked-stone-front.webp" imagesrcset="img/unrestricted/stone/unmarked-stone-front-sm.webp 600w, img/unrestricted/stone/unmarked-stone-front.webp 1000w" imagesizes="(min-width: 1024px) 30vw, (min-width: 700px) 46vw, 88vw">
+<link rel="preload" as="image" href="img/unrestricted/stone/unmarked-stone-front.webp" imagesrcset="img/unrestricted/stone/unmarked-stone-front-sm.webp 600w, img/unrestricted/stone/unmarked-stone-front.webp 1000w" imagesizes="(min-width: 1024px) 30vw, (min-width: 641px) 46vw, 92vw">
 <!-- the Meta Pixel's servers: connecting early lets the pixel count ad visitors even if they leave quickly -->
 <link rel="preconnect" href="https://connect.facebook.net">
 <link rel="dns-prefetch" href="https://www.facebook.com">
 <!-- search engines: the classic range with its prices (the UNRESTRICTED pairs are on unrestricted.html). Keep price and stock in step with
-     store.js. During the Christmas Sale each offer carries the sale price (priceValidUntil, the last sale day) and the regular price as a
-     StrikethroughPrice; before and after the sale the script shows the plain regular price by itself; after the sale, also edit it here (README) -->
+     store.js. The New Year Sale gives a pair free rather than lowering a price, so the offers keep the regular price -->
 <script type="application/ld+json" id="ld">
 {
   "@context": "https://schema.org",
@@ -95,15 +94,7 @@
         "@type": "Offer",
         "url": "https://www.fidential.shop/shop#black-panther",
         "priceCurrency": "LKR",
-        "price": "2320",
-        "validFrom": "2026-12-20T00:00:00+05:30",
-        "priceValidUntil": "2026-12-28",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "priceType": "https://schema.org/StrikethroughPrice",
-          "price": "2900",
-          "priceCurrency": "LKR"
-        },
+        "price": "2900",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
@@ -134,15 +125,7 @@
         "@type": "Offer",
         "url": "https://www.fidential.shop/shop#blue-sky",
         "priceCurrency": "LKR",
-        "price": "2320",
-        "validFrom": "2026-12-20T00:00:00+05:30",
-        "priceValidUntil": "2026-12-28",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "priceType": "https://schema.org/StrikethroughPrice",
-          "price": "2900",
-          "priceCurrency": "LKR"
-        },
+        "price": "2900",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
@@ -172,15 +155,7 @@
         "@type": "Offer",
         "url": "https://www.fidential.shop/shop#shadow-beige",
         "priceCurrency": "LKR",
-        "price": "2320",
-        "validFrom": "2026-12-20T00:00:00+05:30",
-        "priceValidUntil": "2026-12-28",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "priceType": "https://schema.org/StrikethroughPrice",
-          "price": "2900",
-          "priceCurrency": "LKR"
-        },
+        "price": "2900",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
@@ -222,7 +197,7 @@ fbq('track', 'PageView');
     <a class="brand" href="index.html" aria-label="FIDENTIAL home"><img src="img/logo_white-480.png" alt="FIDENTIAL" width="480" height="56"></a>
     <nav class="nav" aria-label="Main">
       <a class="nav-ur" href="unrestricted.html"><i class="ur-dot" aria-hidden="true"></i>Unrestricted</a>
-      <a class="nav-sale" href="christmas.html" data-when="teaser live"><i class="sale-dot"></i>Christmas Sale</a>
+      <a class="nav-sale" href="new-year.html" data-when="teaser live"><i class="sale-dot"></i>New Year Sale</a>
       <a href="shop.html" aria-current="page">Shop</a>
       <a href="index.html#fabric">Fabric</a>
       <a href="index.html#fit">Fit</a>
@@ -239,7 +214,7 @@ fbq('track', 'PageView');
 
 <nav class="menu" id="menu" aria-label="Menu" hidden>
   <a class="menu-ur" href="unrestricted.html">Unrestricted<i class="ur-dot" aria-hidden="true"></i></a>
-  <a class="menu-sale" href="christmas.html" data-when="teaser live">Christmas Sale<i class="sale-dot"></i></a>
+  <a class="menu-sale" href="new-year.html" data-when="teaser live">New Year Sale<i class="sale-dot"></i></a>
   <a href="shop.html" aria-current="page">Shop</a>
   <a href="index.html#fabric">Fabric</a>
   <a href="index.html#fit">Fit</a>
@@ -270,7 +245,7 @@ fbq('track', 'PageView');
           <button type="button" data-filter="unrestricted" aria-pressed="false"><i class="ur-dot" aria-hidden="true"></i>Unrestricted<span>3</span></button>
           <button type="button" data-filter="classic" aria-pressed="false">Classic<span>3</span></button>
         </div>
-        <a class="sale-chip" href="christmas.html" data-when="teaser live"><i class="sale-dot"></i><span class="chip-txt"><span data-deal="chip">Christmas Sale ends in</span><small data-deal="chip-deal">20% off every order</small></span><b data-cd="short" aria-hidden="true"></b></a>
+        <a class="sale-chip" href="new-year.html" data-when="teaser live"><i class="sale-dot"></i><span class="chip-txt"><span data-deal="chip">New Year Sale starts in</span><small data-deal="chip-deal">Buy 2 UNRESTRICTED, get 1 classic free</small></span><b data-cd="short" aria-hidden="true"></b></a>
       </div>
     </div>
   </section>
@@ -333,7 +308,7 @@ fbq('track', 'PageView');
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-mark"><img class="ftr-logo" src="img/logo_white.png" alt="FIDENTIAL" width="1271" height="148" loading="lazy"></div>
-    <p class="ftr-xmas" data-when="teaser live"><i class="sale-dot"></i>Merry Christmas from the FIDENTIAL team</p>
+    <p class="ftr-sale" data-when="teaser live"><i class="sale-dot"></i>Happy New Year from the FIDENTIAL team</p>
     <div class="ftr-grid">
       <div>
         <p class="mono">Orders and questions</p>
@@ -346,7 +321,7 @@ fbq('track', 'PageView');
       <div>
         <p class="mono">Shop</p>
         <a href="unrestricted.html">UNRESTRICTED</a>
-        <a href="christmas.html" data-when="teaser live">Christmas Sale</a>
+        <a href="new-year.html" data-when="teaser live">New Year Sale</a>
         <a href="shop.html" aria-current="page">All shorts</a>
         <a href="shop.html#sizes">Size chart</a>
       </div>
@@ -389,6 +364,7 @@ fbq('track', 'PageView');
     <section class="dr-view" data-view="bag" aria-label="Bag">
       <div class="dr-body">
         <ul class="lines" id="lines"></ul>
+        <div class="bag-slot" id="bagSlot" hidden></div>
         <div class="empty" id="cartEmpty">
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 13h24l-2 22H10L8 13Z"/><path d="M15 13v-2a5 5 0 0 1 10 0v2"/></svg>
           <p>Your bag is empty.</p>
@@ -397,7 +373,7 @@ fbq('track', 'PageView');
       </div>
       <div class="dr-foot" id="bagFoot">
         <div class="nudge" id="bagDeal" hidden></div>
-        <div class="sum-row sale-row" data-disc hidden><span>Christmas Sale · 20% off</span><b></b></div>
+        <div class="sum-row sale-row" data-disc hidden><span>New Year Sale</span><b></b></div>
         <div class="tot"><span>Subtotal</span><span data-total>LKR 0</span></div>
         <p class="fine">Delivery charges and payment are confirmed with you on WhatsApp.</p>
         <button class="btn btn-solid btn-wide" id="toDetails" type="button">Check out</button>
@@ -423,7 +399,7 @@ fbq('track', 'PageView');
         </div>
       </div>
       <div class="dr-foot">
-        <div class="sum-row sale-row" data-disc hidden><span>Christmas Sale · 20% off</span><b></b></div>
+        <div class="sum-row sale-row" data-disc hidden><span>New Year Sale</span><b></b></div>
         <div class="tot"><span>Total</span><span data-total>LKR 0</span></div>
         <a class="btn btn-wa btn-wide" id="waBtn" href="https://wa.me/94779313890" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>
@@ -463,7 +439,7 @@ fbq('track', 'PageView');
       <h2 class="pm-name" id="pmName">FIDENTIAL</h2>
       <p class="pm-price" id="pmPrice"></p>
       <p class="pm-direct" id="pmDirect" hidden>Just dropped. Choose your size and send the order on WhatsApp: we reply to confirm the price and delivery.</p>
-      <p class="deal-line" data-deal="line" data-when="teaser live"></p>
+      <p class="deal-line" data-deal="pm-line" data-when="teaser live"></p>
       <p class="pm-rate" id="pmRate" hidden></p>
       <p class="pm-desc" id="pmDesc"></p>
       <div class="pm-lbl"><span class="mono">Choose your size</span><button class="link-btn" type="button" id="pmGuideBtn" aria-expanded="false" aria-controls="pmGuide">Size guide</button></div>

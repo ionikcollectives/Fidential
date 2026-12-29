@@ -1,7 +1,7 @@
-/* FIDENTIAL: the shop script for every page except reviews (home, shop, UNRESTRICTED, Christmas).
-   It reads the settings in store.js and runs whatever the page has: the bag and checkout, the product window, the sale,
-   the cards and the range, the gallery, the fit finder, the home hero and the UNRESTRICTED page. Each part checks that its
-   elements are on the page first, so a page only needs the markup for the parts it shows. */
+/* FIDENTIAL: the shop script for every page except reviews (home, shop, UNRESTRICTED, New Year Sale).
+   It reads the settings in store.js and runs whatever the page has: the bag and checkout, the product window, the sale and
+   its kit builder, the cards and the range, the gallery, the fit finder, the home hero and the UNRESTRICTED page. Each part
+   checks that its elements are on the page first, so a page only needs the markup for the parts it shows. */
 (() => {
   const STORE = window.FDN_STORE;
   const PAGE = document.body.dataset.page || "home";
@@ -50,7 +50,7 @@
   // they are rewritten to "/shop", which saves a redirect on every click
   const CLEAN = /(^|\.)fidential\.shop$|\.vercel\.app$/.test(location.hostname);
   const url = (page, rest = "") => page + (CLEAN ? "" : ".html") + rest;
-  const cleanLinks = root => { if (CLEAN) $$("a[href]", root).forEach(a => { const h = a.getAttribute("href"), m = h.match(/^(?:\.\/)?(index|shop|christmas|unrestricted|reviews)\.html(.*)$/); if (m) a.setAttribute("href", (m[1] === "index" ? "/" : m[1]) + m[2]); }); };
+  const cleanLinks = root => { if (CLEAN) $$("a[href]", root).forEach(a => { const h = a.getAttribute("href"), m = h.match(/^(?:\.\/)?(index|shop|new-year|unrestricted|reviews)\.html(.*)$/); if (m) a.setAttribute("href", (m[1] === "index" ? "/" : m[1]) + m[2]); }); };
   cleanLinks(document);
   const fullName = id => P[id].line === "unrestricted" ? `${DROP.name} ${DROP.product} in ${P[id].name}` : `${P[id].name} gym shorts`;
 
@@ -62,21 +62,36 @@
   const phaseNow = () => !SALE ? "off" : ["teaser", "live", "off"].includes(forcedSale) ? forcedSale : Date.now() < SALE_START ? "teaser" : Date.now() < SALE_END ? "live" : "off";
   let salePhase = phaseNow();
   const saleLive = () => salePhase === "live";
-  // the pairs the offer covers (every priced pair, unless the sale lists them in "only"), and how much comes off
-  const covered = id => !!SALE && priced(id) && (!SALE.only || SALE.only.includes(id));
-  const SALE_IDS = IDS.filter(covered);
-  const onSale = id => saleLive() && covered(id);
-  const PCT = SALE ? Math.max(0, Math.min(90, +SALE.percent || 0)) : 0;
-  const salePrice = id => Math.round(P[id].price * (100 - PCT) / 100);
-  // "Christmas" → "Christmas Sale" where a heading or chip names it
+  // the sale's own page, and its name where a heading or chip says it ("New Year" → "New Year Sale")
+  const SALE_PAGE = "new-year";
   const SALE_TITLE = SALE ? (/sale$/i.test(SALE.name) ? SALE.name : SALE.name + " Sale") : "";
-  // what a set of bag lines costs: regular prices, or while the sale is live, PCT % off the total of everything the sale covers
+  // the offer (store.js → sale.offer): every OFFER.buy pairs of the "of" line bring OFFER.get pairs of the "free" line free
+  const OFFER = SALE && SALE.offer && LINES[SALE.offer.of] && LINES[SALE.offer.free]
+    ? { buy: Math.max(1, Math.round(SALE.offer.buy) || 2), get: Math.max(1, Math.round(SALE.offer.get) || 1), of: SALE.offer.of, free: SALE.offer.free } : null;
+  const isBuy = id => !!OFFER && priced(id) && P[id].line === OFFER.of;
+  const isFree = id => !!OFFER && priced(id) && P[id].line === OFFER.free;
+  const covered = id => isBuy(id) || isFree(id);
+  const BUY_NAME = OFFER ? LINES[OFFER.of].name : "", FREE_NAME = OFFER ? LINES[OFFER.free].name.toLowerCase() : "";
+  const lowest = test => { const ps = IDS.filter(test).map(id => P[id].price); return ps.length ? Math.min(...ps) : 0; };
+  const BUY_PRICE = lowest(isBuy), FREE_PRICE = lowest(isFree);
+  // "Buy 2 UNRESTRICTED, get 1 classic free"
+  const DEAL = OFFER ? `Buy ${OFFER.buy} ${BUY_NAME}, get ${OFFER.get} ${FREE_NAME} free` : "";
+  // what a set of bag lines costs. While the sale is live, every OFFER.buy pairs of the "of" line make OFFER.get pairs of the
+  // "free" line free: the lowest-priced first, then the earliest in the bag. free[i] says how many of line i are free;
+  // open is how many free pairs are earned but not in the bag yet
   function priceOf(list) {
     const regular = list.reduce((a, l) => a + P[l.id].price * l.qty, 0);
-    if (!saleLive()) return { regular, total: regular, off: 0 };
-    const base = list.filter(l => covered(l.id)).reduce((a, l) => a + P[l.id].price * l.qty, 0);
-    const off = Math.round(base * PCT / 100);
-    return { regular, total: regular - off, off };
+    const free = list.map(() => 0);
+    const nBuy = list.reduce((a, l) => a + (isBuy(l.id) ? l.qty : 0), 0);
+    const units = [];
+    list.forEach((l, i) => { if (isFree(l.id)) for (let q = 0; q < l.qty; q++) units.push({ i, p: P[l.id].price }); });
+    const out = { regular, total: regular, off: 0, free, earned: 0, open: 0, nBuy, nFree: units.length };
+    if (!OFFER || !saleLive()) return out;
+    const earned = Math.floor(nBuy / OFFER.buy) * OFFER.get;
+    const got = units.sort((a, b) => a.p - b.p || a.i - b.i).slice(0, earned);
+    got.forEach(u => { free[u.i]++; });
+    out.off = got.reduce((a, u) => a + u.p, 0);
+    return Object.assign(out, { total: regular - out.off, earned, open: earned - got.length });
   }
   // previewing locally (?sale=…): links to the other pages keep the preview
   const preview = offLive ? ["sale"].map(k => [k, new URLSearchParams(location.search).get(k)]).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&") : "";
@@ -86,7 +101,10 @@
     const [path, hash] = h.split("#"), [p, q] = path.split("?");
     a.setAttribute("href", `${p || "./"}?${q ? q + "&" : ""}${preview}${hash ? "#" + hash : ""}`);
   });
-  const priceHTML = id => !priced(id) ? `<span class="tbc">New drop</span>` : onSale(id) ? `<s class="was">${money(P[id].price)}</s> ${money(salePrice(id))}` : money(P[id].price);
+  const priceHTML = id => priced(id) ? money(P[id].price) : `<span class="tbc">New drop</span>`;
+  // dates in Sri Lanka time: "31 December", "31 Dec", or with any other parts
+  const fmt = (t, o) => new Date(t).toLocaleDateString("en-GB", { timeZone: "Asia/Colombo", ...o });
+  const day = t => fmt(t, { day: "numeric", month: "long" }), dayShort = t => fmt(t, { day: "numeric", month: "short" });
 
   const hdr = $("#hdr"), menu = $("#menu"), menuBtn = $("#menuBtn"), pill = $("#pill");
   const cartEl = $("#cart"), scrim = $("#scrim"), pmEl = $("#pm");
@@ -178,7 +196,7 @@
   }
   // arrow keys move between the size radios, as in a native radio group
   document.addEventListener("keydown", e => {
-    const b = e.target.closest && e.target.closest('.sizes [role="radio"]');
+    const b = e.target.closest && e.target.closest('.sizes [role="radio"], [data-radios] [role="radio"]');
     if (!b || !/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
     const all = $$('[role="radio"]:not(:disabled)', b.parentNode), i = all.indexOf(b);
     if (i < 0) return;
@@ -192,10 +210,12 @@
     unrestricted: [["Fabric", "Premium Scuba"], ["Waist", "Stretch elastic"], ["Fit", "Drawstring cord"], ["Sizes", "S · M · L"]],
     classic: [["Fabric", "Premium Scuba"], ["Waist", "Elastic waistband"], ["Fit", "Adjustable drawstring"], ["Sizes", "S · M · L"]]
   };
-  const pick = kind => IDS.filter(id => kind === "all" || (kind === "sale" ? covered(id) : P[id].line === kind));
+  const pick = kind => IDS.filter(id => kind === "all" || P[id].line === kind);
+  // on phones two cards share a row, and with an odd number the first one spans it (site.css), so its photo is twice as wide
   function renderCards(host) {
-    const sizes = host.dataset.sizes || "(min-width: 1024px) 30vw, (min-width: 700px) 46vw, 88vw";
-    pick(host.dataset.cards).forEach(id => {
+    const ids = pick(host.dataset.cards);
+    ids.forEach((id, n) => {
+      const sizes = n === 0 && ids.length % 2 ? "(min-width: 1024px) 30vw, (min-width: 641px) 46vw, 92vw" : "(min-width: 1024px) 30vw, 46vw";
       const p = P[id], pr = priced(id);
       const art = document.createElement("article");
       art.className = "card" + (pr ? "" : " is-direct");
@@ -209,9 +229,9 @@
           <img class="cm-b" ${imgAttrs(p.images[1] || p.images[0], sizes)} alt="" width="1000" height="1250" loading="lazy" decoding="async">
         </button>
         <span class="card-tag">${p.code ? `<span class="card-code">${p.code}</span>` : `${p.idx} · ${p.colour}`}${p.badge ? `<b>${esc(p.badge)}</b>` : ""}</span>
-        ${covered(id) ? `<span class="card-sale" data-when="teaser live"><i class="sale-dot"></i><span data-deal="card"></span></span>` : ""}
+        ${covered(id) ? `<span class="card-sale" data-when="teaser live"><i class="sale-dot"></i><span data-deal="${isBuy(id) ? "card-buy" : "card-free"}"></span></span>` : ""}
         <div class="card-body">
-          <p class="card-line">${p.line === "unrestricted" ? `${DROP.name} · ${DROP.product}` : "Classic range"}</p>
+          <p class="card-line">${p.line === "unrestricted" ? `${DROP.name}<span class="cl-x"> · ${DROP.product}</span>` : "Classic<span class=\"cl-x\"> range</span>"}</p>
           <div class="card-top"><h3 class="card-name">${p.name}</h3><p class="card-price" data-price="${id}">${priceHTML(id)}</p></div>
           ${rateLink(id)}
           <p class="card-desc">${p.short}</p>
@@ -232,7 +252,7 @@
     host.innerHTML = IDS.map(id => {
       const p = P[id];
       return `<li><a class="tile" href="${url("shop", "#" + id)}" data-open="${id}" data-cursor="View">
-        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : ""}${covered(id) ? `<b class="tile-badge sale" data-when="live"><i class="sale-dot"></i>−${PCT}%</b>` : ""}</span>
+        <span class="tile-media"><img src="${small(p.images[0])}" alt="FIDENTIAL ${esc(fullName(id))}" width="600" height="750" loading="lazy" decoding="async">${p.badge ? `<b class="tile-badge">${esc(p.badge)}</b>` : ""}${covered(id) ? `<b class="tile-badge sale" data-when="live"><i class="sale-dot"></i>${isBuy(id) ? `Buy ${OFFER.buy} · Get ${OFFER.get}` : `Free with ${OFFER.buy} UR`}</b>` : ""}</span>
         <span class="tile-body"><span class="tile-line">${p.line === "unrestricted" ? DROP.name : "Classic"}</span><span class="tile-name">${p.name}</span><span class="tile-price" data-price="${id}">${priceHTML(id)}</span></span>
       </a></li>`;
     }).join("");
@@ -263,7 +283,11 @@
     const list = sample || cart;
     const pr = priceOf(list);
     const items = list.reduce((a, l) => a + l.qty, 0);
-    const lines = list.map((l, i) => `${i + 1}. ${P[l.id].name} (${P[l.id].colour}) — Size ${l.size} × ${l.qty} — ${money(P[l.id].price * l.qty)}`);
+    // each line says what it costs; a pair the sale makes free says FREE (or "+ 1 free" when only some of the line is)
+    const lines = list.map((l, i) => {
+      const p = P[l.id], fr = pr.free[i], paid = p.price * (l.qty - fr);
+      return `${i + 1}. ${p.line === "unrestricted" ? DROP.name + " " : ""}${p.name} (${p.code || p.colour}) — Size ${l.size} × ${l.qty} — ${fr === l.qty ? "FREE" : fr ? `${money(paid)} + ${fr} FREE` : money(paid)}`;
+    });
     const out = [
       "*NEW ORDER — FIDENTIAL*",
       `Order no: ${sample ? "FDN-261028-4821" : orderNo}`,
@@ -271,7 +295,8 @@
       ...lines,
       "",
       `Items: ${items}`,
-      ...(pr.total < pr.regular ? [`Subtotal: ${money(pr.regular)}`, `${SALE_TITLE} (${PCT}% off): −${money(pr.regular - pr.total)}`] : []),
+      ...(pr.off ? [`Subtotal: ${money(pr.regular)}`, `${SALE_TITLE} (${DEAL}): −${money(pr.off)}`] : []),
+      ...(pr.open ? [`Free ${FREE_NAME} pair${pr.open === 1 ? "" : "s"} still to choose: ${pr.open} (please help me pick)`] : []),
       `*Total: ${money(pr.total)}*`,
       "(Delivery charges to be confirmed)"
     ];
@@ -333,21 +358,23 @@
     $("#drCount").textContent = n ? plural(n) : "";
     $("#orderNo").textContent = orderNo;
     $$("[data-total]").forEach(el => { el.innerHTML = sum < pr.regular ? `<s class="was">${money(pr.regular)}</s> ${money(sum)}` : money(sum); });
-    $$("[data-disc]").forEach(el => { el.hidden = !(sum < pr.regular); $("span", el).textContent = `${SALE_TITLE} · ${PCT}% off`; $("b", el).textContent = "−" + money(pr.regular - sum); });
-    paintNudge(n, pr);
+    const got = pr.earned - pr.open;
+    $$("[data-disc]").forEach(el => { el.hidden = !pr.off; $("span", el).textContent = `${SALE_TITLE} · ${got} ${FREE_NAME} free`; $("b", el).textContent = "−" + money(pr.off); });
+    paintOffer(n, pr);
     $("#cartEmpty").hidden = n > 0;
     $("#bagFoot").hidden = n === 0;
     linesEl.innerHTML = "";
-    cart.forEach(l => {
-      const p = P[l.id];
+    cart.forEach((l, i) => {
+      const p = P[l.id], fr = pr.free[i], paid = p.price * (l.qty - fr);
       const k = `${l.id}|${l.size}`;
       const li = document.createElement("li");
-      li.className = "line";
+      li.className = "line" + (fr ? " is-free" : "");
       li.innerHTML = `
         <img src="${small(p.images[0])}" alt="" width="72" height="90">
         <div>
-          <div class="line-top"><h3>${p.name}</h3><p class="lp">${money(p.price * l.qty)}</p></div>
+          <div class="line-top"><h3>${p.name}</h3><p class="lp">${fr ? `<s class="was">${money(p.price * l.qty)}</s> ${fr === l.qty ? "<b class=\"free\">Free</b>" : money(paid)}` : money(paid)}</p></div>
           <p class="meta">${p.colour} · Size ${l.size}${l.qty > 1 ? ` · ${money(p.price)} each` : ""}</p>
+          ${fr ? `<p class="line-deal"><i class="sale-dot ok"></i>${fr === l.qty ? (l.qty > 1 ? "All free" : "Free") : `${fr} of ${l.qty} free`} · ${SALE_TITLE}</p>` : ""}
           <div class="line-ctl">
             <div class="qty"><button type="button" data-k="${k}|-" aria-label="Decrease ${p.name} size ${l.size}">−</button><output>${l.qty}</output><button type="button" data-k="${k}|+" aria-label="Increase ${p.name} size ${l.size}">+</button></div>
             <button class="rm" type="button" data-k="${k}|x" aria-label="Remove ${p.name} size ${l.size}">Remove</button>
@@ -360,22 +387,53 @@
       $(".rm", li).addEventListener("click", () => removeLine(l, li));
       linesEl.appendChild(li);
     });
-    $("#sumLines").innerHTML = cart.map(l => `<li><span>${P[l.id].name} · ${l.size} × ${l.qty}</span><span>${money(P[l.id].price * l.qty)}</span></li>`).join("");
+    $("#sumLines").innerHTML = cart.map((l, i) => { const fr = pr.free[i], paid = P[l.id].price * (l.qty - fr); return `<li><span>${P[l.id].name} · ${l.size} × ${l.qty}</span><span>${fr === l.qty ? "Free" : fr ? `${money(paid)} + ${fr} free` : money(paid)}</span></li>`; }).join("");
     if (fk) { const el = linesEl.querySelector(`[data-k="${fk}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); }
     pillSummary();
     pillState();
     updateWa();
     if (!n && view !== "bag") setView("bag");
   }
-  // in the bag, a line says what the sale does for this order: coming soon, or already taken off
-  function paintNudge(n, pr) {
-    const el = $("#bagDeal");
-    const nc = cart.filter(l => covered(l.id)).reduce((a, l) => a + l.qty, 0);
-    el.hidden = salePhase === "off" || !nc;
-    if (el.hidden) return;
-    if (salePhase === "teaser") el.innerHTML = `<i class="sale-dot"></i><span>${SALE_TITLE}, ${SALE.dates}: ${PCT}% off your whole order.</span>`;
-    else el.innerHTML = `<i class="sale-dot ok"></i><span>${SALE_TITLE}: ${PCT}% off your whole order, already taken off. You save ${rs(pr.off)}.</span>`;
+  // the offer in the bag. Before the sale a line says it's coming; while it's live the free pairs say "Free" and the sale row
+  // shows what comes off, and under the lines a slot offers the next step: the free pair to pick when one is earned, or the
+  // pairs still to add to earn one
+  const slotEl = $("#bagSlot");
+  const dealLower = DEAL ? DEAL[0].toLowerCase() + DEAL.slice(1) : "";
+  function paintOffer(n, pr) {
+    const el = $("#bagDeal"), s = k => k === 1 ? "" : "s", got = pr.earned - pr.open;
+    if (el) {
+      const soon = salePhase === "teaser" && cart.some(l => covered(l.id));
+      el.hidden = !soon;
+      if (soon) el.innerHTML = `<i class="sale-dot"></i><span>${SALE_TITLE} from ${dayShort(SALE_START)}: ${dealLower}. It comes off by itself.</span>`;
+    }
+    if (!slotEl) return;
+    const pending = pr.nFree - got;
+    const mode = !saleLive() || !OFFER || !n ? "" : pr.open > 0 ? "free" : pr.nBuy % OFFER.buy || pending > 0 ? "buy" : "";
+    slotEl.hidden = !mode;
+    slotEl.dataset.mode = mode;
+    if (!mode) { slotEl.innerHTML = ""; return; }
+    const need = OFFER.buy - pr.nBuy % OFFER.buy;
+    const rows = IDS.filter(mode === "free" ? isFree : isBuy).map(id => {
+      const p = P[id], szs = Object.keys(sizesOf(id)).filter(sz => left(id, sz) > 0);
+      if (!szs.length) return "";
+      return `<li class="slot-row"><img src="${small(p.images[0])}" alt="" width="44" height="55" loading="lazy" decoding="async">
+        <span class="slot-name"><b>${p.name}</b><small>${mode === "free" ? `<s>${money(p.price)}</s> Free` : money(p.price)}</small></span>
+        <span class="slot-sizes">${szs.map(sz => `<button type="button" class="slot-sz" data-slot="${id}|${sz}" aria-label="Add ${esc(p.name)}, size ${sz}${mode === "free" ? ", free" : ""}">${sz}</button>`).join("")}</span></li>`;
+    }).join("");
+    const head = mode === "free"
+      ? `<b>Pick your free ${FREE_NAME} pair${s(pr.open)}</b><span>${pr.open > 1 ? `${pr.open} pairs earned` : "Earned"} with your ${BUY_NAME} pairs. Tap a size and it goes in free.</span>`
+      : `<b>Add ${need}${pr.nBuy % OFFER.buy ? " more" : ""} ${BUY_NAME} and ${pending > 0 ? `${pending === 1 ? "the" : "a"} ${FREE_NAME} pair in your bag comes free` : `a ${FREE_NAME} pair comes free`}</b><span>${DEAL}, until ${day(SALE_END - 1)}.</span>`;
+    slotEl.innerHTML = `<p class="slot-head"><i class="sale-dot${mode === "free" ? " ok" : ""}"></i><span>${head}</span></p>${rows ? `<ul class="slot-rows">${rows}</ul>` : `<p class="slot-none">Sold out in every size right now. Send the order and we'll sort your free pair on WhatsApp.</p>`}`;
   }
+  on(slotEl, "click", e => {
+    const b = e.target.closest("[data-slot]");
+    if (!b) return;
+    const [id, sz] = b.dataset.slot.split("|"), free = priceOf(cart).open > 0 && isFree(id);
+    if (!addToCart(id, sz, 1, null)) return;
+    if (free) announce(`Free ${FREE_NAME} pair added: ${P[id].name}, size ${sz}.`);
+    const f = $(`[data-k="${id}|${sz}|x"]`, linesEl);
+    if (f) f.focus({ preventScroll: true });
+  });
   // once an order has gone to WhatsApp, changing the bag starts a new order number, so two orders never share one
   function freshOrderNo() { const last = load("fdn_last_order", null); if (last && last.no === orderNo) { orderNo = newOrderNo(); save("fdn_order", orderNo); } }
   function commit() { freshOrderNo(); save("fdn_cart", cart); renderCart(); refreshQuick(); if (pm.id) renderPmSizes(); dispatchEvent(new Event("fdn:cart")); }
@@ -389,7 +447,7 @@
   function goShop(kind) {
     const host = $(`[data-cards="${kind}"]`) || $("[data-cards]");
     if (host) goTo("#" + (host.closest("section[id]") || host).id);
-    else location.href = kind === "sale" && salePhase !== "off" ? url("christmas", "#sale-shop") : url("shop");
+    else location.href = url("shop");
   }
 
   // Meta Pixel: one guarded call per event. Tracking must never stop the shop from working, so if the
@@ -399,7 +457,6 @@
   }
   function pxLead(ev, name) { try { if (window.fbq) window.fbq("track", ev, name ? { content_name: name } : {}); } catch (e) {} }
   on("#waChat", "click", () => pxLead("Contact", "WhatsApp chat"));
-  const pxUnit = id => onSale(id) ? salePrice(id) : P[id].price;
   // an order sent straight to WhatsApp (a pair with no price on the site yet)
   function directOrder(id, size, qty) {
     pxLead("Contact", `${DROP.name} order: ${P[id].name} ${size}`);
@@ -415,20 +472,20 @@
     const ex = cart.find(l => l.id === id && l.size === size);
     if (ex) ex.qty += n; else cart.push({ id, size, qty: n });
     commit();
-    px("AddToCart", { content_ids: [id], content_name: P[id].name, contents: [{ id, quantity: n }], value: pxUnit(id) * n });
+    px("AddToCart", { content_ids: [id], content_name: P[id].name, contents: [{ id, quantity: n }], value: P[id].price * n });
     fly(srcEl, small(P[id].images[0]));
     flashPill("Added to bag", `${P[id].name} · Size ${size}${n > 1 ? ` × ${n}` : ""}${n < qty ? ` (only ${n} left)` : ""}`, small(P[id].images[0]));
     announce(`Added ${P[id].name}, size ${size}, to your bag.`);
     return true;
   }
 
-  /* gold sparkles: a short burst when a pair lands in the bag (Christmas only, never with reduced motion) */
+  /* champagne sparkles: a short burst when a pair lands in the bag (while the sale is on, never with reduced motion) */
   function sparkle(el, n, spread) {
     if (reduce || !el || !document.documentElement.classList.contains("sale-on")) return;
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     for (let i = 0; i < n; i++) {
       const s = document.createElement("i"), a = Math.random() * 6.283, d = spread * (.45 + Math.random() * .7), z = 5 + Math.random() * 7;
-      s.className = "spark" + (i % 5 === 4 ? " snowy" : "");
+      s.className = "spark" + (i % 4 === 3 ? " dim" : "");
       s.style.cssText = `left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px`;
       document.body.appendChild(s);
       const dx = Math.cos(a) * d, dy = Math.sin(a) * d, rot = (Math.random() - .5) * 220;
@@ -579,18 +636,25 @@
     const z = sizesOf(id);
     return `<table class="chart"><caption class="sr">${lineOf(id).name} size chart</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist (in)</th><th scope="col">Length (in)</th></tr></thead><tbody>${Object.entries(z).map(([s, v]) => `<tr><td>${s}</td><td>${v.waist}</td><td>${v.length}</td></tr>`).join("")}</tbody></table>`;
   }
+  // the product window's sale line, for this pair's side of the offer (buy one, or the free one)
+  function pmDeal(id) {
+    const el = $("#pm [data-deal='pm-line']");
+    if (!el) return;
+    el.classList.toggle("off", !covered(id));
+    if (covered(id)) el.innerHTML = `<i class="sale-dot"></i><span>${SALE_TITLE}${salePhase === "teaser" ? ` from ${dayShort(SALE_START)}` : ""} · <b>${isBuy(id) ? DEAL : `Free with ${OFFER.buy} ${BUY_NAME}`}</b></span>`;
+  }
   function openProduct(id, imgIdx = 0, size = null) {
     if (!P[id] || !pmEl) return;
     if (cartEl && cartEl.classList.contains("open")) closeCart(true); else if (!pmOpen) lastFocus = document.activeElement;
     const p = P[id], pr = priced(id);
-    px("ViewContent", Object.assign({ content_ids: [id], content_name: p.name }, pr ? { value: pxUnit(id) } : {}));
+    px("ViewContent", Object.assign({ content_ids: [id], content_name: p.name }, pr ? { value: P[id].price } : {}));
     Object.assign(pm, { id, size: size && stockOf(id, size) > 0 ? size : null, qty: 1 });
     pmEl.classList.toggle("is-direct", !pr);
     $("#pmIdx").textContent = p.line === "unrestricted" ? `${DROP.name} · ${p.code}` : `${p.idx} · ${p.colour}`;
     $("#pmName").textContent = p.name;
     $("#pmPrice").innerHTML = pr ? priceHTML(id) : `<span class="tbc">New drop · ${DROP.product}</span>`;
     $("#pmDirect").hidden = pr;
-    const dl = $("#pm [data-deal='line']"); if (dl) dl.classList.toggle("off", !covered(id));
+    pmDeal(id);
     const rate = $("#pmRate"); rate.innerHTML = rateLink(id); rate.hidden = !rate.innerHTML;
     $("#pmDesc").textContent = p.desc;
     pmTrack.innerHTML = p.images.map((src, i) => `<img ${imgAttrs(src, "(min-width: 900px) 50vw, 100vw")} alt="${esc(fullName(id))}, photo ${i + 1}" width="1000" height="1250" draggable="false" decoding="async"${i ? ' loading="lazy"' : ""}>`).join("");
@@ -923,14 +987,17 @@
   const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
 
   /* ===== example WhatsApp bubble ===== */
-  // the example order uses two pairs that are in stock, so it never shows a sold-out size
+  // the example order uses pairs that are in stock, so it never shows a sold-out size; while the sale is live it shows the offer
   const sampleSize = id => ["M", "S", "L"].find(s => stockOf(id, s) > 0) || "M";
   function paintBubble() {
     const b = $("#bubble"); if (!b) return;
-    const ids = IDS.filter(priced).filter(id => ["S", "M", "L"].some(s => stockOf(id, s) > 0));
-    const two = [ids[0], ids[1] || ids[0]].filter(Boolean);
-    if (!two.length) return;
-    b.innerHTML = buildMessage(two.map(id => ({ id, size: sampleSize(id), qty: 1 })))
+    const ok = id => priced(id) && Object.keys(sizesOf(id)).some(s => stockOf(id, s) > 0);
+    const ids = IDS.filter(ok), buys = ids.filter(isBuy), frees = ids.filter(isFree);
+    const list = saleLive() && OFFER && buys.length && frees.length
+      ? [...Array.from({ length: OFFER.buy }, (_, i) => buys[i % buys.length]), ...frees.slice(0, OFFER.get)]
+      : [ids[0], ids[1] || ids[0]].filter(Boolean);
+    if (!list.length) return;
+    b.innerHTML = buildMessage(list.map(id => ({ id, size: sampleSize(id), qty: 1 })))
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*(.+?)\*/g, "<b>$1</b>") + "<small>12:41 ✓✓</small>";
   }
   paintBubble();
@@ -943,34 +1010,28 @@
     setTimeout(() => { btn.textContent = "Copy number"; }, 2200);
   });
 
-  /* ===== the sale: every price and chip on the page; on the Christmas page also the days, the countdown and the worked examples ===== */
+  /* ===== the sale: every chip, tag and figure on the page; on the New Year page also the year, the days and the countdown ===== */
   (function sale() {
     if (!SALE) { document.documentElement.dataset.sale = "off"; $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes("off"); }); return; }
     const sec = $("#sale"), pad = n => String(n).padStart(2, "0");
-    const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Colombo" });
-    const dayShort = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
-    const days = Math.round((SALE_END - SALE_START) / 864e5);
-    // the offer figures come from STORE, so the page stays right if the percentage or the prices change
-    const fig = { pct: PCT + "%", pctOff: `${PCT}% off`, minus: "−" + PCT + "%" };
-    $$("[data-sp]").forEach(el => { if (fig[el.dataset.sp]) el.textContent = fig[el.dataset.sp]; });
-    // worked examples on the Christmas page: what a few bags cost with the sale (store.js → prices and percent)
-    const exEl = $("#saleEx");
-    if (exEl) {
-      const ur = SALE_IDS.find(id => P[id].line === "unrestricted"), cl = SALE_IDS.find(id => P[id].line !== "unrestricted");
-      const rows = [cl && [[cl], "1 classic short"], ur && [[ur], `1 ${DROP.name}`], cl && [[cl, cl], "2 classic shorts"], ur && cl && [[ur, cl], `1 ${DROP.name} + 1 classic`]].filter(Boolean);
-      exEl.innerHTML = rows.map(([ids, label]) => { const was = ids.reduce((a, id) => a + P[id].price, 0), now = was - Math.round(was * PCT / 100);
-        return `<li><span>${label}</span><s>${rs(was)}</s><b>${rs(now)}</b></li>`; }).join("");
+    const days = Math.round((SALE_END - SALE_START) / 864e5), lastDay = SALE_END - 1;
+    const oneMonth = fmt(SALE_START, { month: "long" }) === fmt(lastDay, { month: "long" });
+    // the offer figures come from store.js (the offer, the prices), so the page stays right if either changes
+    if (OFFER) {
+      const worth = BUY_PRICE * OFFER.buy + FREE_PRICE * OFFER.get;
+      const fig = { buy: OFFER.buy, get: OFFER.get, pairs: OFFER.buy + OFFER.get, deal: DEAL, "buy-name": BUY_NAME, "free-name": FREE_NAME,
+        "buy-price": rs(BUY_PRICE), "free-price": rs(FREE_PRICE), worth: rs(worth), kit: rs(BUY_PRICE * OFFER.buy), save: rs(FREE_PRICE * OFFER.get), dates: SALE.dates };
+      $$("[data-sp]").forEach(el => { if (fig[el.dataset.sp] !== undefined) el.textContent = fig[el.dataset.sp]; });
     }
 
-    // the sale days as an advent-style grid of dates (Christmas Day in gold), the exact start and end under it
-    const fmt = (t, o) => new Date(t).toLocaleDateString("en-GB", { timeZone: "Asia/Colombo", ...o });
-    const lastDay = SALE_END - 1, oneMonth = fmt(SALE_START, { month: "long" }) === fmt(lastDay, { month: "long" });
+    // the sale days as a row of dates: New Year's Eve and New Year's Day marked, the exact start and end under it
     const calEl = $("#saleDays");
     if (calEl) {
       calEl.style.setProperty("--cols", days <= 10 ? days : [7, 6, 5].find(c => days % c === 0) || 7);
       calEl.innerHTML = Array.from({ length: days }, (_, i) => {
-        const t = SALE_START + i * 864e5, xmas = fmt(t, { day: "numeric", month: "numeric" }) === "25/12";
-        return `<li style="--i:${i}"${xmas ? ' class="xmas"' : ""}><small>${xmas ? "Xmas" : fmt(t, { weekday: "short" })}</small> <b>${fmt(t, { day: "numeric" })}</b></li>`;
+        const t = SALE_START + i * 864e5, dm = fmt(t, { day: "numeric", month: "numeric" });
+        const mark = dm === "31/12" ? ["nye", "NYE"] : dm === "1/1" ? ["ny", fmt(t, { year: "numeric" })] : null;
+        return `<li style="--i:${i}"${mark ? ` class="${mark[0]}"` : ""}><small>${mark ? mark[1] : fmt(t, { weekday: "short" })}</small> <b>${fmt(t, { day: "numeric" })}</b></li>`;
       }).join("");
       calEl.setAttribute("aria-label", `Sale days, ${day(SALE_START)} to ${day(lastDay)}`);
     }
@@ -993,46 +1054,23 @@
     const early = $("#saleEarly");
     if (early) {
       early.insertAdjacentHTML("afterbegin", WA_SVG);
-      early.addEventListener("click", () => pxLead("Lead", `${SALE.name} early access`));
-      early.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Hi FIDENTIAL, please send me the ${SALE.name} offer as soon as the sale opens (${SALE.dates}).`)}`;
+      early.addEventListener("click", () => pxLead("Lead", `${SALE_TITLE} early access`));
+      early.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Hi FIDENTIAL, please message me when the ${SALE_TITLE} opens on ${day(SALE_START)} (${dealLower}).\n\n${signOff()}`)}`;
     }
     on("#saleCal", "click", () => {
       const z = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
       const txt = s => s.replace(/[,;\\]/g, m => "\\" + m);
       const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FIDENTIAL//Sale//EN", "BEGIN:VEVENT", `UID:fdn-sale-${SALE_START}@fidential.shop`, `DTSTAMP:${z(Date.now())}`,
-        `DTSTART:${z(SALE_START)}`, `DTEND:${z(SALE_END)}`, `SUMMARY:FIDENTIAL ${SALE.name} Sale`, `DESCRIPTION:${txt(`${PCT}% off every order, every pair. https://www.fidential.shop/christmas`)}`,
-        "URL:https://www.fidential.shop/christmas", "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:FIDENTIAL ${SALE.name} Sale is live`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        `DTSTART:${z(SALE_START)}`, `DTEND:${z(SALE_END)}`, `SUMMARY:FIDENTIAL ${SALE_TITLE}`, `DESCRIPTION:${txt(`${DEAL}. https://www.fidential.shop/${SALE_PAGE}`)}`,
+        `URL:https://www.fidential.shop/${SALE_PAGE}`, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:FIDENTIAL ${SALE_TITLE} is live`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-      a.download = `fidential-${SALE.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-sale.ics`;
+      a.download = `fidential-${SALE_TITLE.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     });
 
-    // a soft spotlight follows the pointer across the offer cards
-    if (fine && !reduce) $$(".offer").forEach(o => o.addEventListener("pointermove", e => {
-      const r = o.getBoundingClientRect();
-      o.style.setProperty("--mx", `${e.clientX - r.left}px`); o.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }));
-
-    // search engines see the sale price (and the regular one struck through) only while the sale is live, the plain regular price before and after
-    let ldSale = null;
-    function priceLD(isLive) {
-      if (!ldEl) return;
-      if (ldSale === null) ldSale = ldEl.textContent;
-      if (isLive) { ldEl.textContent = ldSale; return; }
-      try {
-        const data = JSON.parse(ldSale);
-        (data["@graph"] || []).forEach(n => {
-          const o = n.offers, ps = o && o.priceSpecification; if (!ps) return;
-          o.price = (Array.isArray(ps) ? ps.find(x => x.priceType) || ps[0] : ps).price;
-          delete o.priceSpecification; delete o.priceValidUntil; delete o.validFrom;
-        });
-        ldEl.textContent = JSON.stringify(data);
-      } catch (e) {}
-    }
-
-    // show the right state everywhere: sections, chips, prices, bag, the example message
+    // show the right state everywhere: sections, chips, tags, prices, the bag, the example message
     function paint() {
       const isOn = salePhase !== "off", teaser = salePhase === "teaser";
       // the page head marks the state before the first frame (site.css shows that state's parts); keep it in step when the clock moves it on
@@ -1040,23 +1078,24 @@
       document.documentElement.classList.toggle("sale-on", isOn);
       $$("[data-when]").forEach(el => { el.hidden = !el.dataset.when.split(" ").includes(salePhase); });
       const set = (k, v) => $$(`[data-deal="${k}"]`).forEach(el => { el.innerHTML = v; });
-      set("line", teaser ? `<i class="sale-dot"></i><span>${SALE_TITLE} from ${dayShort(SALE_START)} · <b>${PCT}% off</b> every order</span>` : `<i class="sale-dot"></i><span>${SALE_TITLE} · <b>${PCT}% off</b> your whole order</span>`);
-      set("card", teaser ? `${SALE_TITLE} · ${dayShort(SALE_START)}` : `Xmas · −${PCT}%`);
+      const soon = `${SALE_TITLE} · ${dayShort(SALE_START)}`;
+      if (OFFER) {
+        set("line", `<i class="sale-dot"></i><span>${SALE_TITLE}${teaser ? ` from ${dayShort(SALE_START)}` : ""} · <b>${DEAL}</b></span>`);
+        set("card-buy", teaser ? soon : `Buy ${OFFER.buy} · Get ${OFFER.get} free`);
+        set("card-free", teaser ? soon : `<span class="l">Free with ${OFFER.buy} ${BUY_NAME}</span><span class="s">Free with ${OFFER.buy} UR</span>`);
+        set("chip-deal", DEAL);
+      }
       set("chip", teaser ? `${SALE_TITLE} starts in` : `${SALE_TITLE} ends in`);
-      set("chip-deal", `${PCT}% off every order`);
-      set("shop-eb", teaser ? `From ${dayShort(SALE_START)} · Every pair` : "On sale · Every pair");
-      set("door-go", teaser ? "See the offer" : "Shop the sale");
-      set("shop-verb", teaser ? "goes" : "is");
+      set("door-go", teaser ? "See the offer" : "Build your kit");
       set("cd-label", teaser ? "Starts in" : "Ends in");
-      set("when", teaser ? `${SALE.dates} · ${days === 1 ? "One day" : days + " days"} only` : isOn ? `Live now · Ends ${day(SALE_END - 1)}` : `Ended · ${SALE.dates}`);
-      set("ends", teaser ? `Starts ${dayShort(SALE_START)}` : `Ends ${dayShort(SALE_END - 1)}`);
-      set("cd-sr", teaser ? `Starts ${day(SALE_START)} at midnight, Sri Lanka time.` : `Ends at midnight on ${day(SALE_END - 1)}, Sri Lanka time.`);
+      set("when", teaser ? `${SALE.dates} · ${days === 1 ? "One day" : days + " days"} only` : isOn ? `Live now · Ends ${day(lastDay)}` : `Ended · ${SALE.dates}`);
+      set("ends", teaser ? `Starts ${dayShort(SALE_START)}` : `Ends ${dayShort(lastDay)}`);
+      set("cd-sr", teaser ? `Starts ${day(SALE_START)} at midnight, Sri Lanka time.` : `Ends at midnight on ${day(lastDay)}, Sri Lanka time.`);
       const ld = $("#ldTag"); if (ld && PAGE !== "home") ld.textContent = isOn ? SALE_TITLE : "Built to perform";
       paintDays();
-      priceLD(salePhase === "live");
-      $$("[data-price]").forEach(el => { el.innerHTML = priceHTML(el.dataset.price); });
-      if (pm.id && priced(pm.id)) $("#pmPrice").innerHTML = priceHTML(pm.id);
+      if (pm.id) pmDeal(pm.id);
       renderCart(); paintBubble(); refreshQuick();
+      dispatchEvent(new Event("fdn:sale"));
     }
 
     // the countdowns; they also flip the page from teaser to live to off when the time comes
@@ -1064,9 +1103,9 @@
     const chips = $$("[data-cd=short]");
     let inView = !sec;
     if (sec) new IntersectionObserver(([e]) => { inView = e.isIntersecting; sec.classList.toggle("in", inView); }).observe(sec);
-    // the stamp, the day cells and the price strike-outs play once, as each comes into view
+    // the year flip, the day cells and the kit play once, as each comes into view
     const playIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); playIO.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-    $$(".sale-title, .sale-cal, .offer").forEach(el => playIO.observe(el));
+    $$("[data-play]").forEach(el => playIO.observe(el));
     function tick() {
       const ph = phaseNow();
       if (ph !== salePhase) { salePhase = ph; paint(); }
@@ -1085,17 +1124,104 @@
     }
     paint(); tick();
     setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - Date.now() % 1000);
-    $$(".snow").forEach(snowfall);
-    garland($("#garland"));
-
-    // the offers stick beside the dates on laptops, unless they are taller than the screen
-    const offersEl = $(".offers");
-    if (offersEl) {
-      const fitOffers = () => offersEl.classList.toggle("tall", offersEl.offsetHeight > innerHeight - hdr.offsetHeight - 56);
-      new ResizeObserver(fitOffers).observe(offersEl);
-      addEventListener("resize", fitOffers, { passive: true });
-    }
+    $$(".glitter").forEach(glitter);
+    $$(".fireworks").forEach(fireworks);
   })();
+
+  /* ===== the kit builder ([data-kit], on the New Year page and the UNRESTRICTED page): the offer as one set to fill in.
+     OFFER.buy slots for the "of" line, then OFFER.get free slots for the "free" line, each with a colour and a size. "Your size"
+     fills every slot at once (a slot whose colour doesn't have that size moves to one that does). While the sale is live the
+     kit goes into the bag in one tap and the bag makes the free pair free; before it opens, the kit is sent on WhatsApp ===== */
+  function kitBuilder(root) {
+    const buyIds = IDS.filter(isBuy), freeIds = IDS.filter(isFree);
+    if (!OFFER || !buyIds.length || !freeIds.length) { root.hidden = true; return; }
+    const has = (id, sz) => !!sz && !!sizesOf(id)[sz] && stockOf(id, sz) > 0;
+    const anyStock = id => Object.keys(sizesOf(id)).some(sz => stockOf(id, sz) > 0);
+    const freeStart = freeIds.filter(anyStock);
+    const slots = [
+      ...Array.from({ length: OFFER.buy }, (_, i) => ({ free: false, id: buyIds[i % buyIds.length], size: null })),
+      ...Array.from({ length: OFFER.get }, (_, i) => ({ free: true, id: (freeStart.length ? freeStart : freeIds)[i % (freeStart.length || freeIds.length)], size: null }))
+    ];
+    const chart = sizesOf(buyIds[0]), allSizes = Object.keys(chart);
+    const allEl = $(".kit-all-sizes", root), slotsEl = $(".kit-slots", root), msg = $(".kit-msg", root);
+    const addBtn = $(".kit-add", root), waBtnK = $(".kit-wa", root);
+    const label = (s, i) => s.free ? `free ${FREE_NAME} pair` : `pair ${i + 1}`;
+    const swatch = p => p.trim ? `linear-gradient(135deg,${p.swatch} 50%,${p.trim} 50%)` : p.swatch;
+    const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+    function render(focusKey) {
+      const common = slots.every(s => s.size && s.size === slots[0].size) ? slots[0].size : null;
+      allEl.innerHTML = allSizes.map(sz => `<button type="button" class="size" role="radio" aria-checked="${common === sz}" data-all="${sz}" data-f="all-${sz}" aria-label="Size ${sz} for the whole kit, waist ${chart[sz].waist} inches">${sz}<small>${chart[sz].waist}"</small></button>`).join("");
+      slotsEl.innerHTML = slots.map((s, i) => {
+        const p = P[s.id], ids = s.free ? freeIds : buyIds;
+        return `<li class="kit-slot${s.free ? " is-free" : ""}">
+          <button type="button" class="ks-media" data-open="${s.id}" aria-label="View ${esc(p.name)} details"><img src="${small(p.images[0])}" alt="" width="600" height="750" loading="lazy" decoding="async"><span class="ks-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${s.free ? `<b class="ks-free" aria-hidden="true"><i class="sale-dot"></i>Free</b>` : ""}</button>
+          <div class="ks-body">
+            <p class="ks-line">${s.free ? `${LINES[OFFER.free].name} · on us` : BUY_NAME}</p>
+            <p class="ks-name"><b>${p.name}</b><span>${s.free ? `<s>${money(p.price)}</s> Free` : money(p.price)}</span></p>
+            <div class="ks-cols" role="radiogroup" data-radios aria-label="Colour for the ${label(s, i)}">${ids.map(id => `<button type="button" role="radio" class="ks-col" aria-checked="${id === s.id}" data-col="${i}|${id}" data-f="c${i}-${id}" style="--sw:${swatch(P[id])}" aria-label="${esc(P[id].name)}${anyStock(id) ? "" : ", sold out"}"${anyStock(id) ? "" : " disabled"}></button>`).join("")}</div>
+            <div class="ks-sizes" role="radiogroup" data-radios aria-label="Size for the ${label(s, i)}">${Object.keys(sizesOf(s.id)).map(sz => { const ok = has(s.id, sz); return `<button type="button" role="radio" class="size${ok ? "" : " sold"}" aria-checked="${s.size === sz}" data-sz="${i}|${sz}" data-f="s${i}-${sz}" aria-label="Size ${sz}${ok ? "" : ", sold out"}"${ok ? "" : " disabled"}>${sz}</button>`; }).join("")}</div>
+          </div>
+        </li>`;
+      }).join("");
+      const was = slots.reduce((a, s) => a + P[s.id].price, 0), now = slots.reduce((a, s) => a + (s.free ? 0 : P[s.id].price), 0);
+      $(".kit-was", root).textContent = rs(was);
+      $(".kit-now", root).textContent = rs(now);
+      $(".kit-save", root).textContent = `You save ${rs(was - now)}`;
+      if (waBtnK) waBtnK.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(kitText(now, was))}`;
+      if (focusKey) { const f = $(`[data-f="${focusKey}"]`, root); if (f && !f.disabled) f.focus({ preventScroll: true }); }
+    }
+    const kitLine = (s, i) => `${i + 1}. ${P[s.id].line === "unrestricted" ? DROP.name + " " : ""}${P[s.id].name} (${P[s.id].code || P[s.id].colour}) — Size ${s.size || "to confirm"} — ${s.free ? "FREE" : money(P[s.id].price)}`;
+    const kitText = (now, was) => [`Hi FIDENTIAL, I'd like this ${SALE_TITLE} kit when the sale opens on ${day(SALE_START)}:`, "", ...slots.map(kitLine), "",
+      `Kit total: ${money(now)} (worth ${money(was)})`, "(Delivery charges to be confirmed)", "", signOff()].join("\n");
+    // every slot needs a size; then the bag must have room for them (two slots of the same pair and size count twice)
+    function check() {
+      const i = slots.findIndex(s => !s.size);
+      if (i > -1) { say(`Pick a size for the ${label(slots[i], i)}.`, true); const f = $$(".ks-sizes", root)[i]; if (f) { shake(f); const b = $("button:not(:disabled)", f); if (b) b.focus({ preventScroll: true }); } return false; }
+      const need = {};
+      slots.forEach(s => { const k = s.id + "|" + s.size; need[k] = (need[k] || 0) + 1; });
+      const short = Object.entries(need).find(([k, n]) => { const [id, sz] = k.split("|"); return left(id, sz) < n; });
+      if (short) { const [id, sz] = short[0].split("|"), l = Math.max(0, left(id, sz)); say(l ? `Only ${l} more ${P[id].name} in size ${sz} available. Pick another colour or size.` : `No more ${P[id].name} in size ${sz} available. Pick another colour or size.`, true); return false; }
+      return true;
+    }
+    root.addEventListener("click", e => {
+      const b = e.target.closest("button, a");
+      if (!b || !root.contains(b)) return;
+      if (b.dataset.all) {
+        const sz = b.dataset.all;
+        const moved = [];
+        slots.forEach((s, i) => {
+          if (has(s.id, sz)) { s.size = sz; return; }
+          const alt = (s.free ? freeIds : buyIds).find(id => has(id, sz));
+          if (alt) { moved.push(`${label(s, i)} → ${P[alt].name}`); s.id = alt; s.size = sz; } else s.size = null;
+        });
+        const none = slots.filter(s => !s.size).length;
+        say(none ? `Size ${sz} is sold out in every ${FREE_NAME} colour. Pick another size for the free pair.` : moved.length ? `Size ${sz} for every pair. Changed the colour of the ${moved.join(", ")}, the one with size ${sz} in stock.` : `Size ${sz} for every pair.`, none > 0);
+        render(`all-${sz}`);
+      } else if (b.dataset.col) {
+        const [i, id] = b.dataset.col.split("|"), s = slots[+i];
+        s.id = id;
+        if (s.size && !has(id, s.size)) { say(`${P[id].name} is sold out in size ${s.size}. Pick another size.`, true); s.size = null; } else say("");
+        render(`c${i}-${id}`);
+      } else if (b.dataset.sz) {
+        const [i, sz] = b.dataset.sz.split("|");
+        slots[+i].size = sz; say("");
+        render(`s${i}-${sz}`);
+      } else if (b === addBtn) {
+        if (!saleLive() || !check()) return;
+        slots.forEach(s => { const ex = cart.find(l => l.id === s.id && l.size === s.size); if (ex) ex.qty++; else cart.push({ id: s.id, size: s.size, qty: 1 }); });
+        commit();
+        px("AddToCart", { content_ids: slots.map(s => s.id), content_name: `${SALE_TITLE} kit`, contents: slots.map(s => ({ id: s.id, quantity: 1 })), value: slots.reduce((a, s) => a + (s.free ? 0 : P[s.id].price), 0) });
+        say(`Kit added: ${slots.length} pairs, the ${FREE_NAME} pair free.`);
+        announce(`Kit added to your bag: ${slots.map(s => `${P[s.id].name} size ${s.size}`).join(", ")}. The ${FREE_NAME} pair is free.`);
+        openCart();
+      } else if (b === waBtnK) {
+        if (!check()) { e.preventDefault(); return; }
+        pxLead("Lead", `${SALE_TITLE} kit`);
+      }
+    });
+    render();
+  }
+  $$("[data-kit]").forEach(kitBuilder);
 
   /* ===== the home hero: UNRESTRICTED, out now. A stretch test.
      · The word is elastic: each letter stretches toward the pointer and springs back (the line keeps its width), and a click
@@ -1402,7 +1528,7 @@
     $$(".dlg").forEach(d => fitIO.observe(d));
   })();
 
-  /* ===== the shop page: show every pair, or just the new drop, or just the pairs on sale ===== */
+  /* ===== the shop page: show every pair, or just the new drop, or just the classic range ===== */
   (function shopFilter() {
     const chips = $$("[data-filter]");
     if (!chips.length) return;
@@ -1419,82 +1545,86 @@
     if (h === "unrestricted" || h === "classic") setF(h, false);
   })();
 
-  /* ===== fairy lights across the top of the Christmas hero: one swag on phones, three on laptops, five on very wide screens.
-     Bulbs light up left to right as the page comes in, then twinkle; baubles hang from the swags and sway (CSS, paused off screen) ===== */
-  function garland(el) {
-    if (!el) return;
-    const path = $("path", el), COLORS = ["#ffd36b", "#ff4d5a", "#fff1cc", "#35d07f"];
-    let W = 0;
-    function lay() {
-      const w = Math.round(el.clientWidth);
-      if (!w || w === W) return;
-      W = w;
-      const n = W < 640 ? 1 : W < 1800 ? 3 : 5, span = (W + 24) / n, sag = Math.min(60, Math.max(30, span * .1)), y0 = 8;
-      let d = "", html = "", k = 0;
-      for (let s = 0; s < n; s++) {
-        const x0 = -12 + s * span, x1 = x0 + span, cx = (x0 + x1) / 2, cy = y0 + sag * 2;
-        d += `M${x0.toFixed(1)} ${y0}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y0}`;
-        const bulbs = Math.max(4, Math.round(span / (W < 640 ? 34 : 44)));
-        for (let b = 0; b < bulbs; b++) {
-          const t = (b + .5) / bulbs, u = 1 - t;
-          const x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y0;
-          const slope = 2 * u * (cy - y0) + 2 * t * (y0 - cy), lean = Math.atan2(slope, x1 - x0) * 57.3 * .45;
-          html += `<i style="left:${x.toFixed(1)}px;top:${(y - 1).toFixed(1)}px;--r:${lean.toFixed(1)}deg;--c:${COLORS[k % 4]};--on:${(x / W * 1.6).toFixed(2)}s;--t:${(2.4 + Math.random() * 2.4).toFixed(2)}s;--d:${(Math.random() * 2.5).toFixed(2)}s"></i>`;
-          k++;
-        }
-      }
-      // baubles: [colour, shade]; the middle swag gets a gold star
-      const BALLS = [["#e3404c", "#6e0c16"], ["#ecc766", "#7a5412"], ["#2fa36d", "#08331f"]];
-      for (let s = 0; s < n; s++) {
-        const x0 = -12 + s * span, cx = x0 + span / 2, big = W >= 1024;
-        // [where on the swag, thread length, ball size]: a big one at the low point, two smaller ones either side
-        [[.5, W < 640 ? 18 : 34, W < 640 ? 22 : 30], big ? [.24, 12, 18] : [.22, 6, 14], big ? [.76, 20, 20] : [.78, 10, 15]].forEach(([t, l, size], j) => {
-          const u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * (x0 + span), y = u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0;
-          const star = j === 0 && s === (n - 1) / 2 && n > 1, [c, c2] = BALLS[(s * 3 + j) % 3];
-          html += `<b class="orn${star ? " star" : ""}" style="left:${x.toFixed(1)}px;top:${(y - 1).toFixed(1)}px;--l:${l}px;--s:${star ? size + 8 : size}px;--c:${c};--c2:${c2};--t:${(3.2 + (s + j) % 3 * .7).toFixed(1)}s;--d:-${(j * 1.3 + s * .6).toFixed(1)}s;--on:${(x / W * 1.6).toFixed(2)}s"></b>`;
-        });
-      }
-      path.setAttribute("d", d);
-      $$("i, b", el).forEach(i => i.remove());
-      el.insertAdjacentHTML("beforeend", html);
-    }
-    new ResizeObserver(lay).observe(el);
-    const light = () => el.classList.add("lit");
-    if (window.__fdnIntro || reduce) light(); else addEventListener("fdn:intro", () => setTimeout(light, 250), { once: true });
-    new IntersectionObserver(([e]) => el.classList.toggle("in-view", e.isIntersecting)).observe(el);
-  }
-
-  /* ===== snow: a light snowfall on a canvas. It only runs while its canvas is on screen and the tab is visible,
-     keeps to about one flake per 14,000 px² (90 at most), and stays off for reduced motion ===== */
-  function snowfall(cv) {
-    if (reduce || !cv.getContext) return;
+  /* ===== canvas effects for the sale: champagne glitter drifting up behind a section, and fireworks over the New Year hero.
+     Each runs only while its canvas is on screen and the tab is visible, draws at most 1.5× device pixels, and stays off for
+     visitors who ask for reduced motion ===== */
+  function canvasFx(cv, init, draw) {
+    if (reduce || !cv || !cv.getContext) return;
     const g = cv.getContext("2d");
     if (!g) return;
-    let W = 0, H = 0, dpr = 1, flakes = [], running = false, seen = false, last = 0;
-    const flake = y => ({ x: Math.random() * W, y: y === undefined ? Math.random() * H : y, r: .6 + Math.random() * 1.7, v: 14 + Math.random() * 24, a: .16 + Math.random() * .46, p: Math.random() * 6.28, w: .4 + Math.random() * .9 });
+    const st = { W: 0, H: 0, dpr: 1, g };
+    let running = false, seen = false, last = 0;
     function size() {
       const r = cv.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      dpr = Math.min(1.5, window.devicePixelRatio || 1); W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      flakes = Array.from({ length: Math.round(Math.min(90, W * H / 14000)) }, () => flake());
+      st.dpr = Math.min(1.5, window.devicePixelRatio || 1); st.W = r.width; st.H = r.height;
+      cv.width = Math.round(st.W * st.dpr); cv.height = Math.round(st.H * st.dpr);
+      init(st);
     }
     function frame(t) {
       if (!running) return;
       requestAnimationFrame(frame);
       const dt = last ? Math.min(.05, (t - last) / 1000) : 0;
       last = t;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = "#f0f0ea";
-      for (const f of flakes) {
-        f.y += f.v * dt; f.p += f.w * dt; f.x += Math.sin(f.p) * 10 * dt;
-        if (f.y > H + 4) Object.assign(f, flake(-4));
-        g.globalAlpha = f.a; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.2832); g.fill();
-      }
+      g.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); g.clearRect(0, 0, st.W, st.H);
+      draw(st, dt, t);
     }
-    const run = () => { const want = seen && !document.hidden && !cv.hidden; if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); } else if (!want) running = false; };
+    const run = () => { const want = seen && !document.hidden && !cv.hidden && cv.offsetParent !== null; if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); } else if (!want) running = false; };
     new ResizeObserver(size).observe(cv);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(cv);
     document.addEventListener("visibilitychange", run);
+    addEventListener("fdn:sale", run);
+  }
+  // glitter: about one speck per 16,000 px² (70 at most), rising slowly and turning, so each one catches the light now and then
+  function glitter(cv) {
+    const GOLD = ["#f6e6b8", "#e8c97a", "#fff7de", "#caa55a"];
+    const speck = (st, y) => ({ x: Math.random() * st.W, y: y === undefined ? Math.random() * st.H : y, s: 1 + Math.random() * 2.2, v: 6 + Math.random() * 16, p: Math.random() * 6.28, w: 1 + Math.random() * 2.5, c: GOLD[Math.floor(Math.random() * 4)], a: .25 + Math.random() * .5 });
+    canvasFx(cv, st => { st.list = Array.from({ length: Math.round(Math.min(70, st.W * st.H / 16000)) }, () => speck(st)); }, (st, dt) => {
+      const g = st.g;
+      for (const f of st.list) {
+        f.y -= f.v * dt; f.p += f.w * dt; f.x += Math.sin(f.p * .5) * 6 * dt;
+        if (f.y < -4) Object.assign(f, speck(st, st.H + 4));
+        const turn = Math.abs(Math.cos(f.p));
+        g.globalAlpha = f.a * (.35 + .65 * turn); g.fillStyle = f.c;
+        g.fillRect(f.x - f.s / 2, f.y - f.s * turn / 2, f.s, Math.max(.4, f.s * turn));
+      }
+      g.globalAlpha = 1;
+    });
+  }
+  // fireworks: a shell climbs, bursts into a ring of sparks that slow, fall and fade; a new one every 1.4 to 2.6 seconds,
+  // three in the air at most, in champagne with now and then a white or a soft rose
+  function fireworks(cv) {
+    const TONES = [["#f6e6b8", "#e8c97a"], ["#ffffff", "#e8c97a"], ["#f6e6b8", "#f1b7a6"]];
+    canvasFx(cv, st => { st.shells = st.shells || []; st.sparks = st.sparks || []; st.next = st.next || 600; }, (st, dt) => {
+      const g = st.g;
+      st.next -= dt * 1000;
+      if (st.next <= 0 && st.shells.length + (st.sparks.length ? 1 : 0) < 3) {
+        st.next = 1400 + Math.random() * 1200;
+        const x = st.W * (.18 + Math.random() * .64), top = st.H * (.12 + Math.random() * .3);
+        st.shells.push({ x, y: st.H + 10, ty: top, v: Math.max(260, (st.H + 10 - top) * 1.6), tone: TONES[Math.random() < .7 ? 0 : Math.random() < .5 ? 1 : 2] });
+      }
+      st.shells = st.shells.filter(s => {
+        s.y -= s.v * dt;
+        g.globalAlpha = .9; g.fillStyle = s.tone[0];
+        g.fillRect(s.x - 1, s.y, 2, 7);
+        if (s.y > s.ty) return true;
+        const n = Math.round(42 + Math.random() * 22), sp = 70 + Math.random() * 60;
+        for (let i = 0; i < n; i++) {
+          const a = i / n * 6.2832 + Math.random() * .1, v = sp * (.55 + Math.random() * .45);
+          st.sparks.push({ x: s.x, y: s.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: .45 + Math.random() * .35, c: s.tone[i % 2] });
+        }
+        return false;
+      });
+      st.sparks = st.sparks.filter(p => {
+        p.vx *= 1 - 1.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 42 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.fade * dt;
+        if (p.life <= 0) return false;
+        g.globalAlpha = Math.min(1, p.life * 1.4); g.fillStyle = p.c;
+        g.fillRect(p.x - 1, p.y - 1, p.life > .5 ? 2.2 : 1.6, p.life > .5 ? 2.2 : 1.6);
+        return true;
+      });
+      g.globalAlpha = 1;
+    });
   }
 
   /* ===== fabric colour toggle (the 3D swatch listens in cloth.js) ===== */
